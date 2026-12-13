@@ -37,7 +37,7 @@ class Database extends Config
         'charset'      => 'utf8mb4',
         'DBCollat'     => 'utf8mb4_unicode_ci',
         'swapPre'      => '',
-        'encrypt'      => (getenv('CI_ENVIRONMENT') === 'production') ? ['ssl_verify' => false] : false,
+        'encrypt'      => false,
         'compress'     => false,
         'strictOn'     => false,
         'failover'     => [],
@@ -199,6 +199,11 @@ class Database extends Config
         // we don't overwrite live data on accident.
         if (ENVIRONMENT === 'testing') {
             $this->defaultGroup = 'tests';
+        }
+
+        $host = getenv('database.default.hostname');
+        if ($host !== false && $host !== '' && $host !== '127.0.0.1' && $host !== 'localhost') {
+            $this->default['encrypt'] = ['ssl_verify' => false];
         }
     }
 }
