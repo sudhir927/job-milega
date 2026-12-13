@@ -50,7 +50,7 @@
 
                             <form method="post" action="/login/send-otp">
                                 <?= csrf_field() ?>
-                                <div class="mb-3">
+                                <div class="mb-3" id="workStatusGroup">
                                     <label class="form-label fw-semibold small">I want to</label>
                                     <div class="row g-2">
                                         <div class="col-6">
@@ -78,7 +78,7 @@
 
                             <form method="post" action="/login/send-otp">
                                 <?= csrf_field() ?>
-                                <div class="mb-3">
+                                <div class="mb-3" id="workStatusGroup">
                                     <label class="form-label fw-semibold small">Account type<span class="text-danger">*</span></label>
                                     <div class="row g-2">
                                         <div class="col-6">
@@ -91,16 +91,16 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="mb-3">
+                                <div class="mb-3" id="workStatusGroup">
                                     <label class="form-label fw-semibold small">Full name<span class="text-danger">*</span></label>
                                     <input type="text" name="name" class="form-control rounded-3" placeholder="What is your name?" required>
                                 </div>
-                                <div class="mb-3">
+                                <div class="mb-3" id="workStatusGroup">
                                     <label class="form-label fw-semibold small">Email ID<span class="text-danger">*</span></label>
                                     <input type="email" name="email" class="form-control rounded-3" placeholder="Tell us your Email ID" required>
                                     <div class="form-text">We'll send relevant jobs and OTP to this email</div>
                                 </div>
-                                <div class="mb-3">
+                                <div class="mb-3" id="workStatusGroup">
                                     <label class="form-label fw-semibold small">Mobile number<span class="text-danger">*</span></label>
                                     <div class="input-group">
                                         <span class="input-group-text bg-white">+91</span>
@@ -108,7 +108,7 @@
                                     </div>
                                     <div class="form-text">Recruiters will contact you on this number</div>
                                 </div>
-                                <div class="mb-3">
+                                <div class="mb-3" id="workStatusGroup">
                                     <label class="form-label fw-semibold small">Work status</label>
                                     <div class="row g-2">
                                         <div class="col-6">
@@ -160,4 +160,22 @@
         </div>
     </div>
 </div>
+<?= $this->endSection() ?>
+
+<?= $this->section('scripts') ?>
+<script>
+    (function () {
+        const seekerRadio = document.getElementById('regRoleSeeker');
+        const empRadio = document.getElementById('regRoleEmp');
+        const workStatusGroup = document.getElementById('workStatusGroup');
+        if (!seekerRadio || !empRadio || !workStatusGroup) return;
+
+        function toggleWorkStatus() {
+            workStatusGroup.style.display = empRadio.checked ? 'none' : '';
+        }
+        seekerRadio.addEventListener('change', toggleWorkStatus);
+        empRadio.addEventListener('change', toggleWorkStatus);
+        toggleWorkStatus();
+    })();
+</script>
 <?= $this->endSection() ?>

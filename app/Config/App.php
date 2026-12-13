@@ -18,6 +18,18 @@ class App extends BaseConfig
      */
     public string $baseURL = 'http://localhost:8080/';
 
+    public function __construct()
+    {
+        parent::__construct();
+
+        $envBase = env('app.baseURL');
+        if (is_string($envBase) && $envBase !== '') {
+            $this->baseURL = rtrim($envBase, '/') . '/';
+        } elseif (is_dir('/var/www/html')) {
+            $this->baseURL = 'https://job-milega-1go7.onrender.com/';
+        }
+    }
+
     /**
      * Allowed Hostnames in the Site URL other than the hostname in the baseURL.
      * If you want to accept multiple Hostnames, set this.
