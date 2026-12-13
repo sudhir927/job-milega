@@ -59,6 +59,34 @@ class SeekerController extends WebBaseController
         }
     }
 
+    public function uploadPhoto(): RedirectResponse
+    {
+        $file = $this->request->getFile('photo');
+        if ($file === null || ! $file->isValid()) {
+            return redirect()->to('/seeker/dashboard')->with('error', 'Choose a valid image file (JPG, PNG, or WEBP).');
+        }
+
+        $ext = strtolower($file->getExtension());
+        if (! in_array($ext, ['jpg', 'jpeg', 'png', 'webp'], true) || $file->getSizeByUnit('mb') > 2) {
+            return redirect()->to('/seeker/dashboard')->with('error', 'Photo must be JPG, PNG, or WEBP under 2 MB.');
+        }
+
+        $targetDir = rtrim(FCPATH, '/\\') . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR . 'seekers' . DIRECTORY_SEPARATOR . 'photos';
+        if (! is_dir($targetDir)) {
+            mkdir($targetDir, 0775, true);
+        }
+
+        $newName = $file->getRandomName();
+        $file->move($targetDir, $newName);
+
+        model(\App\Models\SeekerProfileModel::class)
+            ->where('user_id', (int) $this->webUserId())
+            ->set(['photo' => 'uploads/seekers/photos/' . $newName])
+            ->update();
+
+        return redirect()->to('/seeker/dashboard')->with('success', 'Profile photo updated.');
+    }
+
     public function uploadResume(): RedirectResponse
     {
         try {

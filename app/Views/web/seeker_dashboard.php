@@ -13,7 +13,27 @@
 
     <div class="row g-4">
         <div class="col-lg-5">
-            <div class="card border-0 shadow-sm">
+            <div class="portal-card bg-white p-3 mb-3">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <?php if (! empty($profile['photo'])): ?>
+                        <img src="/<?= esc(ltrim((string) $profile['photo'], '/')) ?>" alt="Profile Photo" class="rounded-circle border" style="width:72px;height:72px;object-fit:cover;">
+                    <?php else: ?>
+                        <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold fs-3" style="width:72px;height:72px;background:var(--jm-soft-blue);color:var(--jm-primary);">
+                            <?= esc(mb_substr((string) ($profile['name'] ?? 'U'), 0, 1)) ?>
+                        </div>
+                    <?php endif; ?>
+                    <div>
+                        <div class="fw-bold"><?= esc($profile['name'] ?? 'Job Seeker') ?></div>
+                        <div class="small text-secondary"><?= esc($profile['email'] ?? '') ?></div>
+                    </div>
+                </div>
+                <form method="post" action="/seeker/photo" enctype="multipart/form-data" class="d-flex gap-2">
+                    <?= csrf_field() ?>
+                    <input type="file" name="photo" class="form-control form-control-sm" accept=".jpg,.jpeg,.png,.webp" required>
+                    <button class="btn btn-sm btn-outline-primary text-nowrap">Upload Photo</button>
+                </form>
+            </div>
+            <div class="portal-card bg-white">
                 <div class="card-header bg-white fw-semibold">Update Profile</div>
                 <div class="card-body">
                     <form method="post" action="/seeker/profile">

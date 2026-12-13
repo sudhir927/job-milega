@@ -128,13 +128,15 @@
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="webNav">
+            <?php $webRole = session()->get('web_user_role'); ?>
             <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
                 <li class="nav-item"><a class="nav-link" href="/jobs">Jobs</a></li>
                 <li class="nav-item"><a class="nav-link" href="/companies">Companies</a></li>
-                <li class="nav-item"><a class="nav-link" href="/pricing">For Employers</a></li>
+                <?php if ($webRole !== 'job_seeker'): ?>
+                    <li class="nav-item"><a class="nav-link" href="/pricing">For Employers</a></li>
+                <?php endif; ?>
             </ul>
             <div class="d-flex align-items-center gap-2">
-                <?php $webRole = session()->get('web_user_role'); ?>
                 <?php if (session()->get('web_user_id')): ?>
                     <a href="<?= $webRole === 'employer' ? '/employer/dashboard' : '/seeker/dashboard' ?>" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">
                         <i class="bi bi-person-circle me-1"></i>Dashboard
