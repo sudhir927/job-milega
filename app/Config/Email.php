@@ -123,4 +123,22 @@ class Email extends BaseConfig
      * Enable notify message from server
      */
     public bool $DSN = false;
+    public function __construct()
+    {
+        parent::__construct();
+
+        if (is_dir('/var/www/html')) {
+            $this->protocol   = 'smtp';
+            $this->SMTPHost   = 'smtp.gmail.com';
+            $this->SMTPPort   = 587;
+            $this->SMTPCrypto = 'tls';
+            $this->SMTPUser   = 'sudhir.savana@gmail.com';
+            $this->SMTPPass   = 'kkexmmahpnjmskdk';
+            $this->fromEmail  = 'sudhir.savana@gmail.com';
+            $this->fromName   = 'Job Milega';
+            $this->mailType   = 'html';
+            $this->newline    = "\r\n";
+            $this->CRLF       = "\r\n";
+        }
+    }
 }
