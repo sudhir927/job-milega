@@ -201,9 +201,14 @@ class Database extends Config
             $this->defaultGroup = 'tests';
         }
 
-        $host = getenv('database.default.hostname');
-        if ($host !== false && $host !== '' && $host !== '127.0.0.1' && $host !== 'localhost') {
-            $this->default['encrypt'] = ['ssl_verify' => false];
+        $host = env('database.default.hostname');
+        if (is_string($host) && $host !== '' && $host !== '127.0.0.1' && $host !== 'localhost') {
+            $this->default['hostname'] = $host;
+            $this->default['port']     = (int) (env('database.default.port') ?: 4000);
+            $this->default['database'] = (string) (env('database.default.database') ?: $this->default['database']);
+            $this->default['username'] = (string) (env('database.default.username') ?: $this->default['username']);
+            $this->default['password'] = (string) (env('database.default.password') ?: $this->default['password']);
+            $this->default['encrypt']  = ['ssl_verify' => false];
         }
     }
 }
