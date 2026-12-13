@@ -1,0 +1,110 @@
+<?= $this->extend('web/layout') ?>
+
+<?= $this->section('content') ?>
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h4 fw-bold mb-0">Job Seeker Dashboard</h1>
+        <span class="badge bg-primary fs-6">Profile <?= (int) $profile['profile_complete_percent'] ?>% Complete</span>
+    </div>
+
+    <div class="progress mb-4" style="height:8px;">
+        <div class="progress-bar bg-success" style="width: <?= (int) $profile['profile_complete_percent'] ?>%"></div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white fw-semibold">Update Profile</div>
+                <div class="card-body">
+                    <form method="post" action="/seeker/profile">
+                        <?= csrf_field() ?>
+                        <div class="mb-2"><label class="form-label small">Full Name</label><input type="text" name="name" class="form-control" value="<?= esc($profile['name'] ?? '') ?>"></div>
+                        <div class="row g-2 mb-2">
+                            <div class="col-6"><label class="form-label small">Mobile</label><input type="text" name="phone" class="form-control" value="<?= esc($profile['phone'] ?? '') ?>" placeholder="9876543210"></div>
+                            <div class="col-6">
+                                <label class="form-label small">Gender</label>
+                                <select name="gender" class="form-select">
+                                    <option value="">Select</option>
+                                    <?php foreach (['male', 'female', 'other'] as $g): ?>
+                                        <option value="<?= $g ?>" <?= ($profile['gender'] ?? '') === $g ? 'selected' : '' ?>><?= ucfirst($g) ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row g-2 mb-2">
+                            <div class="col-6">
+                                <label class="form-label small">City</label>
+                                <select name="city_id" class="form-select">
+                                    <option value="">Select City</option>
+                                    <?php foreach ($cities as $c): ?>
+                                        <option value="<?= (int) $c['id'] ?>" <?= (int) ($profile['city_id'] ?? 0) === (int) $c['id'] ? 'selected' : '' ?>><?= esc($c['name']) ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                            <div class="col-6"><label class="form-label small">Education</label><input type="text" name="education" class="form-control" value="<?= esc($profile['education'] ?? '') ?>" placeholder="12th Pass"></div>
+                        </div>
+                        <div class="row g-2 mb-2">
+                            <div class="col-6"><label class="form-label small">Experience (yrs)</label><input type="number" step="0.5" name="experience_years" class="form-control" value="<?= esc((string) ($profile['experience_years'] ?? '0')) ?>"></div>
+                            <div class="col-6"><label class="form-label small">Expected Salary</label><input type="number" name="expected_salary" class="form-control" value="<?= esc((string) ($profile['expected_salary'] ?? '')) ?>"></div>
+                        </div>
+                        <div class="mb-2"><label class="form-label small">Skills (comma separated)</label><input type="text" name="skills" class="form-control" value="<?= esc(implode(', ', $profile['skills'] ?? [])) ?>" placeholder="Driving, Delivery"></div>
+                        <div class="mb-3"><label class="form-label small">About</label><textarea name="about" rows="2" class="form-control"><?= esc($profile['about'] ?? '') ?></textarea></div>
+                        <button class="btn btn-primary w-100">Save Profile</button>
+                    </form>
+                    <hr>
+                    <div class="fw-semibold mb-2">Resume</div>
+                    <?php if (! empty($profile['has_resume'])): ?>
+                        <a class="btn btn-outline-secondary btn-sm mb-3" href="/seeker/resume">Download current resume</a>
+                    <?php else: ?>
+                        <p class="small text-muted">Add a PDF, DOC, or DOCX resume (maximum 5 MB).</p>
+                    <?php endif; ?>
+                    <form method="post" action="/seeker/resume" enctype="multipart/form-data">
+                        <?= csrf_field() ?>
+                        <input type="file" name="resume" class="form-control mb-2" accept=".pdf,.doc,.docx" required>
+                        <button class="btn btn-outline-primary w-100"><?= ! empty($profile['has_resume']) ? 'Replace Resume' : 'Upload Resume' ?></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white fw-semibold">My Applications (<?= count($applications) ?>)</div>
+                <div class="list-group list-group-flush">
+                    <?php if ($applications === []): ?>
+                        <div class="list-group-item text-muted small py-3">You haven't applied to any jobs yet. <a href="/jobs">Browse jobs</a>.</div>
+                    <?php else: ?>
+                        <?php foreach ($applications as $app): ?>
+                            <a href="/jobs/<?= esc($app['slug']) ?>" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                <div>
+                                    <div class="fw-semibold"><?= esc($app['title']) ?></div>
+                                    <div class="small text-muted"><?= esc($app['company_name']) ?> &bull; <?= esc($app['city_name']) ?></div>
+                                </div>
+                                <span class="badge bg-<?= $app['status'] === 'shortlisted' ? 'success' : ($app['status'] === 'rejected' ? 'danger' : 'secondary') ?>">
+                                    <?= esc(ucfirst($app['status'])) ?>
+                                </span>
+                            </a>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white fw-semibold">Saved Jobs (<?= count($savedJobs) ?>)</div>
+                <div class="list-group list-group-flush">
+                    <?php if ($savedJobs === []): ?>
+                        <div class="list-group-item text-muted small py-3">No saved jobs yet.</div>
+                    <?php else: ?>
+                        <?php foreach ($savedJobs as $sj): ?>
+                            <a href="/jobs/<?= esc($sj['slug']) ?>" class="list-group-item list-group-item-action">
+                                <div class="fw-semibold"><?= esc($sj['title']) ?></div>
+                                <div class="small text-muted"><?= esc($sj['company_name']) ?> &bull; <?= esc($sj['city_name']) ?></div>
+                            </a>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<?= $this->endSection() ?>

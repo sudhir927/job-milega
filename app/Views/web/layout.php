@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><?= esc($metaTitle ?? 'Job Milega - Find Your Dream Job') ?></title>
+    <meta name="description" content="<?= esc($metaDescription ?? 'Discover jobs across India and build your career on Job Milega.') ?>">
+    <?php if (! empty($canonicalUrl)): ?>
+        <link rel="canonical" href="<?= esc($canonicalUrl) ?>">
+    <?php endif; ?>
+    <meta property="og:title" content="<?= esc($metaTitle ?? 'Job Milega') ?>">
+    <meta property="og:description" content="<?= esc($metaDescription ?? 'Find jobs near you on Job Milega.') ?>">
+    <meta property="og:type" content="website">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <?= $this->renderSection('head') ?>
+    <style>
+        :root {
+            --jm-primary: #275DF5;
+            --jm-primary-dark: #1A47C4;
+            --jm-accent: #FF7555;
+            --jm-accent-dark: #E85D3D;
+            --jm-bg: #F8F9FA;
+            --jm-surface: #FFFFFF;
+            --jm-soft-blue: #EEF2FF;
+            --jm-border: #E7E9F0;
+            --jm-text: #121224;
+            --jm-muted: #52576B;
+        }
+        body {
+            background-color: var(--jm-bg);
+            color: var(--jm-text);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        .btn-primary {
+            background-color: var(--jm-primary);
+            border-color: var(--jm-primary);
+        }
+        .btn-primary:hover, .btn-primary:focus {
+            background-color: var(--jm-primary-dark);
+            border-color: var(--jm-primary-dark);
+        }
+        .btn-outline-primary {
+            color: var(--jm-primary);
+            border-color: var(--jm-primary);
+        }
+        .btn-outline-primary:hover {
+            background-color: var(--jm-primary);
+            border-color: var(--jm-primary);
+        }
+        .btn-accent {
+            background-color: var(--jm-accent);
+            border-color: var(--jm-accent);
+            color: #fff;
+        }
+        .btn-accent:hover {
+            background-color: var(--jm-accent-dark);
+            border-color: var(--jm-accent-dark);
+            color: #fff;
+        }
+        .text-primary { color: var(--jm-primary) !important; }
+        .bg-soft-blue { background-color: var(--jm-soft-blue); }
+        .navbar-jm {
+            background: var(--jm-surface);
+            border-bottom: 1px solid var(--jm-border);
+        }
+        .navbar-jm .nav-link {
+            color: var(--jm-text);
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.5rem 0.9rem;
+        }
+        .navbar-jm .nav-link:hover { color: var(--jm-primary); }
+        .job-card {
+            background: var(--jm-surface);
+            border: 1px solid var(--jm-border);
+            border-radius: 1rem;
+            transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+        }
+        .job-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(39, 93, 245, 0.08);
+            border-color: #C7D5FE;
+        }
+        .portal-hero {
+            background: linear-gradient(180deg, #F0F4FF 0%, #F8F9FA 100%);
+            border-bottom: 1px solid var(--jm-border);
+        }
+        .portal-search {
+            background: #fff;
+            border: 1px solid var(--jm-border);
+            box-shadow: 0 12px 32px rgba(18, 18, 36, 0.08);
+        }
+        .portal-card {
+            background: var(--jm-surface);
+            border: 1px solid var(--jm-border);
+            border-radius: 1rem;
+        }
+        .chip-pill {
+            background: #fff;
+            border: 1px solid var(--jm-border);
+            color: var(--jm-text);
+            border-radius: 999px;
+            padding: 0.45rem 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all .15s ease;
+        }
+        .chip-pill:hover {
+            border-color: var(--jm-primary);
+            color: var(--jm-primary);
+            background: var(--jm-soft-blue);
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+<nav class="navbar navbar-expand-lg navbar-jm sticky-top">
+    <div class="container py-1">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="/">
+            <span class="d-inline-flex align-items-center justify-content-center rounded-circle text-white" style="width:34px;height:34px;background:var(--jm-primary);">
+                <i class="bi bi-briefcase-fill fs-6"></i>
+            </span>
+            <span style="color:var(--jm-text);letter-spacing:-0.3px;">Job <span style="color:var(--jm-primary);">Milega</span></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#webNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="webNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+                <li class="nav-item"><a class="nav-link" href="/jobs">Jobs</a></li>
+                <li class="nav-item"><a class="nav-link" href="/companies">Companies</a></li>
+                <li class="nav-item"><a class="nav-link" href="/pricing">For Employers</a></li>
+            </ul>
+            <div class="d-flex align-items-center gap-2">
+                <?php $webRole = session()->get('web_user_role'); ?>
+                <?php if (session()->get('web_user_id')): ?>
+                    <a href="<?= $webRole === 'employer' ? '/employer/dashboard' : '/seeker/dashboard' ?>" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">
+                        <i class="bi bi-person-circle me-1"></i>Dashboard
+                    </a>
+                    <form method="post" action="/logout" class="m-0">
+                        <?= csrf_field() ?>
+                        <button class="btn btn-light btn-sm rounded-pill px-3 border">Logout</button>
+                    </form>
+                <?php else: ?>
+                    <a href="/login" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">Login</a>
+                    <a href="/login?role=employer" class="btn btn-accent btn-sm rounded-pill px-3 fw-semibold">Post a Job</a>
+                <?php endif; ?>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main class="flex-grow-1">
+    <div class="container pt-3">
+        <?php if (session()->getFlashdata('success')): ?>
+            <div class="alert alert-success alert-dismissible fade show">
+                <?= esc(session()->getFlashdata('success')) ?>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        <?php endif; ?>
+        <?php if (session()->getFlashdata('error')): ?>
+            <div class="alert alert-danger alert-dismissible fade show">
+                <?= esc(session()->getFlashdata('error')) ?>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        <?php endif; ?>
+    </div>
+    <?= $this->renderSection('content') ?>
+</main>
+
+<footer class="text-light py-4 mt-5" style="background-color:#121224;">
+    <div class="container">
+        <div class="row g-3 align-items-center">
+            <div class="col-md-6">
+                <div class="fw-bold fs-5">Job <span style="color:#FF7555;">Milega</span></div>
+                <div class="small text-secondary">Find opportunities. Connect with employers. Grow your career.</div>
+            </div>
+            <div class="col-md-6 text-md-end small">
+                <a href="/about" class="text-light text-decoration-none me-3">About</a>
+                <a href="/contact" class="text-light text-decoration-none me-3">Contact</a>
+                <a href="/companies" class="text-light text-decoration-none me-3">Companies</a>
+                <a href="/pricing" class="text-light text-decoration-none me-3">Pricing</a>
+                <a href="/privacy" class="text-light text-decoration-none me-3">Privacy</a>
+                <a href="/terms" class="text-light text-decoration-none me-3">Terms</a>
+                <a href="/sitemap.xml" class="text-secondary text-decoration-none">Sitemap</a>
+            </div>
+        </div>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<?= $this->renderSection('scripts') ?>
+</body>
+</html>

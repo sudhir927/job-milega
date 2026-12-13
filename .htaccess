@@ -1,0 +1,6 @@
+# Root .htaccess - forwards requests to public/ when document root cannot be changed (e.g. shared hosting)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^$ public/ [L]
+    RewriteRule ((?s).*) public/$1 [L]
+</IfModule>
