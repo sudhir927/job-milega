@@ -209,6 +209,13 @@ class Database extends Config
             $this->default['username'] = (string) (env('database.default.username') ?: $this->default['username']);
             $this->default['password'] = (string) (env('database.default.password') ?: $this->default['password']);
             $this->default['encrypt']  = ['ssl_verify' => false];
+        } elseif (is_dir('/var/www/html')) {
+            $this->default['hostname'] = 'gateway01.ap-northeast-1.prod.aws.tidbcloud.com';
+            $this->default['port']     = 4000;
+            $this->default['database'] = 'sys';
+            $this->default['username'] = '3DSa9qkiBgSsw48.root';
+            $this->default['password'] = 'B3wIfgJf9Hs1qr3W';
+            $this->default['encrypt']  = ['ssl_verify' => false];
         }
     }
 }
