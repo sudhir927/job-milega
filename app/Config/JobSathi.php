@@ -41,9 +41,6 @@ class JobSathi extends BaseConfig
         $this->jwtRefreshTtl         = (int) env('jwt.refreshTtl', $this->jwtRefreshTtl);
 
         $this->otpDriver             = (string) env('otp.driver', $this->otpDriver);
-        if (is_dir('/var/www/html') && $this->otpDriver === 'dev') {
-            $this->otpDriver = 'email';
-        }
         $this->otpDevCode            = (string) env('otp.devCode', $this->otpDevCode);
         $this->otpExpirySeconds      = (int) env('otp.expirySeconds', $this->otpExpirySeconds);
         $this->otpMaxAttempts        = (int) env('otp.maxAttempts', $this->otpMaxAttempts);
