@@ -71,7 +71,7 @@ class SeekerController extends WebBaseController
             return redirect()->to('/seeker/dashboard')->with('error', 'Photo must be JPG, PNG, or WEBP under 2 MB.');
         }
 
-        $targetDir = rtrim(FCPATH, '/\\') . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR . 'seekers' . DIRECTORY_SEPARATOR . 'photos';
+        $targetDir = rtrim(WRITEPATH, '/\\') . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR . 'seekers' . DIRECTORY_SEPARATOR . 'photos';
         if (! is_dir($targetDir)) {
             mkdir($targetDir, 0775, true);
         }
@@ -81,10 +81,20 @@ class SeekerController extends WebBaseController
 
         model(\App\Models\SeekerProfileModel::class)
             ->where('user_id', (int) $this->webUserId())
-            ->set(['photo' => 'uploads/seekers/photos/' . $newName])
+            ->set(['photo' => 'seeker/photo/' . $newName])
             ->update();
 
         return redirect()->to('/seeker/dashboard')->with('success', 'Profile photo updated.');
+    }
+
+    public function servePhoto(string $filename)
+    {
+        $fullPath = rtrim(WRITEPATH, '/\\') . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR . 'seekers' . DIRECTORY_SEPARATOR . 'photos' . DIRECTORY_SEPARATOR . basename($filename);
+        if (! is_file($fullPath)) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
+
+        return $this->response->download($fullPath, null)->inline();
     }
 
     public function uploadResume(): RedirectResponse
