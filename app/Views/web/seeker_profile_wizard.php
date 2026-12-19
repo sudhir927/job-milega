@@ -68,11 +68,33 @@
                     <div class="wizard-step d-none" data-step="2">
                         <h2 class="h4 fw-bold mb-1">Employment details</h2>
                         <p class="small text-secondary mb-4">These details help recruiters identify your professional experience.</p>
+
+                        <!-- Currently employed -->
+                        <div class="mb-4">
+                            <label class="form-label small fw-semibold d-block">Are you currently employed?<span class="text-danger">*</span></label>
+                            <div class="d-flex gap-2">
+                                <input type="radio" class="btn-check" name="is_employed" id="empYes" value="yes" checked>
+                                <label class="btn btn-outline-secondary rounded-pill px-4 py-1 small" for="empYes">Yes</label>
+                                <input type="radio" class="btn-check" name="is_employed" id="empNo" value="no">
+                                <label class="btn btn-outline-secondary rounded-pill px-4 py-1 small" for="empNo">No</label>
+                            </div>
+                        </div>
+
                         <div class="row g-3 mb-4">
                             <div class="col-md-6">
-                                <label class="form-label small fw-semibold">Total Work Experience (Years)</label>
-                                <input type="number" min="0" max="50" step="0.5" name="experience_years" class="form-control rounded-3" value="<?= esc((string) ($profile['experience_years'] ?? '0')) ?>">
+                                <label class="form-label small fw-semibold">Total Work Experience (Years)<span class="text-danger">*</span></label>
+                                <input type="number" min="0" max="50" step="0.5" name="experience_years" class="form-control rounded-pill px-3" value="<?= esc((string) ($profile['experience_years'] ?? '0')) ?>">
                             </div>
+                        </div>
+
+                        <!-- Company name & Current job title -->
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Company name<span class="text-danger">*</span></label>
+                            <input type="text" name="current_company" class="form-control rounded-pill px-3" placeholder="Eg. Amazon">
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label small fw-semibold">Current job title<span class="text-danger">*</span></label>
+                            <input type="text" name="current_title" class="form-control rounded-pill px-3" placeholder="Eg. Software Engineer">
                         </div>
 
                         <!-- Duration -->
@@ -108,6 +130,22 @@
                             </div>
                         </div>
 
+                        <!-- Industry & Department -->
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Industry<span class="text-danger">*</span></label>
+                            <input type="text" name="industry" class="form-control rounded-pill px-3" placeholder="Eg. IT Services & Consulting">
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label small fw-semibold">Department</label>
+                            <input type="text" name="department" id="departmentInput" class="form-control rounded-pill px-3 mb-2" placeholder="Select your department / area of expertise">
+                            <div class="small text-muted mb-1">Suggestions:</div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <?php foreach (['Engineering - Software & QA', 'IT & Information Security', 'Sales & Business Development', 'Marketing', 'Customer Success'] as $dept): ?>
+                                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill js-pick-dept" data-val="<?= esc($dept) ?>"><?= esc($dept) ?></button>
+                                <?php endforeach; ?>
+                            </div>
+                        </div>
+
                         <div class="d-flex gap-2 mt-4">
                             <button type="button" class="btn btn-outline-secondary rounded-pill px-4 js-prev">Back</button>
                             <button type="button" class="btn btn-primary rounded-pill px-4 fw-semibold js-next">Save and continue</button>
@@ -124,7 +162,13 @@
                         </div>
                         <div class="mb-4">
                             <label class="form-label small fw-semibold">Key Skills (comma separated)</label>
-                            <input type="text" name="skills" class="form-control rounded-3" value="<?= esc(implode(', ', (array) ($profile['skills'] ?? []))) ?>" placeholder="e.g. Sales, Excel, PHP, Telecalling">
+                            <input type="text" name="skills" id="skillsInput" class="form-control rounded-pill px-3 mb-2" value="<?= esc(implode(', ', (array) ($profile['skills'] ?? []))) ?>" placeholder="e.g. Sales, Excel, PHP, Telecalling">
+                            <div class="small text-muted mb-1">Suggestions:</div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <?php foreach (['PHP', 'Python', 'React', 'Sales', 'Excel', 'Marketing', 'Telecalling', 'Java', 'Node.js', 'SQL'] as $sk): ?>
+                                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill js-add-skill" data-skill="<?= esc($sk) ?>"><?= esc($sk) ?> +</button>
+                                <?php endforeach; ?>
+                            </div>
                         </div>
                         <div class="d-flex gap-2">
                             <button type="button" class="btn btn-outline-secondary rounded-pill px-4 js-prev">Back</button>
@@ -181,6 +225,23 @@
 
         document.querySelectorAll('.js-next').forEach(b => b.addEventListener('click', () => showStep(Math.min(4, current + 1))));
         document.querySelectorAll('.js-prev').forEach(b => b.addEventListener('click', () => showStep(Math.max(1, current - 1))));
+
+        const deptInput = document.getElementById('departmentInput');
+        document.querySelectorAll('.js-pick-dept').forEach(btn => {
+            btn.addEventListener('click', () => { if (deptInput) deptInput.value = btn.dataset.val; });
+        });
+
+        const skillsInput = document.getElementById('skillsInput');
+        document.querySelectorAll('.js-add-skill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (!skillsInput) return;
+                const existing = skillsInput.value.split(',').map(s => s.trim()).filter(Boolean);
+                if (!existing.includes(btn.dataset.skill)) {
+                    existing.push(btn.dataset.skill);
+                    skillsInput.value = existing.join(', ');
+                }
+            });
+        });
     })();
 </script>
 <?= $this->endSection() ?>
