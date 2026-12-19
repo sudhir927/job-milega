@@ -7,11 +7,14 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body { background-color: #f4f6f9; }
-        .sidebar { min-height: 100vh; background: #1e293b; color: #cbd5e1; width: 245px; }
-        .sidebar a { color: #cbd5e1; text-decoration: none; padding: .55rem 1rem; display: block; border-radius: .375rem; font-size: .92rem; }
-        .sidebar a:hover, .sidebar a.active { background: #334155; color: #fff; }
+        body { background-color: #F8F9FA; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #121224; }
+        .sidebar { min-height: 100vh; background: #121224; color: #cbd5e1; width: 250px; }
+        .sidebar a { color: #94a3b8; text-decoration: none; padding: .6rem 1rem; display: block; border-radius: .6rem; font-size: .92rem; font-weight: 500; transition: all .15s ease; }
+        .sidebar a:hover { background: rgba(255,255,255,0.08); color: #fff; }
+        .sidebar a.active { background: #275DF5; color: #fff; }
+        .card { border: 1px solid #E7E9F0; border-radius: 1rem; box-shadow: 0 4px 16px rgba(18, 18, 36, 0.04); }
         @media (max-width: 991.98px) { .sidebar { width: 100%; min-height: auto; } }
     </style>
 </head>
