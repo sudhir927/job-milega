@@ -193,6 +193,54 @@
         <?php endforeach; ?>
     </div>
 
+    <!-- Naukri-style Interview Prep Section -->
+    <div class="portal-card p-4 mb-5" style="background:linear-gradient(135deg,#FFF7F3 0%,#F8F9FA 100%);">
+        <div class="row g-3 align-items-stretch">
+            <div class="col-lg-3 d-flex flex-column justify-content-center p-3">
+                <span class="badge rounded-pill align-self-start mb-2 px-3 py-1" style="background:var(--jm-soft-blue);color:var(--jm-primary);">by Job Milega</span>
+                <h2 class="h4 fw-bold mb-2">Prepare for your next interview</h2>
+                <p class="small text-secondary mb-0">Explore top hiring companies and role-based openings.</p>
+            </div>
+            <div class="col-lg-5">
+                <div class="portal-card bg-white p-3 h-100">
+                    <div class="fw-bold mb-3">Interview questions by company</div>
+                    <div class="row g-2">
+                        <?php foreach (['TCS' => '2.5K+', 'Accenture' => '2K+', 'Amazon' => '1.7K+', 'Flipkart' => '488', 'Cognizant' => '1.6K+', 'Infosys' => '1.9K+'] as $coName => $cnt): ?>
+                            <div class="col-6">
+                                <a href="/jobs?q=<?= urlencode($coName) ?>" class="d-flex align-items-center justify-content-between p-2 rounded-3 border text-decoration-none text-dark job-card">
+                                    <div>
+                                        <div class="fw-semibold small"><?= esc($coName) ?></div>
+                                        <div class="text-muted" style="font-size:.72rem;"><?= esc($cnt) ?> Interviews</div>
+                                    </div>
+                                    <i class="bi bi-chevron-right small text-secondary"></i>
+                                </a>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                    <div class="text-center mt-3">
+                        <a href="/companies" class="small fw-semibold text-decoration-none">View all companies <i class="bi bi-chevron-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="portal-card bg-white p-3 h-100">
+                    <div class="fw-bold mb-3">Interview questions by role</div>
+                    <div class="d-grid gap-2">
+                        <?php foreach (['Software Engineer' => '7.2K+', 'Business Analyst' => '2.8K+', 'Sales & Marketing' => '991', 'HR Executive' => '894', 'Quality Engineer' => '1.3K+'] as $roleName => $qCnt): ?>
+                            <a href="/jobs?q=<?= urlencode($roleName) ?>" class="d-flex justify-content-between align-items-center py-1 border-bottom text-decoration-none text-dark small">
+                                <span class="fw-medium"><?= esc($roleName) ?></span>
+                                <span class="text-muted" style="font-size:.78rem;">(<?= esc($qCnt) ?> questions)</span>
+                            </a>
+                        <?php endforeach; ?>
+                    </div>
+                    <div class="text-center mt-3">
+                        <a href="/jobs" class="small fw-semibold text-decoration-none">View all roles <i class="bi bi-chevron-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Naukri-style Split CTA Banner -->
     <div class="portal-card p-4 p-md-5 mb-4" style="background:linear-gradient(135deg,#EEF2FF 0%,#FFFFFF 60%,#FFF5F2 100%);">
         <div class="row align-items-center g-4">
