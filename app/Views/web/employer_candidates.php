@@ -108,5 +108,7 @@
             <?php endforeach; ?>
         </div>
     <?php endif; ?>
+        </div>
+    </div>
 </div>
 <?= $this->endSection() ?>
