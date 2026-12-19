@@ -7,6 +7,7 @@
         <h1 class="display-6 fw-bold mb-2">Accelerate your job search with <span style="color:#D97706;">PRO</span></h1>
         <p class="lead text-secondary mb-4">Get hired faster with smart resume tools, one-click auto apply, and curated interview preparation.</p>
         <div class="d-flex flex-wrap justify-content-center gap-2">
+            <a href="/pricing" class="btn btn-accent rounded-pill px-4 fw-semibold"><i class="bi bi-lightning-charge-fill me-1"></i>Buy Pro Plan</a>
             <a href="/seeker/dashboard" class="btn btn-primary rounded-pill px-4 fw-semibold">Update Profile &amp; Resume</a>
             <a href="/jobs" class="btn btn-outline-primary rounded-pill px-4 fw-semibold">Browse Jobs</a>
         </div>
