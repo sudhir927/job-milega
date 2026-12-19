@@ -65,6 +65,14 @@
                     </div>
 
                     <!-- Step 2: Employment -->
+                    <?php
+                        $empRow = model(\App\Models\SeekerProfileModel::class)
+                            ->where('user_id', (int) session()->get('web_user_id'))
+                            ->first();
+                        $savedEmp      = $empRow->is_employed ?? 'yes';
+                        $savedCurrency = $empRow->salary_currency ?? 'INR';
+                        $savedNotice   = $empRow->notice_period ?? '15 Days or less';
+                    ?>
                     <div class="wizard-step d-none" data-step="2">
                         <h2 class="h4 fw-bold mb-1">Employment details</h2>
                         <p class="small text-secondary mb-4">These details help recruiters identify your professional experience.</p>
@@ -73,9 +81,9 @@
                         <div class="mb-4">
                             <label class="form-label small fw-semibold d-block">Are you currently employed?<span class="text-danger">*</span></label>
                             <div class="d-flex gap-2">
-                                <input type="radio" class="btn-check" name="is_employed" id="empYes" value="yes" checked>
+                                <input type="radio" class="btn-check" name="is_employed" id="empYes" value="yes" <?= $savedEmp !== 'no' ? 'checked' : '' ?>>
                                 <label class="btn btn-outline-secondary rounded-pill px-4 py-1 small" for="empYes">Yes</label>
-                                <input type="radio" class="btn-check" name="is_employed" id="empNo" value="no">
+                                <input type="radio" class="btn-check" name="is_employed" id="empNo" value="no" <?= $savedEmp === 'no' ? 'checked' : '' ?>>
                                 <label class="btn btn-outline-secondary rounded-pill px-4 py-1 small" for="empNo">No</label>
                             </div>
                         </div>
@@ -90,18 +98,18 @@
                         <!-- Company name & Current job title -->
                         <div class="mb-3">
                             <label class="form-label small fw-semibold">Company name<span class="text-danger">*</span></label>
-                            <input type="text" name="current_company" class="form-control rounded-pill px-3" placeholder="Eg. Amazon">
+                            <input type="text" name="current_company" class="form-control rounded-pill px-3" value="<?= esc($empRow->current_company ?? '') ?>" placeholder="Eg. Amazon">
                         </div>
                         <div class="mb-4">
                             <label class="form-label small fw-semibold">Current job title<span class="text-danger">*</span></label>
-                            <input type="text" name="current_title" class="form-control rounded-pill px-3" placeholder="Eg. Software Engineer">
+                            <input type="text" name="current_title" class="form-control rounded-pill px-3" value="<?= esc($empRow->current_title ?? '') ?>" placeholder="Eg. Software Engineer">
                         </div>
 
                         <!-- Duration -->
                         <div class="mb-4">
                             <label class="form-label small fw-semibold">Duration<span class="text-danger">*</span></label>
                             <div class="d-flex align-items-center gap-2">
-                                <input type="month" name="employment_from" class="form-control rounded-pill px-3" placeholder="MM/YYYY">
+                                <input type="month" name="employment_from" class="form-control rounded-pill px-3" value="<?= esc($empRow->employment_from ?? '') ?>" placeholder="MM/YYYY">
                                 <span class="small fw-semibold text-dark px-1">To</span>
                                 <input type="text" class="form-control rounded-pill px-3 bg-light text-dark" value="Present" readonly>
                             </div>
@@ -112,8 +120,8 @@
                             <label class="form-label small fw-semibold">Annual salary<span class="text-danger">*</span></label>
                             <div class="d-flex gap-2">
                                 <select name="salary_currency" class="form-select rounded-pill text-center" style="max-width:85px;">
-                                    <option value="INR" selected>₹</option>
-                                    <option value="USD">$</option>
+                                    <option value="INR" <?= $savedCurrency === 'INR' ? 'selected' : '' ?>>₹</option>
+                                    <option value="USD" <?= $savedCurrency === 'USD' ? 'selected' : '' ?>>$</option>
                                 </select>
                                 <input type="number" min="0" name="expected_salary" class="form-control rounded-pill px-3" value="<?= esc((string) ($profile['expected_salary'] ?? '')) ?>" placeholder="Eg. 5,64,000">
                             </div>
@@ -124,7 +132,7 @@
                             <label class="form-label small fw-semibold d-block">Notice period<span class="text-danger">*</span></label>
                             <div class="d-flex flex-wrap gap-2">
                                 <?php foreach (['15 Days or less', '1 Month', '2 Months', '3 Months', 'More than 3 Months'] as $i => $np): ?>
-                                    <input type="radio" class="btn-check" name="notice_period" id="np<?= $i ?>" value="<?= esc($np) ?>" <?= $i === 0 ? 'checked' : '' ?>>
+                                    <input type="radio" class="btn-check" name="notice_period" id="np<?= $i ?>" value="<?= esc($np) ?>" <?= $savedNotice === $np ? 'checked' : '' ?>>
                                     <label class="btn btn-outline-secondary rounded-pill px-3 py-1 small" for="np<?= $i ?>"><?= esc($np) ?></label>
                                 <?php endforeach; ?>
                             </div>
@@ -133,11 +141,11 @@
                         <!-- Industry & Department -->
                         <div class="mb-3">
                             <label class="form-label small fw-semibold">Industry<span class="text-danger">*</span></label>
-                            <input type="text" name="industry" class="form-control rounded-pill px-3" placeholder="Eg. IT Services & Consulting">
+                            <input type="text" name="industry" class="form-control rounded-pill px-3" value="<?= esc($empRow->industry ?? '') ?>" placeholder="Eg. IT Services & Consulting">
                         </div>
                         <div class="mb-4">
                             <label class="form-label small fw-semibold">Department</label>
-                            <input type="text" name="department" id="departmentInput" class="form-control rounded-pill px-3 mb-2" placeholder="Select your department / area of expertise">
+                            <input type="text" name="department" id="departmentInput" class="form-control rounded-pill px-3 mb-2" value="<?= esc($empRow->department ?? '') ?>" placeholder="Select your department / area of expertise">
                             <div class="small text-muted mb-1">Suggestions:</div>
                             <div class="d-flex flex-wrap gap-2">
                                 <?php foreach (['Engineering - Software & QA', 'IT & Information Security', 'Sales & Business Development', 'Marketing', 'Customer Success'] as $dept): ?>
