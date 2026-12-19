@@ -29,8 +29,12 @@
         <div class="progress-bar bg-success" style="width: <?= (int) $profile['profile_complete_percent'] ?>%"></div>
     </div>
     <?php
+        $empRow = model(\App\Models\SeekerProfileModel::class)
+            ->where('user_id', (int) session()->get('web_user_id'))
+            ->first();
+        $photoPath = (string) ($empRow->photo ?? '');
         $tips = [];
-        if (empty($profile['photo'])) { $tips[] = 'Upload profile photo'; }
+        if ($photoPath === '') { $tips[] = 'Upload profile photo'; }
         if (empty($profile['has_resume'])) { $tips[] = 'Upload your resume'; }
         if (empty($profile['skills'])) { $tips[] = 'Add your key skills'; }
     ?>
@@ -46,8 +50,8 @@
         <div class="col-lg-5">
             <div class="portal-card bg-white p-3 mb-3">
                 <div class="d-flex align-items-center gap-3 mb-3">
-                    <?php if (! empty($profile['photo'])): ?>
-                        <img src="/<?= esc(ltrim((string) $profile['photo'], '/')) ?>" alt="Profile Photo" class="rounded-circle border" style="width:72px;height:72px;object-fit:cover;">
+                    <?php if ($photoPath !== ''): ?>
+                        <img src="/<?= esc(ltrim($photoPath, '/')) ?>" alt="Profile Photo" class="rounded-circle border" style="width:72px;height:72px;object-fit:cover;">
                     <?php else: ?>
                         <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold fs-3" style="width:72px;height:72px;background:var(--jm-soft-blue);color:var(--jm-primary);">
                             <?= esc(mb_substr((string) ($profile['name'] ?? 'U'), 0, 1)) ?>
