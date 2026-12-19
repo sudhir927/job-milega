@@ -28,6 +28,7 @@
             --jm-text: #121224;
             --jm-muted: #52576B;
         }
+        html { scroll-behavior: smooth; }
         body {
             background-color: var(--jm-bg);
             color: var(--jm-text);
@@ -76,12 +77,30 @@
             background: var(--jm-surface);
             border: 1px solid var(--jm-border);
             border-radius: 1rem;
-            transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+            transition: transform .22s cubic-bezier(.22,1,.36,1), box-shadow .22s ease, border-color .22s ease;
         }
         .job-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(39, 93, 245, 0.08);
-            border-color: #C7D5FE;
+            transform: translateY(-4px);
+            box-shadow: 0 14px 32px rgba(39, 93, 245, 0.12);
+            border-color: var(--jm-primary);
+        }
+        .job-card .card-hover-info {
+            opacity: 0;
+            transform: translateY(4px);
+            transition: opacity .2s ease, transform .2s ease;
+        }
+        .job-card:hover .card-hover-info {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity .5s ease, transform .5s cubic-bezier(.22,1,.36,1);
+        }
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
         }
         .portal-hero {
             background: linear-gradient(180deg, #F0F4FF 0%, #F8F9FA 100%);
@@ -192,6 +211,26 @@
     </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    (function () {
+        const targets = document.querySelectorAll('.job-card, .portal-card');
+        if (!('IntersectionObserver' in window) || targets.length === 0) return;
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08 });
+
+        targets.forEach((el) => {
+            el.classList.add('reveal-on-scroll');
+            observer.observe(el);
+        });
+    })();
+</script>
 <?= $this->renderSection('scripts') ?>
 </body>
 </html>
