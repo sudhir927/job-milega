@@ -86,11 +86,11 @@
                                 </div>
                                 <div class="d-flex align-items-center gap-2">
                                     <?php if (session()->get('web_user_role') === 'job_seeker'): ?>
-                                        <form method="post" action="/seeker/jobs/<?= (int) $job['id'] ?>/save" class="m-0">
+                                        <form method="post" action="/jobs/<?= (int) $job['id'] ?>/save" class="m-0">
                                             <?= csrf_field() ?>
                                             <button class="btn btn-sm btn-outline-secondary rounded-pill" title="Save Job"><i class="bi bi-heart"></i></button>
                                         </form>
-                                        <form method="post" action="/seeker/jobs/<?= (int) $job['id'] ?>/apply" class="m-0">
+                                        <form method="post" action="/jobs/<?= (int) $job['id'] ?>/apply" class="m-0">
                                             <?= csrf_field() ?>
                                             <button class="btn btn-sm btn-primary rounded-pill px-3">Quick Apply</button>
                                         </form>
