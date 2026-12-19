@@ -255,22 +255,60 @@
     <?= $this->renderSection('content') ?>
 </main>
 
-<footer class="text-light py-4 mt-5" style="background-color:#121224;">
+<footer class="bg-white border-top py-5 mt-5">
     <div class="container">
-        <div class="row g-3 align-items-center">
-            <div class="col-md-6">
-                <div class="fw-bold fs-5">Job <span style="color:#FF7555;">Milega</span></div>
-                <div class="small text-secondary">Find opportunities. Connect with employers. Grow your career.</div>
+        <div class="row g-4 align-items-start">
+            <div class="col-12 col-md-3">
+                <a class="navbar-brand fw-bold d-flex align-items-center gap-2 mb-3 text-decoration-none" href="/">
+                    <span class="d-inline-flex align-items-center justify-content-center rounded-circle text-white" style="width:34px;height:34px;background:var(--jm-primary);">
+                        <i class="bi bi-briefcase-fill fs-6"></i>
+                    </span>
+                    <span style="color:var(--jm-text);letter-spacing:-0.3px;">Job <span style="color:var(--jm-primary);">Milega</span></span>
+                </a>
+                <div class="small fw-semibold mb-2">Connect with us</div>
+                <div class="d-flex gap-3 text-secondary fs-5">
+                    <a href="#" class="text-secondary"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="text-secondary"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="text-secondary"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" class="text-secondary"><i class="bi bi-linkedin"></i></a>
+                </div>
             </div>
-            <div class="col-md-6 text-md-end small">
-                <a href="/about" class="text-light text-decoration-none me-3">About</a>
-                <a href="/contact" class="text-light text-decoration-none me-3">Contact</a>
-                <a href="/companies" class="text-light text-decoration-none me-3">Companies</a>
-                <a href="/pricing" class="text-light text-decoration-none me-3">Pricing</a>
-                <a href="/privacy" class="text-light text-decoration-none me-3">Privacy</a>
-                <a href="/terms" class="text-light text-decoration-none me-3">Terms</a>
+            <div class="col-4 col-md-2 small d-grid gap-2">
+                <a href="/about" class="text-secondary text-decoration-none">About us</a>
+                <a href="/jobs" class="text-secondary text-decoration-none">Browse jobs</a>
+                <a href="/login?role=employer" class="text-secondary text-decoration-none">Employer home</a>
+                <a href="/companies" class="text-secondary text-decoration-none">Companies</a>
+            </div>
+            <div class="col-4 col-md-2 small d-grid gap-2">
+                <a href="/contact" class="text-secondary text-decoration-none">Help center</a>
+                <a href="/interviews" class="text-secondary text-decoration-none">Interview prep</a>
+                <a href="/pricing" class="text-secondary text-decoration-none">Hiring plans</a>
                 <a href="/sitemap.xml" class="text-secondary text-decoration-none">Sitemap</a>
             </div>
+            <div class="col-4 col-md-2 small d-grid gap-2">
+                <a href="/privacy" class="text-secondary text-decoration-none">Privacy policy</a>
+                <a href="/terms" class="text-secondary text-decoration-none">Terms &amp; conditions</a>
+                <a href="/contact" class="text-secondary text-decoration-none">Report issue</a>
+            </div>
+            <div class="col-12 col-md-3">
+                <div class="portal-card p-3 bg-light">
+                    <div class="fw-bold small mb-1">Apply on the go</div>
+                    <div class="text-secondary mb-2" style="font-size:.78rem;">Get real-time job updates on our App</div>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="btn btn-dark btn-sm rounded-3 px-2 py-1 d-flex align-items-center gap-1" style="font-size:.75rem;">
+                            <i class="bi bi-google-play"></i> Google Play
+                        </a>
+                        <a href="#" class="btn btn-dark btn-sm rounded-3 px-2 py-1 d-flex align-items-center gap-1" style="font-size:.75rem;">
+                            <i class="bi bi-apple"></i> App Store
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <hr class="my-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center small text-secondary">
+            <div>All trademarks are the property of their respective owners.</div>
+            <div>All rights reserved &copy; <?= date('Y') ?> Job Milega.</div>
         </div>
     </div>
 </footer>
