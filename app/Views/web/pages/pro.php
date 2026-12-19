@@ -15,6 +15,29 @@
 </section>
 
 <div class="container py-5">
+    <h2 class="h4 fw-bold text-center mb-4">Job Seeker Pro Plans</h2>
+    <div class="row g-4 mb-5">
+        <?php
+            $proPlans = [
+                ['name' => 'Pro Starter', 'price' => '500', 'days' => '30 days', 'badge' => 'Priority Tag', 'desc' => 'Show PRO badge on your profile & rank above free users.'],
+                ['name' => 'Pro Plus', 'price' => '1,000', 'days' => '60 days', 'badge' => 'Most Popular', 'desc' => 'Top placement in recruiter searches + Priority shortlist tag.'],
+                ['name' => 'Pro Max', 'price' => '2,000', 'days' => '90 days', 'badge' => 'Top Spotlight', 'desc' => 'Maximum visibility to top companies + Featured candidate tag.'],
+            ];
+        ?>
+        <?php foreach ($proPlans as $pp): ?>
+            <div class="col-md-4">
+                <div class="portal-card job-card bg-white p-4 h-100 d-flex flex-column">
+                    <span class="badge rounded-pill align-self-start mb-2" style="background:var(--jm-soft-blue);color:var(--jm-primary);"><?= esc($pp['badge']) ?></span>
+                    <h3 class="h5 fw-bold mb-1"><?= esc($pp['name']) ?></h3>
+                    <div class="fs-3 fw-bold text-primary mb-1">₹<?= esc($pp['price']) ?></div>
+                    <div class="small text-secondary mb-3">Valid for <?= esc($pp['days']) ?></div>
+                    <p class="small text-secondary flex-grow-1"><?= esc($pp['desc']) ?></p>
+                    <a href="/pricing" class="btn btn-primary rounded-pill w-100 fw-semibold mt-2">Buy <?= esc($pp['name']) ?></a>
+                </div>
+            </div>
+        <?php endforeach; ?>
+    </div>
+
     <div class="row g-4">
         <div class="col-md-4">
             <div class="portal-card job-card bg-white p-4 h-100">
