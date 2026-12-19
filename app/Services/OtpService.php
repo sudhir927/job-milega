@@ -142,12 +142,37 @@ class OtpService
 
     private function dispatchEmail(string $toEmail, string $otp, int $expiresIn): void
     {
-        $minutes = (int) ceil($expiresIn / 60);
+        $minutes   = max(1, (int) ceil($expiresIn / 60));
+        $resendKey = env('RESEND_API_KEY');
+        if (is_string($resendKey) && $resendKey !== '') {
+            try {
+                $client = Services::curlrequest(['timeout' => 10]);
+                $res    = $client->post('https://api.resend.com/emails', [
+                    'headers' => [
+                        'Authorization' => 'Bearer ' . $resendKey,
+                        'Content-Type'  => 'application/json',
+                    ],
+                    'json' => [
+                        'from'    => 'Job Milega <onboarding@resend.dev>',
+                        'to'      => [$toEmail],
+                        'subject' => 'Job Milega Login OTP',
+                        'text'    => "Your Job Milega verification code is {$otp}. It is valid for {$minutes} minutes.",
+                    ],
+                ]);
+                if ($res->getStatusCode() >= 200 && $res->getStatusCode() < 300) {
+                    return;
+                }
+            } catch (\Throwable $e) {
+                log_message('error', 'Resend OTP failed: {msg}', ['msg' => $e->getMessage()]);
+            }
+            throw new AuthException('Unable to send OTP email right now. Please try again.', 500);
+        }
+
         $email   = Services::email();
         $email->setTo($toEmail);
-        $email->setSubject('JobSathi Login OTP');
+        $email->setSubject('Job Milega Login OTP');
         $email->setMessage(
-            "Your JobSathi verification code is {$otp}. It is valid for {$minutes} minutes. Do not share it with anyone."
+            "Your Job Milega verification code is {$otp}. It is valid for {$minutes} minutes. Do not share it with anyone."
         );
 
         if (! $email->send()) {
