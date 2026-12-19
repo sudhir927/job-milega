@@ -36,8 +36,21 @@
                             <?php endif; ?>
                         </div>
                     <?php endif; ?>
-                    <form method="post" action="/employer/company">
+                    <form method="post" action="/employer/company" enctype="multipart/form-data">
                         <?= csrf_field() ?>
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <?php if (! empty($co['logo'])): ?>
+                                <img src="/<?= esc(ltrim((string) $co['logo'], '/')) ?>" alt="Company Logo" class="rounded border bg-white" style="width:56px;height:56px;object-fit:contain;">
+                            <?php else: ?>
+                                <div class="rounded d-flex align-items-center justify-content-center fw-bold fs-4" style="width:56px;height:56px;background:var(--jm-soft-blue);color:var(--jm-primary);">
+                                    <?= esc(mb_substr((string) ($co['name'] ?? 'C'), 0, 1)) ?>
+                                </div>
+                            <?php endif; ?>
+                            <div class="flex-grow-1">
+                                <label class="form-label small mb-1">Company Logo (JPG/PNG/WEBP)</label>
+                                <input type="file" name="logo" class="form-control form-control-sm" accept=".jpg,.jpeg,.png,.webp">
+                            </div>
+                        </div>
                         <div class="mb-2"><label class="form-label small">Company Name</label><input type="text" name="name" class="form-control" value="<?= esc($co['name'] ?? '') ?>" required></div>
                         <div class="row g-2 mb-2">
                             <div class="col-6"><label class="form-label small">Industry</label><input type="text" name="industry" class="form-control" value="<?= esc($co['industry'] ?? '') ?>"></div>
@@ -52,7 +65,11 @@
                             </div>
                         </div>
                         <div class="mb-2"><label class="form-label small">Address</label><input type="text" name="address" class="form-control" value="<?= esc($co['address'] ?? '') ?>"></div>
-                        <div class="mb-3"><label class="form-label small">About Company</label><textarea name="about" rows="2" class="form-control"><?= esc($co['about'] ?? '') ?></textarea></div>
+                        <div class="mb-2"><label class="form-label small">About Company</label><textarea name="about" rows="2" class="form-control"><?= esc($co['about'] ?? '') ?></textarea></div>
+                        <div class="mb-3">
+                            <label class="form-label small">Verification / Registration Document (GST, PAN, or Certificate - PDF/JPG/PNG)</label>
+                            <input type="file" name="document" class="form-control form-control-sm" accept=".pdf,.jpg,.jpeg,.png">
+                        </div>
                         <button class="btn btn-outline-primary w-100">Save Company</button>
                     </form>
                 </div>

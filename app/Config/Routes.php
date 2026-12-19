@@ -13,6 +13,7 @@ $routes->group('', ['namespace' => 'App\Controllers\Web'], static function (Rout
     $routes->get('companies', 'CompanyController::index');
     $routes->get('companies/(:num)', 'CompanyController::show/$1');
     $routes->get('seeker/photo/(:segment)', 'SeekerController::servePhoto/$1');
+    $routes->get('company/logo/(:segment)', 'EmployerController::serveLogo/$1');
 
     // Static pages
     $routes->get('pricing', 'PageController::pricing');
@@ -184,6 +185,7 @@ $routes->group('api/v1', ['namespace' => 'App\Controllers\Api\V1', 'filter' => '
     $routes->get('companies', 'CompanyController::index');
     $routes->get('companies/(:num)', 'CompanyController::show/$1');
     $routes->get('seeker/photo/(:segment)', 'SeekerController::servePhoto/$1');
+    $routes->get('company/logo/(:segment)', 'EmployerController::serveLogo/$1');
 
     // Job Actions (Apply, Save, Report)
     $routes->post('jobs/(:num)/apply', 'JobController::apply/$1', ['filter' => ['jwt', 'role:job_seeker']]);

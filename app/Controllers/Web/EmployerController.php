@@ -254,6 +254,16 @@ class EmployerController extends WebBaseController
         return $this->response->download($fullPath, null)->inline();
     }
 
+    public function serveLogo(string $filename)
+    {
+        $fullPath = rtrim(WRITEPATH, '/\\') . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR . 'companies' . DIRECTORY_SEPARATOR . 'logos' . DIRECTORY_SEPARATOR . basename($filename);
+        if (! is_file($fullPath)) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
+
+        return $this->response->download($fullPath, null)->inline();
+    }
+
     public function createPaymentOrder(): ResponseInterface
     {
         $planId = $this->request->getPost('plan_id');
