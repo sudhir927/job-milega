@@ -59,6 +59,17 @@ class SeekerController extends WebBaseController
         }
     }
 
+    public function profileWizard(): string
+    {
+        $profile = (new SeekerProfileService())->getProfile((int) $this->webUserId());
+
+        return view('web/seeker_profile_wizard', [
+            'metaTitle' => 'Complete Your Profile - Job Milega',
+            'profile'   => $profile,
+            'cities'    => $this->activeCities(),
+        ]);
+    }
+
     public function activatePro()
     {
         $planName = trim((string) ($this->request->getPost('plan_name') ?? 'Pro Starter'));

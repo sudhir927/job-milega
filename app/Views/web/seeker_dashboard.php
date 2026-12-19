@@ -71,7 +71,10 @@
                 </form>
             </div>
             <div class="portal-card bg-white p-4">
-                <div class="fw-bold mb-3">Update Profile</div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="fw-bold">Update Profile</div>
+                    <a href="/seeker/profile-wizard" class="btn btn-sm btn-outline-primary rounded-pill">Step-by-Step Wizard</a>
+                </div>
                 <div class="card-body p-0">
                     <form method="post" action="/seeker/profile">
                         <?= csrf_field() ?>
