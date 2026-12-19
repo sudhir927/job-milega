@@ -98,7 +98,7 @@
                 ?>
                 <div class="col-12 col-lg-6">
                     <article class="portal-card job-card bg-white h-100">
-                        <div class="card-body">
+                        <div class="card-body p-4">
                             <div class="d-flex justify-content-between align-items-start gap-2">
                                 <div class="d-flex align-items-center gap-3">
                                     <?php if ($cPhoto !== ''): ?>
