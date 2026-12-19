@@ -78,17 +78,58 @@
     <?php else: ?>
         <div class="row g-3">
             <?php foreach ($candidates as $candidate): ?>
+                <?php
+                    $cProf = model(\App\Models\SeekerProfileModel::class)
+                        ->where('user_id', (int) $candidate['seeker_id'])
+                        ->first();
+                    $cPhoto = (string) ($cProf->photo ?? '');
+                    $cResume = (string) ($cProf->resume_path ?? '');
+                    $cComplete = $cPhoto !== '' && $cResume !== '' && ! empty($candidate['skills']) && ! empty($candidate['name']);
+                    $cPct = $cComplete ? 100 : (int) ($candidate['profile_complete_percent'] ?? 0);
+                    $cPro = db_connect()->table('subscriptions s')
+                        ->select('p.name AS plan_name')
+                        ->join('plans p', 'p.id = s.plan_id')
+                        ->where('s.user_id', (int) $candidate['seeker_id'])
+                        ->where('s.status', 'active')
+                        ->where('s.end_date >=', date('Y-m-d'))
+                        ->orderBy('s.id', 'DESC')
+                        ->get()
+                        ->getRowArray();
+                ?>
                 <div class="col-12 col-lg-6">
-                    <article class="card border-0 shadow-sm h-100">
+                    <article class="portal-card job-card bg-white h-100">
                         <div class="card-body">
-                            <div class="d-flex justify-content-between gap-2">
-                                <div>
-                                    <h2 class="h6 fw-bold mb-1"><?= esc($candidate['name'] ?: 'Candidate') ?></h2>
-                                    <div class="small text-muted"><?= esc($candidate['city_name'] ?? 'City not set') ?> &bull; <?= number_format((float) ($candidate['experience_years'] ?? 0), 1) ?> years experience</div>
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <div class="d-flex align-items-center gap-3">
+                                    <?php if ($cPhoto !== ''): ?>
+                                        <img src="/<?= esc(ltrim($cPhoto, '/')) ?>" alt="" class="rounded-circle border flex-shrink-0" style="width:52px;height:52px;object-fit:cover;">
+                                    <?php else: ?>
+                                        <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold flex-shrink-0" style="width:52px;height:52px;background:var(--jm-soft-blue);color:var(--jm-primary);">
+                                            <?= esc(mb_substr((string) ($candidate['name'] ?: 'C'), 0, 1)) ?>
+                                        </div>
+                                    <?php endif; ?>
+                                    <div>
+                                        <h2 class="h6 fw-bold mb-1 d-flex flex-wrap align-items-center gap-1">
+                                            <?= esc($candidate['name'] ?: 'Candidate') ?>
+                                            <?php if ($cComplete): ?>
+                                                <i class="bi bi-award-fill text-warning" title="100% Profile Completed"></i>
+                                            <?php endif; ?>
+                                            <?php if ($cPro): ?>
+                                                <span class="badge rounded-pill bg-primary" style="font-size:.65rem;"><i class="bi bi-patch-check-fill me-1"></i><?= esc($cPro['plan_name']) ?></span>
+                                            <?php endif; ?>
+                                        </h2>
+                                        <div class="small text-muted"><?= esc($candidate['city_name'] ?? 'City not set') ?> &bull; <?= number_format((float) ($candidate['experience_years'] ?? 0), 1) ?> years exp</div>
+                                    </div>
                                 </div>
-                                <span class="badge text-bg-light align-self-start"><?= (int) ($candidate['profile_complete_percent'] ?? 0) ?>% profile</span>
+                                <span class="badge rounded-pill <?= $cComplete ? 'bg-success' : 'text-bg-light' ?> align-self-start"><?= $cPct ?>% profile</span>
                             </div>
-                            <?php if (! empty($candidate['education'])): ?><div class="small mt-2"><?= esc($candidate['education']) ?></div><?php endif; ?>
+                            <?php if (! empty($cProf->current_title) || ! empty($cProf->current_company)): ?>
+                                <div class="small fw-semibold mt-2 text-dark">
+                                    <i class="bi bi-briefcase me-1 text-primary"></i><?= esc($cProf->current_title ?? '') ?><?= ! empty($cProf->current_company) ? ' at ' . esc($cProf->current_company) : '' ?>
+                                </div>
+                            <?php endif; ?>
+                            <?php if (! empty($candidate['education'])): ?><div class="small mt-1"><?= esc($candidate['education']) ?></div><?php endif; ?>
+                            <?php if (! empty($cProf->notice_period)): ?><div class="small text-secondary mt-1">Notice period: <?= esc($cProf->notice_period) ?></div><?php endif; ?>
                             <?php if (! empty($candidate['expected_salary'])): ?><div class="small text-success mt-1">Expected ₹<?= number_format((int) $candidate['expected_salary']) ?></div><?php endif; ?>
                             <?php if (! empty($candidate['skills'])): ?>
                                 <div class="d-flex flex-wrap gap-1 mt-2">
@@ -117,7 +158,7 @@
                                             <i class="bi bi-whatsapp me-1"></i>WhatsApp
                                         </a>
                                     <?php endif; ?>
-                                    <?php if (! empty($candidate['resume_path'])): ?>
+                                    <?php if ($cResume !== ''): ?>
                                         <a href="/employer/candidates/<?= (int) $candidate['seeker_id'] ?>/resume" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary">
                                             <i class="bi bi-file-earmark-pdf me-1"></i>View Resume
                                         </a>
