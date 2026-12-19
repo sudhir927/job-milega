@@ -11,6 +11,16 @@ use App\Services\SubscriptionService;
  */
 class PageController extends WebBaseController
 {
+    public function interviews(): string
+    {
+        $topic = trim((string) ($this->request->getGet('q') ?? ''));
+
+        return view('web/pages/interviews', [
+            'metaTitle' => ($topic !== '' ? $topic . ' ' : '') . 'Interview Questions - Job Milega',
+            'topic'     => $topic,
+        ]);
+    }
+
     public function pricing(): string
     {
         $plans = (new PaymentService())->listPlans('employer');

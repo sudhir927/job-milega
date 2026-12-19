@@ -207,7 +207,7 @@
                     <div class="row g-2">
                         <?php foreach (['TCS' => '2.5K+', 'Accenture' => '2K+', 'Amazon' => '1.7K+', 'Flipkart' => '488', 'Cognizant' => '1.6K+', 'Infosys' => '1.9K+'] as $coName => $cnt): ?>
                             <div class="col-6">
-                                <a href="/jobs?q=<?= urlencode($coName) ?>" class="d-flex align-items-center justify-content-between p-2 rounded-3 border text-decoration-none text-dark job-card">
+                                <a href="/interviews?q=<?= urlencode($coName) ?>" class="d-flex align-items-center justify-content-between p-2 rounded-3 border text-decoration-none text-dark job-card">
                                     <div>
                                         <div class="fw-semibold small"><?= esc($coName) ?></div>
                                         <div class="text-muted" style="font-size:.72rem;"><?= esc($cnt) ?> Interviews</div>
@@ -227,7 +227,7 @@
                     <div class="fw-bold mb-3">Interview questions by role</div>
                     <div class="d-grid gap-2">
                         <?php foreach (['Software Engineer' => '7.2K+', 'Business Analyst' => '2.8K+', 'Sales & Marketing' => '991', 'HR Executive' => '894', 'Quality Engineer' => '1.3K+'] as $roleName => $qCnt): ?>
-                            <a href="/jobs?q=<?= urlencode($roleName) ?>" class="d-flex justify-content-between align-items-center py-1 border-bottom text-decoration-none text-dark small">
+                            <a href="/interviews?q=<?= urlencode($roleName) ?>" class="d-flex justify-content-between align-items-center py-1 border-bottom text-decoration-none text-dark small">
                                 <span class="fw-medium"><?= esc($roleName) ?></span>
                                 <span class="text-muted" style="font-size:.78rem;">(<?= esc($qCnt) ?> questions)</span>
                             </a>
