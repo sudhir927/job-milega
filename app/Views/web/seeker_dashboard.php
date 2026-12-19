@@ -3,18 +3,22 @@
 <?= $this->section('content') ?>
 <div class="container py-4">
     <?php
-        $proSub = model(\App\Models\SubscriptionModel::class)
-            ->where('user_id', (int) session()->get('web_user_id'))
-            ->where('status', 'active')
-            ->where('end_date >=', date('Y-m-d'))
-            ->first();
+        $proSub = db_connect()->table('subscriptions s')
+            ->select('p.name AS plan_name')
+            ->join('plans p', 'p.id = s.plan_id')
+            ->where('s.user_id', (int) session()->get('web_user_id'))
+            ->where('s.status', 'active')
+            ->where('s.end_date >=', date('Y-m-d'))
+            ->orderBy('s.id', 'DESC')
+            ->get()
+            ->getRowArray();
     ?>
     <div class="d-flex justify-content-between align-items-center mb-3">
         <div class="d-flex align-items-center gap-2">
             <h1 class="h4 fw-bold mb-0">Job Seeker Dashboard</h1>
             <?php if ($proSub): ?>
                 <span class="badge rounded-pill px-3 py-1" style="background:linear-gradient(135deg,#FF7555,#F59E0B);color:#fff;">
-                    <i class="bi bi-patch-check-fill me-1"></i>PRO
+                    <i class="bi bi-patch-check-fill me-1"></i><?= esc($proSub['plan_name']) ?>
                 </span>
             <?php endif; ?>
         </div>
@@ -50,7 +54,12 @@
                         </div>
                     <?php endif; ?>
                     <div>
-                        <div class="fw-bold"><?= esc($profile['name'] ?? 'Job Seeker') ?></div>
+                        <div class="fw-bold d-flex align-items-center gap-2">
+                            <?= esc($profile['name'] ?? 'Job Seeker') ?>
+                            <?php if ($proSub): ?>
+                                <span class="badge rounded-pill" style="background:linear-gradient(135deg,#FF7555,#F59E0B);color:#fff;font-size:.7rem;"><?= esc($proSub['plan_name']) ?></span>
+                            <?php endif; ?>
+                        </div>
                         <div class="small text-secondary"><?= esc($profile['email'] ?? '') ?></div>
                     </div>
                 </div>
