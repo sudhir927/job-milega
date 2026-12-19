@@ -128,6 +128,40 @@
         </div>
 
         <div class="col-lg-7">
+            <?php
+                $empRow = model(\App\Models\SeekerProfileModel::class)
+                    ->where('user_id', (int) session()->get('web_user_id'))
+                    ->first();
+            ?>
+            <?php if ($empRow && (! empty($empRow->current_company) || ! empty($empRow->current_title) || ! empty($empRow->notice_period) || ! empty($empRow->industry) || ! empty($empRow->department))): ?>
+                <div class="portal-card bg-white p-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="fw-bold"><i class="bi bi-briefcase me-1 text-primary"></i>Employment Details</div>
+                        <a href="/seeker/profile-wizard" class="small fw-semibold text-decoration-none">Edit</a>
+                    </div>
+                    <div class="row g-2 small">
+                        <?php if (! empty($empRow->current_title)): ?>
+                            <div class="col-6"><span class="text-secondary">Job Title:</span> <strong class="d-block"><?= esc($empRow->current_title) ?></strong></div>
+                        <?php endif; ?>
+                        <?php if (! empty($empRow->current_company)): ?>
+                            <div class="col-6"><span class="text-secondary">Company:</span> <strong class="d-block"><?= esc($empRow->current_company) ?></strong></div>
+                        <?php endif; ?>
+                        <?php if (! empty($empRow->employment_from)): ?>
+                            <div class="col-6"><span class="text-secondary">Duration:</span> <strong class="d-block"><?= esc($empRow->employment_from) ?> – Present</strong></div>
+                        <?php endif; ?>
+                        <?php if (! empty($empRow->notice_period)): ?>
+                            <div class="col-6"><span class="text-secondary">Notice Period:</span> <strong class="d-block"><?= esc($empRow->notice_period) ?></strong></div>
+                        <?php endif; ?>
+                        <?php if (! empty($empRow->industry)): ?>
+                            <div class="col-6"><span class="text-secondary">Industry:</span> <strong class="d-block"><?= esc($empRow->industry) ?></strong></div>
+                        <?php endif; ?>
+                        <?php if (! empty($empRow->department)): ?>
+                            <div class="col-6"><span class="text-secondary">Department:</span> <strong class="d-block"><?= esc($empRow->department) ?></strong></div>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            <?php endif; ?>
+
             <div class="card border-0 shadow-sm mb-4">
                 <div class="card-header bg-white fw-semibold">My Applications (<?= count($applications) ?>)</div>
                 <div class="list-group list-group-flush">

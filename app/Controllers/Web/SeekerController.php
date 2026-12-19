@@ -24,7 +24,7 @@ class SeekerController extends WebBaseController
         $savedJobs     = $actionService->listSavedJobs($seekerId, 1, 20);
 
         return view('web/seeker_dashboard', [
-            'metaTitle'    => 'Seeker Dashboard - JobSathi',
+            'metaTitle'    => 'Seeker Dashboard - Job Milega',
             'profile'      => $profile,
             'applications' => $applications['items'],
             'savedJobs'    => $savedJobs['items'],
@@ -51,6 +51,21 @@ class SeekerController extends WebBaseController
 
         try {
             (new SeekerProfileService())->updateProfile($seekerId, $payload);
+
+            $empUpdates = [];
+            foreach (['is_employed', 'current_company', 'current_title', 'employment_from', 'salary_currency', 'notice_period', 'industry', 'department'] as $field) {
+                $val = $this->request->getPost($field);
+                if ($val !== null) {
+                    $empUpdates[$field] = trim((string) $val);
+                }
+            }
+            if ($empUpdates !== []) {
+                model(\App\Models\SeekerProfileModel::class)
+                    ->where('user_id', $seekerId)
+                    ->set($empUpdates)
+                    ->update();
+            }
+
             session()->set('web_user_name', trim((string) $payload['name']) ?: session()->get('web_user_email'));
 
             return redirect()->to('/seeker/dashboard')->with('success', 'Profile updated.');

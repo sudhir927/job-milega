@@ -30,5 +30,13 @@ class SeekerProfileModel extends Model
         'photo',
         'about',
         'profile_complete_percent',
+        'is_employed',
+        'current_company',
+        'current_title',
+        'employment_from',
+        'salary_currency',
+        'notice_period',
+        'industry',
+        'department',
     ];
 }
