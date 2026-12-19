@@ -12,10 +12,39 @@
     </div>
 
     <div class="row g-3 mb-4">
-        <div class="col-6 col-md-3"><div class="card border-0 shadow-sm p-3"><div class="small text-muted">Active Jobs</div><div class="fs-4 fw-bold text-success"><?= (int) $dashboard['active_jobs'] ?></div></div></div>
-        <div class="col-6 col-md-3"><div class="card border-0 shadow-sm p-3"><div class="small text-muted">Pending Approval</div><div class="fs-4 fw-bold text-warning"><?= (int) $dashboard['pending_jobs'] ?></div></div></div>
-        <div class="col-6 col-md-3"><div class="card border-0 shadow-sm p-3"><div class="small text-muted">Applicants</div><div class="fs-4 fw-bold text-primary"><?= (int) $dashboard['total_applicants'] ?></div></div></div>
-        <div class="col-6 col-md-3"><div class="card border-0 shadow-sm p-3"><div class="small text-muted">Plan Remaining</div><div class="fs-6 fw-bold"><?= esc($dashboard['plan_remaining']['plan_name']) ?> (<?= (int) $dashboard['plan_remaining']['jobs_remaining'] ?> posts)</div></div></div>
+        <div class="col-6 col-md-3">
+            <div class="portal-card job-card p-3 h-100">
+                <div class="small text-secondary fw-semibold">Active Jobs</div>
+                <div class="fs-3 fw-bold text-success mt-1"><?= (int) $dashboard['active_jobs'] ?></div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="portal-card job-card p-3 h-100">
+                <div class="small text-secondary fw-semibold">Pending Approval</div>
+                <div class="fs-3 fw-bold text-warning mt-1"><?= (int) $dashboard['pending_jobs'] ?></div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="portal-card job-card p-3 h-100">
+                <div class="small text-secondary fw-semibold">Total Applicants</div>
+                <div class="fs-3 fw-bold text-primary mt-1"><?= (int) $dashboard['total_applicants'] ?></div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="portal-card job-card p-3 h-100" style="background:linear-gradient(135deg,#EEF2FF 0%,#FFFFFF 100%);">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="small text-secondary fw-semibold">Current Plan</span>
+                    <span class="badge rounded-pill text-bg-primary"><?= esc($dashboard['plan_remaining']['plan_name'] ?? 'Free') ?></span>
+                </div>
+                <div class="small mt-2">
+                    <strong><?= (int) ($dashboard['plan_remaining']['jobs_remaining'] ?? 0) ?></strong> job posts left &bull;
+                    <strong><?= (int) ($dashboard['plan_remaining']['unlocks_remaining'] ?? 0) ?></strong> DB unlocks left
+                </div>
+                <a href="/pricing" class="btn btn-accent btn-sm rounded-pill w-100 mt-2 fw-semibold">
+                    <i class="bi bi-lightning-charge-fill me-1"></i>Upgrade Plan
+                </a>
+            </div>
+        </div>
     </div>
     <div class="d-flex justify-content-end mb-3">
         <a class="btn btn-outline-primary" href="/employer/candidates"><i class="bi bi-search me-1"></i>Search Candidates</a>
