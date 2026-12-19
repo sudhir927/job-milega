@@ -7,9 +7,22 @@
         <span class="badge bg-primary fs-6">Profile <?= (int) $profile['profile_complete_percent'] ?>% Complete</span>
     </div>
 
-    <div class="progress mb-4" style="height:8px;">
+    <div class="progress mb-2" style="height:8px;">
         <div class="progress-bar bg-success" style="width: <?= (int) $profile['profile_complete_percent'] ?>%"></div>
     </div>
+    <?php
+        $tips = [];
+        if (empty($profile['photo'])) { $tips[] = 'Upload profile photo'; }
+        if (empty($profile['has_resume'])) { $tips[] = 'Upload your resume'; }
+        if (empty($profile['skills'])) { $tips[] = 'Add your key skills'; }
+    ?>
+    <?php if ($tips !== []): ?>
+        <div class="small text-secondary mb-4">
+            <i class="bi bi-lightbulb text-warning me-1"></i><strong>Profile tips:</strong> <?= esc(implode(' • ', $tips)) ?> to get 2x recruiter views.
+        </div>
+    <?php else: ?>
+        <div class="mb-4"></div>
+    <?php endif; ?>
 
     <div class="row g-4">
         <div class="col-lg-5">

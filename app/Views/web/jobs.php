@@ -84,7 +84,20 @@
                                         Competitive salary
                                     <?php endif; ?>
                                 </div>
-                                <a href="/jobs/<?= esc($job['slug']) ?>" class="btn btn-sm btn-primary">View &amp; Apply</a>
+                                <div class="d-flex align-items-center gap-2">
+                                    <?php if (session()->get('web_user_role') === 'job_seeker'): ?>
+                                        <form method="post" action="/seeker/jobs/<?= (int) $job['id'] ?>/save" class="m-0">
+                                            <?= csrf_field() ?>
+                                            <button class="btn btn-sm btn-outline-secondary rounded-pill" title="Save Job"><i class="bi bi-heart"></i></button>
+                                        </form>
+                                        <form method="post" action="/seeker/jobs/<?= (int) $job['id'] ?>/apply" class="m-0">
+                                            <?= csrf_field() ?>
+                                            <button class="btn btn-sm btn-primary rounded-pill px-3">Quick Apply</button>
+                                        </form>
+                                    <?php else: ?>
+                                        <a href="/jobs/<?= esc($job['slug']) ?>" class="btn btn-sm btn-primary rounded-pill px-3">View &amp; Apply</a>
+                                    <?php endif; ?>
+                                </div>
                             </div>
                         </div>
                     </div>
