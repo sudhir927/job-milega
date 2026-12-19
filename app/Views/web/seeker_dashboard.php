@@ -17,7 +17,7 @@
         <div class="d-flex align-items-center gap-2">
             <h1 class="h4 fw-bold mb-0">Job Seeker Dashboard</h1>
             <?php if ($proSub): ?>
-                <span class="badge rounded-pill px-3 py-1" style="background:linear-gradient(135deg,#FF7555,#F59E0B);color:#fff;">
+                <span class="badge rounded-pill bg-primary px-3 py-1">
                     <i class="bi bi-patch-check-fill me-1"></i><?= esc($proSub['plan_name']) ?>
                 </span>
             <?php endif; ?>
@@ -57,7 +57,8 @@
                         <div class="fw-bold d-flex align-items-center gap-2">
                             <?= esc($profile['name'] ?? 'Job Seeker') ?>
                             <?php if ($proSub): ?>
-                                <span class="badge rounded-pill" style="background:linear-gradient(135deg,#FF7555,#F59E0B);color:#fff;font-size:.7rem;"><?= esc($proSub['plan_name']) ?></span>
+                                <i class="bi bi-patch-check-fill text-primary" title="<?= esc($proSub['plan_name']) ?>"></i>
+                                <span class="badge rounded-pill bg-primary" style="font-size:.7rem;"><?= esc($proSub['plan_name']) ?></span>
                             <?php endif; ?>
                         </div>
                         <div class="small text-secondary"><?= esc($profile['email'] ?? '') ?></div>
@@ -69,9 +70,9 @@
                     <button class="btn btn-sm btn-outline-primary text-nowrap">Upload Photo</button>
                 </form>
             </div>
-            <div class="portal-card bg-white">
-                <div class="card-header bg-white fw-semibold">Update Profile</div>
-                <div class="card-body">
+            <div class="portal-card bg-white p-4">
+                <div class="fw-bold mb-3">Update Profile</div>
+                <div class="card-body p-0">
                     <form method="post" action="/seeker/profile">
                         <?= csrf_field() ?>
                         <div class="mb-2"><label class="form-label small">Full Name</label><input type="text" name="name" class="form-control" value="<?= esc($profile['name'] ?? '') ?>"></div>
