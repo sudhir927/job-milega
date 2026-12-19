@@ -9,47 +9,69 @@
         </div>
     </div>
 
-    <form method="get" action="/employer/candidates" class="card border-0 shadow-sm mb-4">
-        <div class="card-body row g-2 align-items-end">
-            <div class="col-12 col-md-4">
-                <label class="form-label small">Name or keyword</label>
-                <input type="search" name="q" class="form-control" value="<?= esc($filters['q'] ?? '') ?>" placeholder="Name, skill, education">
-            </div>
-            <div class="col-6 col-md-2">
-                <label class="form-label small">Category</label>
-                <select name="category_id" class="form-select">
-                    <option value="">All categories</option>
-                    <?php foreach ($categories as $category): ?>
-                        <option value="<?= (int) $category['id'] ?>" <?= (string) ($filters['category'] ?? '') === (string) $category['id'] ? 'selected' : '' ?>><?= esc($category['name']) ?></option>
-                    <?php endforeach; ?>
-                </select>
-            </div>
-            <div class="col-6 col-md-2">
-                <label class="form-label small">City</label>
-                <select name="city_id" class="form-select">
-                    <option value="">All cities</option>
-                    <?php foreach ($cities as $city): ?>
-                        <option value="<?= (int) $city['id'] ?>" <?= (string) ($filters['city'] ?? '') === (string) $city['id'] ? 'selected' : '' ?>><?= esc($city['name']) ?></option>
-                    <?php endforeach; ?>
-                </select>
-            </div>
-            <div class="col-6 col-md-2">
-                <label class="form-label small">Min experience</label>
-                <input type="number" min="0" max="60" step="0.5" name="experience" class="form-control" value="<?= esc((string) ($filters['experience'] ?? '')) ?>">
-            </div>
-            <div class="col-6 col-md-2">
-                <label class="form-label small">Max expected salary</label>
-                <input type="number" min="0" name="salary_max" class="form-control" value="<?= esc((string) ($filters['salary'] ?? '')) ?>">
-            </div>
-            <div class="col-12 col-md-10">
-                <label class="form-label small">Skills</label>
-                <input type="text" name="skills" class="form-control" value="<?= esc($filters['skills'] ?? '') ?>" placeholder="e.g. driving, sales">
-            </div>
-            <div class="col-12 col-md-2 d-grid">
-                <button class="btn btn-primary">Search</button>
-            </div>
+    <div class="row g-4">
+        <!-- Left Naukri-style Filter Sidebar -->
+        <div class="col-lg-3">
+            <form method="get" action="/employer/candidates" class="portal-card bg-white p-3 sticky-top" style="top:80px;">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="fw-bold"><i class="bi bi-funnel me-1 text-primary"></i>Filters</span>
+                    <a href="/employer/candidates" class="small text-decoration-none">Reset</a>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Keyword / Name</label>
+                    <input type="search" name="q" class="form-control form-control-sm" value="<?= esc($filters['q'] ?? '') ?>" placeholder="Name, skill, education">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Nearby / City</label>
+                    <select name="city_id" class="form-select form-select-sm">
+                        <option value="">All cities</option>
+                        <?php foreach ($cities as $city): ?>
+                            <option value="<?= (int) $city['id'] ?>" <?= (string) ($filters['city'] ?? '') === (string) $city['id'] ? 'selected' : '' ?>><?= esc($city['name']) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Category</label>
+                    <select name="category_id" class="form-select form-select-sm">
+                        <option value="">All categories</option>
+                        <?php foreach ($categories as $category): ?>
+                            <option value="<?= (int) $category['id'] ?>" <?= (string) ($filters['category'] ?? '') === (string) $category['id'] ? 'selected' : '' ?>><?= esc($category['name']) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Education</label>
+                    <select name="education" class="form-select form-select-sm">
+                        <option value="">Any education</option>
+                        <?php foreach (['10th', '12th', 'Diploma', 'Graduate', 'Post Graduate'] as $edu): ?>
+                            <option value="<?= esc($edu) ?>" <?= (string) ($filters['education'] ?? '') === $edu ? 'selected' : '' ?>><?= esc($edu) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Min Experience (Years)</label>
+                    <input type="number" min="0" max="60" step="0.5" name="experience" class="form-control form-control-sm" value="<?= esc((string) ($filters['experience'] ?? '')) ?>" placeholder="e.g. 1">
+                </div>
+                <div class="row g-2 mb-3">
+                    <div class="col-6">
+                        <label class="form-label small fw-semibold">Min Salary</label>
+                        <input type="number" min="0" name="salary_min" class="form-control form-control-sm" value="<?= esc((string) ($filters['salary_min'] ?? '')) ?>" placeholder="₹">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label small fw-semibold">Max Salary</label>
+                        <input type="number" min="0" name="salary_max" class="form-control form-control-sm" value="<?= esc((string) ($filters['salary'] ?? '')) ?>" placeholder="₹">
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Skills</label>
+                    <input type="text" name="skills" class="form-control form-control-sm" value="<?= esc($filters['skills'] ?? '') ?>" placeholder="e.g. driving, sales">
+                </div>
+                <button class="btn btn-primary btn-sm rounded-pill w-100 fw-semibold">Apply Filters</button>
+            </form>
         </div>
-    </form>
+
+        <!-- Right Candidate Results -->
+        <div class="col-lg-9">
 
     <?php if ($candidates === []): ?>
         <div class="alert alert-light border">No candidates match these filters. Try broadening your search.</div>
