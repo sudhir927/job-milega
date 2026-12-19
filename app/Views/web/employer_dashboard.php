@@ -162,7 +162,15 @@
                                     <div class="fw-semibold"><?= esc($job['title']) ?></div>
                                     <div class="small text-muted"><?= esc($job['city_name']) ?> &bull; <?= (int) $job['applies_count'] ?> applicants</div>
                                 </div>
-                                <div class="d-flex align-items-center gap-2">
+                                <div class="d-flex flex-wrap align-items-center gap-2">
+                                    <button type="button" class="btn btn-sm btn-success js-wa-share"
+                                        data-title="<?= esc($job['title']) ?>"
+                                        data-city="<?= esc($job['city_name']) ?>"
+                                        data-company="<?= esc($co['name'] ?? 'Our Company') ?>"
+                                        data-url="<?= esc(site_url('jobs/' . ($job['slug'] ?? $job['id']))) ?>"
+                                        title="Share on WhatsApp">
+                                        <i class="bi bi-whatsapp me-1"></i>Share
+                                    </button>
                                     <a class="btn btn-sm btn-outline-primary" href="/employer/jobs/<?= (int) $job['id'] ?>/applicants">Applicants</a>
                                     <span class="badge bg-<?= $job['status'] === 'active' ? 'success' : ($job['status'] === 'pending' ? 'warning text-dark' : 'secondary') ?>">
                                         <?= esc(ucfirst($job['status'])) ?>
@@ -189,4 +197,55 @@
         </div>
     </div>
 </div>
+<?= $this->endSection() ?>
+
+<?= $this->section('scripts') ?>
+<!-- WhatsApp Job Share Modal -->
+<div class="modal fade" id="waShareModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold"><i class="bi bi-whatsapp text-success me-2"></i>Share Job on WhatsApp</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <label class="form-label small fw-semibold">Customize your message before posting:</label>
+                <textarea id="waMessageText" rows="6" class="form-control rounded-3"></textarea>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" id="waSendBtn" class="btn btn-success rounded-pill px-4 fw-semibold">
+                    <i class="bi bi-whatsapp me-1"></i>Post to WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    (function () {
+        const modalEl = document.getElementById('waShareModal');
+        const msgBox  = document.getElementById('waMessageText');
+        const sendBtn = document.getElementById('waSendBtn');
+        if (!modalEl || !msgBox || !sendBtn) return;
+
+        const bsModal = new bootstrap.Modal(modalEl);
+
+        document.querySelectorAll('.js-wa-share').forEach(btn => {
+            btn.addEventListener('click', () => {
+                msgBox.value =
+                    `We are hiring! 🚀\n` +
+                    `Role: ${btn.dataset.title}\n` +
+                    `Company: ${btn.dataset.company}\n` +
+                    `Location: ${btn.dataset.city}\n\n` +
+                    `Apply now on Job Milega:\n${btn.dataset.url}`;
+                bsModal.show();
+            });
+        });
+
+        sendBtn.addEventListener('click', () => {
+            const url = 'https://wa.me/?text=' + encodeURIComponent(msgBox.value);
+            window.open(url, '_blank', 'noopener');
+        });
+    })();
+</script>
 <?= $this->endSection() ?>
