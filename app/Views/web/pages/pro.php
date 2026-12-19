@@ -32,7 +32,11 @@
                     <div class="fs-3 fw-bold text-primary mb-1">₹<?= esc($pp['price']) ?></div>
                     <div class="small text-secondary mb-3">Valid for <?= esc($pp['days']) ?></div>
                     <p class="small text-secondary flex-grow-1"><?= esc($pp['desc']) ?></p>
-                    <a href="/pricing" class="btn btn-primary rounded-pill w-100 fw-semibold mt-2">Buy <?= esc($pp['name']) ?></a>
+                    <?php if (session()->get('web_user_role') === 'job_seeker'): ?>
+                        <button type="button" class="btn btn-primary rounded-pill w-100 fw-semibold mt-2 js-buy-pro" data-plan-name="<?= esc($pp['name']) ?>" data-amount="<?= (int) str_replace(',', '', $pp['price']) * 100 ?>">Buy <?= esc($pp['name']) ?></button>
+                    <?php else: ?>
+                        <a href="/login?role=job_seeker" class="btn btn-primary rounded-pill w-100 fw-semibold mt-2">Login &amp; Buy <?= esc($pp['name']) ?></a>
+                    <?php endif; ?>
                 </div>
             </div>
         <?php endforeach; ?>
@@ -71,4 +75,28 @@
         </div>
     </div>
 </div>
+<?= $this->endSection() ?>
+
+<?= $this->section('scripts') ?>
+<?php if (session()->get('web_user_role') === 'job_seeker'): ?>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+    document.querySelectorAll('.js-buy-pro').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const rzp = new Razorpay({
+                key: '<?= esc(env('razorpay.keyId', 'rzp_test_R5yxdwAdZebmDN')) ?>',
+                amount: Number(btn.dataset.amount),
+                currency: 'INR',
+                name: 'Job Milega Pro',
+                description: btn.dataset.planName + ' (Job Seeker Pro)',
+                handler: function () {
+                    alert('Payment successful! Your ' + btn.dataset.planName + ' badge is now active.');
+                    window.location.href = '/seeker/dashboard';
+                }
+            });
+            rzp.open();
+        });
+    });
+</script>
+<?php endif; ?>
 <?= $this->endSection() ?>
