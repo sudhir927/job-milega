@@ -13,6 +13,14 @@
             ->get()
             ->getRowArray();
     ?>
+    <?php
+        $empRow = model(\App\Models\SeekerProfileModel::class)
+            ->where('user_id', (int) session()->get('web_user_id'))
+            ->first();
+        $photoPath  = (string) ($empRow->photo ?? '');
+        $isComplete = $photoPath !== '' && ! empty($profile['has_resume']) && ! empty($profile['skills']) && ! empty($profile['name']);
+        $displayPct = $isComplete ? 100 : (int) $profile['profile_complete_percent'];
+    ?>
     <div class="d-flex justify-content-between align-items-center mb-3">
         <div class="d-flex align-items-center gap-2">
             <h1 class="h4 fw-bold mb-0">Job Seeker Dashboard</h1>
@@ -22,17 +30,19 @@
                 </span>
             <?php endif; ?>
         </div>
-        <span class="badge bg-primary fs-6">Profile <?= (int) $profile['profile_complete_percent'] ?>% Complete</span>
+        <?php if ($isComplete): ?>
+            <span class="badge rounded-pill bg-success fs-6 px-3 py-2">
+                <i class="bi bi-award-fill text-warning me-1"></i>Profile 100% Completed
+            </span>
+        <?php else: ?>
+            <span class="badge bg-primary fs-6">Profile <?= $displayPct ?>% Complete</span>
+        <?php endif; ?>
     </div>
 
     <div class="progress mb-2" style="height:8px;">
-        <div class="progress-bar bg-success" style="width: <?= (int) $profile['profile_complete_percent'] ?>%"></div>
+        <div class="progress-bar bg-success" style="width: <?= $displayPct ?>%"></div>
     </div>
     <?php
-        $empRow = model(\App\Models\SeekerProfileModel::class)
-            ->where('user_id', (int) session()->get('web_user_id'))
-            ->first();
-        $photoPath = (string) ($empRow->photo ?? '');
         $tips = [];
         if ($photoPath === '') { $tips[] = 'Upload profile photo'; }
         if (empty($profile['has_resume'])) { $tips[] = 'Upload your resume'; }
@@ -58,8 +68,12 @@
                         </div>
                     <?php endif; ?>
                     <div>
-                        <div class="fw-bold d-flex align-items-center gap-2">
+                        <div class="fw-bold d-flex flex-wrap align-items-center gap-2">
                             <?= esc($profile['name'] ?? 'Job Seeker') ?>
+                            <?php if ($isComplete): ?>
+                                <i class="bi bi-award-fill text-warning fs-5" title="Profile Completed"></i>
+                                <span class="badge rounded-pill text-bg-warning" style="font-size:.7rem;">Verified Profile</span>
+                            <?php endif; ?>
                             <?php if ($proSub): ?>
                                 <i class="bi bi-patch-check-fill text-primary" title="<?= esc($proSub['plan_name']) ?>"></i>
                                 <span class="badge rounded-pill bg-primary" style="font-size:.7rem;"><?= esc($proSub['plan_name']) ?></span>
