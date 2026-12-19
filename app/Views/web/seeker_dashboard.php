@@ -2,8 +2,22 @@
 
 <?= $this->section('content') ?>
 <div class="container py-4">
+    <?php
+        $proSub = model(\App\Models\SubscriptionModel::class)
+            ->where('user_id', (int) session()->get('web_user_id'))
+            ->where('status', 'active')
+            ->where('end_date >=', date('Y-m-d'))
+            ->first();
+    ?>
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h4 fw-bold mb-0">Job Seeker Dashboard</h1>
+        <div class="d-flex align-items-center gap-2">
+            <h1 class="h4 fw-bold mb-0">Job Seeker Dashboard</h1>
+            <?php if ($proSub): ?>
+                <span class="badge rounded-pill px-3 py-1" style="background:linear-gradient(135deg,#FF7555,#F59E0B);color:#fff;">
+                    <i class="bi bi-patch-check-fill me-1"></i>PRO
+                </span>
+            <?php endif; ?>
+        </div>
         <span class="badge bg-primary fs-6">Profile <?= (int) $profile['profile_complete_percent'] ?>% Complete</span>
     </div>
 

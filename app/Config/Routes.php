@@ -43,6 +43,7 @@ $routes->group('', ['namespace' => 'App\Controllers\Web'], static function (Rout
         $routes->post('profile', 'SeekerController::updateProfile');
         $routes->post('resume', 'SeekerController::uploadResume');
         $routes->post('photo', 'SeekerController::uploadPhoto');
+        $routes->post('pro/activate', 'SeekerController::activatePro');
         $routes->get('resume', 'SeekerController::downloadResume');
     });
 
@@ -200,9 +201,11 @@ $routes->group('api/v1', ['namespace' => 'App\Controllers\Api\V1', 'filter' => '
         $routes->get('profile', 'SeekerController::profile');
         $routes->put('profile', 'SeekerController::updateProfile');
         $routes->post('photo', 'SeekerController::uploadPhoto');
+        $routes->post('pro/activate', 'SeekerController::activatePro');
         $routes->get('photo', 'SeekerController::downloadPhoto');
         $routes->post('resume', 'SeekerController::uploadResume');
         $routes->post('photo', 'SeekerController::uploadPhoto');
+        $routes->post('pro/activate', 'SeekerController::activatePro');
         $routes->get('resume', 'SeekerController::downloadResume');
         $routes->get('saved-jobs', 'SeekerController::savedJobs');
         $routes->get('applications', 'SeekerController::applications');

@@ -59,6 +59,32 @@ class SeekerController extends WebBaseController
         }
     }
 
+    public function activatePro()
+    {
+        $planName = trim((string) ($this->request->getPost('plan_name') ?? 'Pro Starter'));
+        $plan     = model(\App\Models\PlanModel::class)
+            ->where('name', $planName)
+            ->where('for_role', 'job_seeker')
+            ->first();
+
+        if (! $plan) {
+            return $this->response->setStatusCode(404)->setJSON(['status' => false, 'message' => 'Plan not found']);
+        }
+
+        $days = (int) ($plan->duration_days ?? 30);
+        model(\App\Models\SubscriptionModel::class)->insert([
+            'user_id'           => (int) $this->webUserId(),
+            'plan_id'           => (int) $plan->id,
+            'start_date'        => date('Y-m-d'),
+            'end_date'          => date('Y-m-d', strtotime("+{$days} days")),
+            'jobs_used'         => 0,
+            'unlocks_used'      => 0,
+            'status'            => 'active',
+        ]);
+
+        return $this->response->setJSON(['status' => true]);
+    }
+
     public function uploadPhoto(): RedirectResponse
     {
         $file = $this->request->getFile('photo');

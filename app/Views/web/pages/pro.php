@@ -89,8 +89,12 @@
                 currency: 'INR',
                 name: 'Job Milega Pro',
                 description: btn.dataset.planName + ' (Job Seeker Pro)',
-                handler: function () {
-                    alert('Payment successful! Your ' + btn.dataset.planName + ' badge is now active.');
+                handler: async function () {
+                    const body = new URLSearchParams({
+                        plan_name: btn.dataset.planName,
+                        '<?= csrf_token() ?>': '<?= csrf_hash() ?>'
+                    });
+                    await fetch('/seeker/pro/activate', { method: 'POST', body });
                     window.location.href = '/seeker/dashboard';
                 }
             });
