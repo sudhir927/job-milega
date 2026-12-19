@@ -73,6 +73,25 @@
             padding: 0.5rem 0.9rem;
         }
         .navbar-jm .nav-link:hover { color: var(--jm-primary); }
+        .mega-dropdown { position: relative; }
+        .mega-menu {
+            min-width: 540px;
+            border: 1px solid var(--jm-border);
+            border-radius: 1rem;
+            box-shadow: 0 16px 40px rgba(18, 18, 36, 0.12);
+            padding: 1.25rem;
+        }
+        @media (min-width: 992px) {
+            .mega-dropdown:hover > .dropdown-menu { display: block; margin-top: 0; }
+        }
+        .mega-menu a {
+            display: block;
+            padding: 0.25rem 0;
+            color: var(--jm-muted);
+            text-decoration: none;
+            font-size: 0.875rem;
+        }
+        .mega-menu a:hover { color: var(--jm-primary); }
         .job-card {
             background: var(--jm-surface);
             border: 1px solid var(--jm-border);
@@ -149,8 +168,53 @@
         <div class="collapse navbar-collapse" id="webNav">
             <?php $webRole = session()->get('web_user_role'); ?>
             <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
-                <li class="nav-item"><a class="nav-link" href="/jobs">Jobs</a></li>
-                <li class="nav-item"><a class="nav-link" href="/companies">Companies</a></li>
+                <li class="nav-item dropdown mega-dropdown">
+                    <a class="nav-link dropdown-toggle" href="/jobs" data-bs-toggle="dropdown">Jobs</a>
+                    <div class="dropdown-menu mega-menu">
+                        <div class="row g-3">
+                            <div class="col-4">
+                                <div class="fw-bold small mb-2">Popular categories</div>
+                                <a href="/jobs?q=IT">IT jobs</a>
+                                <a href="/jobs?q=Sales">Sales jobs</a>
+                                <a href="/jobs?q=Marketing">Marketing jobs</a>
+                                <a href="/jobs?q=HR">HR jobs</a>
+                            </div>
+                            <div class="col-4 border-start">
+                                <div class="fw-bold small mb-2">Jobs in demand</div>
+                                <a href="/jobs?q=Fresher">Fresher jobs</a>
+                                <a href="/jobs?q=Remote">Remote jobs</a>
+                                <a href="/jobs?q=Work+from+home">Work from home</a>
+                                <a href="/jobs?q=Part+time">Part-time jobs</a>
+                            </div>
+                            <div class="col-4 border-start">
+                                <div class="fw-bold small mb-2">Jobs by location</div>
+                                <a href="/jobs-in-delhi">Jobs in Delhi</a>
+                                <a href="/jobs-in-mumbai">Jobs in Mumbai</a>
+                                <a href="/jobs-in-bangalore">Jobs in Bangalore</a>
+                                <a href="/jobs-in-hyderabad">Jobs in Hyderabad</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item dropdown mega-dropdown">
+                    <a class="nav-link dropdown-toggle" href="/companies" data-bs-toggle="dropdown">Companies</a>
+                    <div class="dropdown-menu mega-menu" style="min-width:380px;">
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <div class="fw-bold small mb-2">Explore categories</div>
+                                <a href="/companies?q=IT">IT companies</a>
+                                <a href="/companies?q=Startup">Startup</a>
+                                <a href="/companies?q=MNC">MNC</a>
+                            </div>
+                            <div class="col-6 border-start">
+                                <div class="fw-bold small mb-2">Collections</div>
+                                <a href="/companies">Top companies</a>
+                                <a href="/companies">Featured companies</a>
+                                <a href="/jobs">Browse all jobs</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
                 <?php if ($webRole !== 'job_seeker'): ?>
                     <li class="nav-item"><a class="nav-link" href="/pricing">For Employers</a></li>
                 <?php endif; ?>
