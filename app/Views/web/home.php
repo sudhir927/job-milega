@@ -39,10 +39,13 @@
                     </div>
                 </div>
             </form>
-            <div class="d-flex flex-wrap justify-content-center gap-3 mt-3 small">
-                <a class="link-primary fw-semibold text-decoration-none" href="/seeker/dashboard"><i class="bi bi-file-earmark-arrow-up me-1"></i>Upload your resume</a>
-                <span class="text-secondary">|</span>
-                <a class="fw-semibold text-decoration-none" style="color:var(--jm-accent);" href="/login?role=employer"><i class="bi bi-briefcase me-1"></i>Hire talent / Post a job</a>
+            <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+                <a href="/jobs?q=Remote" class="chip-pill"><i class="bi bi-laptop me-1 text-primary"></i>Remote</a>
+                <a href="/jobs?q=Fresher" class="chip-pill"><i class="bi bi-mortarboard me-1 text-primary"></i>Fresher</a>
+                <a href="/jobs?q=Software" class="chip-pill"><i class="bi bi-code-slash me-1 text-primary"></i>IT &amp; Software</a>
+                <a href="/jobs?q=Sales" class="chip-pill"><i class="bi bi-graph-up-arrow me-1 text-primary"></i>Sales</a>
+                <a href="/jobs?q=Marketing" class="chip-pill"><i class="bi bi-megaphone me-1 text-primary"></i>Marketing</a>
+                <a href="/seeker/dashboard" class="chip-pill" style="border-color:var(--jm-accent);color:var(--jm-accent);"><i class="bi bi-file-earmark-arrow-up me-1"></i>Upload Resume</a>
             </div>
         </div>
     </div>
@@ -180,14 +183,33 @@
         <?php endif; ?>
     </div>
 
-    <h2 class="h5 fw-bold mb-2">Explore jobs by city</h2>
-    <div class="d-flex flex-wrap gap-2">
+    <h2 class="h5 fw-bold mb-3">Explore jobs by city</h2>
+    <div class="d-flex flex-wrap gap-2 mb-5">
         <?php foreach (array_slice($cities, 0, 15) as $c): ?>
             <?php $cSlug = \App\Controllers\Web\WebBaseController::slugify((string) $c['name']); ?>
-            <a href="/jobs-in-<?= esc($cSlug) ?>" class="badge rounded-pill text-bg-light border text-decoration-none px-3 py-2">
-                Jobs in <?= esc($c['name']) ?>
+            <a href="/jobs-in-<?= esc($cSlug) ?>" class="chip-pill">
+                <i class="bi bi-geo-alt me-1 text-primary"></i>Jobs in <?= esc($c['name']) ?>
             </a>
         <?php endforeach; ?>
+    </div>
+
+    <!-- Naukri-style Split CTA Banner -->
+    <div class="portal-card p-4 p-md-5 mb-4" style="background:linear-gradient(135deg,#EEF2FF 0%,#FFFFFF 60%,#FFF5F2 100%);">
+        <div class="row align-items-center g-4">
+            <div class="col-md-7">
+                <span class="badge rounded-pill mb-2 px-3 py-1" style="background:var(--jm-soft-blue);color:var(--jm-primary);">Stand out to recruiters</span>
+                <h2 class="h4 fw-bold mb-2">Upload your resume &amp; get discovered faster</h2>
+                <p class="text-secondary mb-0">Create your free Job Milega profile, upload your CV, and let top employers reach you directly on WhatsApp or email.</p>
+            </div>
+            <div class="col-md-5 text-md-end d-flex flex-wrap justify-content-md-end gap-2">
+                <a href="/seeker/dashboard" class="btn btn-primary rounded-pill px-4 fw-semibold">
+                    <i class="bi bi-file-earmark-arrow-up me-1"></i>Upload Resume
+                </a>
+                <a href="/login?role=employer" class="btn btn-accent rounded-pill px-4 fw-semibold">
+                    <i class="bi bi-briefcase me-1"></i>Post a Job
+                </a>
+            </div>
+        </div>
     </div>
 </div>
 <?= $this->endSection() ?>
