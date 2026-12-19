@@ -18,6 +18,7 @@ $routes->group('', ['namespace' => 'App\Controllers\Web'], static function (Rout
     // Static pages
     $routes->get('pricing', 'PageController::pricing');
     $routes->get('interviews', 'PageController::interviews');
+    $routes->get('pro', 'PageController::pro');
     $routes->get('about', 'PageController::about');
     $routes->get('contact', 'PageController::contact');
     $routes->get('privacy', 'PageController::privacy');

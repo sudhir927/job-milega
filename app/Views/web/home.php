@@ -193,6 +193,27 @@
         <?php endforeach; ?>
     </div>
 
+    <!-- Naukri Pro-style Banner -->
+    <div class="portal-card bg-white p-4 mb-5 job-card">
+        <div class="row align-items-center g-3">
+            <div class="col-lg-8">
+                <div class="d-flex align-items-center gap-2 mb-1">
+                    <h2 class="h5 fw-bold mb-0">Accelerate your job search with <span style="color:#D97706;">PRO</span></h2>
+                    <span class="badge rounded-pill text-bg-light border small">by Job Milega 360</span>
+                </div>
+                <p class="small text-secondary mb-3">Job Milega Pro helps you get hired faster: Resume tools, Interview prep, and Quick Apply.</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="/seeker/dashboard" class="chip-pill"><i class="bi bi-file-earmark-person me-1 text-primary"></i>Resume maker &gt;</a>
+                    <a href="/jobs" class="chip-pill"><i class="bi bi-lightning-charge me-1 text-primary"></i>Quick apply &gt;</a>
+                    <a href="/interviews" class="chip-pill"><i class="bi bi-mic me-1 text-primary"></i>Interview prep &gt;</a>
+                </div>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a href="/pro" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold">Explore Job Milega Pro</a>
+            </div>
+        </div>
+    </div>
+
     <!-- Naukri-style Interview Prep Section -->
     <div class="portal-card p-4 mb-5" style="background:linear-gradient(135deg,#FFF7F3 0%,#F8F9FA 100%);">
         <div class="row g-3 align-items-stretch">

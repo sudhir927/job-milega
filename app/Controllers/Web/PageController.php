@@ -11,6 +11,13 @@ use App\Services\SubscriptionService;
  */
 class PageController extends WebBaseController
 {
+    public function pro(): string
+    {
+        return view('web/pages/pro', [
+            'metaTitle' => 'Job Milega Pro - Accelerate Your Job Search',
+        ]);
+    }
+
     public function interviews(): string
     {
         $topic = trim((string) ($this->request->getGet('q') ?? ''));
