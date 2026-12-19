@@ -85,8 +85,8 @@
                                                 if ($waDigits !== ''):
                                                     $waNumber = strlen($waDigits) === 10 ? '91' . $waDigits : $waDigits;
                                             ?>
-                                                <a href="https://wa.me/<?= esc($waNumber) ?>" target="_blank" rel="noopener" class="btn btn-sm btn-success">
-                                                    <i class="bi bi-whatsapp me-1"></i>WhatsApp
+                                                <a href="https://wa.me/<?= esc($waNumber) ?>?text=<?= rawurlencode('Hi ' . ($applicant['name'] ?? '') . ', we shortlisted your profile on Job Milega and would like to schedule an interview. Please share your availability.') ?>" target="_blank" rel="noopener" class="btn btn-sm btn-success">
+                                                    <i class="bi bi-whatsapp me-1"></i>WhatsApp / Interview
                                                 </a>
                                             <?php endif; ?>
                                             <?php if (! empty($applicant['resume_path'])): ?>
