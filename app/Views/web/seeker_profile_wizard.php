@@ -68,16 +68,46 @@
                     <div class="wizard-step d-none" data-step="2">
                         <h2 class="h4 fw-bold mb-1">Employment details</h2>
                         <p class="small text-secondary mb-4">These details help recruiters identify your professional experience.</p>
-                        <div class="row g-3 mb-3">
+                        <div class="row g-3 mb-4">
                             <div class="col-md-6">
                                 <label class="form-label small fw-semibold">Total Work Experience (Years)</label>
                                 <input type="number" min="0" max="50" step="0.5" name="experience_years" class="form-control rounded-3" value="<?= esc((string) ($profile['experience_years'] ?? '0')) ?>">
                             </div>
-                            <div class="col-md-6">
-                                <label class="form-label small fw-semibold">Expected Annual / Monthly Salary (₹)</label>
-                                <input type="number" min="0" name="expected_salary" class="form-control rounded-3" value="<?= esc((string) ($profile['expected_salary'] ?? '')) ?>" placeholder="e.g. 25000">
+                        </div>
+
+                        <!-- Duration -->
+                        <div class="mb-4">
+                            <label class="form-label small fw-semibold">Duration<span class="text-danger">*</span></label>
+                            <div class="d-flex align-items-center gap-2">
+                                <input type="month" name="employment_from" class="form-control rounded-pill px-3" placeholder="MM/YYYY">
+                                <span class="small fw-semibold text-dark px-1">To</span>
+                                <input type="text" class="form-control rounded-pill px-3 bg-light text-dark" value="Present" readonly>
                             </div>
                         </div>
+
+                        <!-- Annual salary -->
+                        <div class="mb-4">
+                            <label class="form-label small fw-semibold">Annual salary<span class="text-danger">*</span></label>
+                            <div class="d-flex gap-2">
+                                <select name="salary_currency" class="form-select rounded-pill text-center" style="max-width:85px;">
+                                    <option value="INR" selected>₹</option>
+                                    <option value="USD">$</option>
+                                </select>
+                                <input type="number" min="0" name="expected_salary" class="form-control rounded-pill px-3" value="<?= esc((string) ($profile['expected_salary'] ?? '')) ?>" placeholder="Eg. 5,64,000">
+                            </div>
+                        </div>
+
+                        <!-- Notice period -->
+                        <div class="mb-4">
+                            <label class="form-label small fw-semibold d-block">Notice period<span class="text-danger">*</span></label>
+                            <div class="d-flex flex-wrap gap-2">
+                                <?php foreach (['15 Days or less', '1 Month', '2 Months', '3 Months', 'More than 3 Months'] as $i => $np): ?>
+                                    <input type="radio" class="btn-check" name="notice_period" id="np<?= $i ?>" value="<?= esc($np) ?>" <?= $i === 0 ? 'checked' : '' ?>>
+                                    <label class="btn btn-outline-secondary rounded-pill px-3 py-1 small" for="np<?= $i ?>"><?= esc($np) ?></label>
+                                <?php endforeach; ?>
+                            </div>
+                        </div>
+
                         <div class="d-flex gap-2 mt-4">
                             <button type="button" class="btn btn-outline-secondary rounded-pill px-4 js-prev">Back</button>
                             <button type="button" class="btn btn-primary rounded-pill px-4 fw-semibold js-next">Save and continue</button>
