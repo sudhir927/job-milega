@@ -157,7 +157,7 @@ class OtpService
                 'Content-Type: application/json',
             ]);
             curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([
-                'from'    => 'Job Milega <onboarding@resend.dev>',
+                'from'    => 'Job Milega <noreply@aivatrix.in>',
                 'to'      => [$toEmail],
                 'subject' => 'Job Milega Login OTP',
                 'html'    => "<div style=\"font-family:sans-serif;padding:20px;\"><h2 style=\"color:#3B5BFF;\">Job Milega</h2><p>Your verification OTP code is:</p><div style=\"font-size:28px;font-weight:bold;letter-spacing:6px;margin:16px 0;color:#0F172A;\">{$otp}</div><p>Valid for <strong>{$minutes} minutes</strong>. Do not share this code with anyone.</p></div>",

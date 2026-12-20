@@ -26,7 +26,7 @@ class App extends BaseConfig
         if (is_string($envBase) && $envBase !== '') {
             $this->baseURL = rtrim($envBase, '/') . '/';
         } elseif (is_dir('/var/www/html')) {
-            $this->baseURL = 'https://job-milega-1go7.onrender.com/';
+            $this->baseURL = 'https://aivatrix.in/';
         }
     }
 
