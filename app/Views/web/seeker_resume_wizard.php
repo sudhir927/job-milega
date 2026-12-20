@@ -186,13 +186,15 @@
             </div>
         </div>
 
-        <div class="mt-4 pt-3 border-top border-secondary border-opacity-25">
-            <div class="small text-white fw-semibold mb-1">Resume Completeness:</div>
-            <div class="d-flex align-items-center gap-2 mb-3">
-                <div class="progress flex-grow-1" style="height:6px;background:rgba(255,255,255,0.2);">
-                    <div id="rbCompBar" class="progress-bar bg-success" style="width:0%"></div>
+        <div class="mt-4">
+            <div class="rb-comp-card mb-3">
+                <div class="small text-white fw-semibold mb-1">Resume Completeness</div>
+                <div class="d-flex align-items-center gap-2">
+                    <div class="progress flex-grow-1" style="height:6px;background:rgba(255,255,255,0.2);">
+                        <div id="rbCompBar" class="progress-bar bg-success" style="width:0%"></div>
+                    </div>
+                    <span id="rbCompPct" class="small text-white fw-bold">0%</span>
                 </div>
-                <span id="rbCompPct" class="small text-white fw-bold">0%</span>
             </div>
             <div class="d-grid gap-1 small">
                 <a href="/terms" class="text-info text-decoration-none">Terms &amp; Conditions</a>
@@ -459,10 +461,11 @@
 
     <!-- Right Live Mini Preview Column -->
     <aside class="rb-preview-col no-print">
-        <div class="text-center small fw-bold mb-2">Our Resume Builder delivers results</div>
-        <div class="bg-white border rounded-pill px-3 py-1 text-center small fw-semibold mb-3">
-            <span class="text-success">&uarr; 30%</span> Higher chance of getting a job
-        </div>
+        <div class="rb-preview-sticky">
+            <div class="text-center small fw-bold mb-2 text-dark">Live Resume Preview</div>
+            <div class="rb-stat-pill text-center mb-3">
+                <i class="bi bi-graph-up-arrow me-1"></i>30% Higher callback rate
+            </div>
         <div class="rb-mini-paper">
             <div class="rb-mini-header">
                 <div class="fw-bold fs-6 pv-full-name"><?= esc($fullName ?: 'Your Name') ?></div>
@@ -484,6 +487,7 @@
         </div>
         <div class="text-center mt-3">
             <a href="/seeker/resume-builder" class="btn btn-outline-primary btn-sm rounded-pill w-100 fw-semibold">Switch Templates (10)</a>
+        </div>
         </div>
     </aside>
 </div>
