@@ -130,7 +130,10 @@
                         <button class="btn btn-primary w-100">Save Profile</button>
                     </form>
                     <hr>
-                    <div class="fw-semibold mb-2">Resume</div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div class="fw-semibold">Resume</div>
+                        <a href="/seeker/resume-builder" class="btn btn-sm btn-primary rounded-pill px-3"><i class="bi bi-magic me-1"></i>Build / Edit Resume</a>
+                    </div>
                     <?php if (! empty($profile['has_resume'])): ?>
                         <a class="btn btn-outline-secondary btn-sm mb-3" href="/seeker/resume">Download current resume</a>
                     <?php else: ?>

@@ -41,6 +41,7 @@ $routes->group('', ['namespace' => 'App\Controllers\Web'], static function (Rout
     $routes->group('seeker', ['filter' => 'webAuth:job_seeker'], static function (RouteCollection $routes): void {
         $routes->get('dashboard', 'SeekerController::dashboard');
         $routes->get('profile-wizard', 'SeekerController::profileWizard');
+        $routes->get('resume-builder', 'SeekerController::resumeBuilder');
         $routes->post('profile', 'SeekerController::updateProfile');
         $routes->post('resume', 'SeekerController::uploadResume');
         $routes->post('photo', 'SeekerController::uploadPhoto');

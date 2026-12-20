@@ -74,6 +74,21 @@ class SeekerController extends WebBaseController
         }
     }
 
+    public function resumeBuilder(): string
+    {
+        $profile = (new SeekerProfileService())->getProfile((int) $this->webUserId());
+        $empRow  = model(\App\Models\SeekerProfileModel::class)
+            ->where('user_id', (int) $this->webUserId())
+            ->first();
+
+        return view('web/seeker_resume_builder', [
+            'metaTitle' => 'Resume Builder - Job Milega',
+            'profile'   => $profile,
+            'empRow'    => $empRow,
+            'cities'    => $this->activeCities(),
+        ]);
+    }
+
     public function profileWizard(): string
     {
         $profile = (new SeekerProfileService())->getProfile((int) $this->webUserId());
