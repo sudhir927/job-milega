@@ -138,9 +138,12 @@
                         <a href="/seeker/resume-builder" class="btn btn-sm btn-primary rounded-pill px-3"><i class="bi bi-magic me-1"></i>Build / Edit Resume</a>
                     </div>
                     <?php if (! empty($profile['has_resume'])): ?>
-                        <a class="btn btn-outline-secondary btn-sm mb-3" href="/seeker/resume">Download current resume</a>
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            <a class="btn btn-outline-secondary btn-sm rounded-pill" href="/seeker/resume"><i class="bi bi-download me-1"></i>Download Resume</a>
+                            <a class="btn btn-outline-primary btn-sm rounded-pill" href="/seeker/resume-wizard"><i class="bi bi-pencil-square me-1"></i>Edit Uploaded Resume</a>
+                        </div>
                     <?php else: ?>
-                        <p class="small text-muted">Add a PDF, DOC, or DOCX resume (maximum 5 MB).</p>
+                        <p class="small text-muted">Add a PDF, DOC, or DOCX resume (maximum 5 MB), or build one with AI above.</p>
                     <?php endif; ?>
                     <form method="post" action="/seeker/resume" enctype="multipart/form-data">
                         <?= csrf_field() ?>

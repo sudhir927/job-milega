@@ -296,6 +296,11 @@
             <p class="small text-secondary mb-0">10 ATS templates, color themes, keyword matcher, AI content generator &amp; clean PDF export.</p>
         </div>
         <div class="d-flex flex-wrap align-items-center gap-2">
+            <?php if (! empty($profile['has_resume'])): ?>
+                <a href="/seeker/resume" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm rounded-pill px-3 fw-semibold" title="Compare with your uploaded PDF/DOC resume">
+                    <i class="bi bi-file-earmark-arrow-down me-1"></i>Uploaded Resume
+                </a>
+            <?php endif; ?>
             <a href="/seeker/resume-wizard" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">
                 <i class="bi bi-signpost-split me-1"></i>Step-by-Step Mode
             </a>
