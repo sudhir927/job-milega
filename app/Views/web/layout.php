@@ -121,6 +121,29 @@
             opacity: 1;
             transform: translateY(0);
         }
+        .floating-emojis {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .floating-emojis span {
+            position: absolute;
+            bottom: -60px;
+            font-size: 1.8rem;
+            opacity: 0.14;
+            animation: jmFloatUp linear infinite;
+            user-select: none;
+        }
+        @keyframes jmFloatUp {
+            0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+            12%  { opacity: 0.16; }
+            88%  { opacity: 0.14; }
+            100% { transform: translateY(-115vh) rotate(360deg); opacity: 0; }
+        }
+        main, nav, footer { position: relative; z-index: 1; }
+        @media print { .floating-emojis { display: none !important; } }
         .portal-hero {
             background: linear-gradient(180deg, #F0F4FF 0%, #F8F9FA 100%);
             border-bottom: 1px solid var(--jm-border);
@@ -154,6 +177,17 @@
     </style>
 </head>
 <body class="d-flex flex-column min-vh-100">
+<div class="floating-emojis" aria-hidden="true">
+    <span style="left:4%;font-size:1.7rem;animation-duration:18s;animation-delay:0s;">💼</span>
+    <span style="left:14%;font-size:1.5rem;animation-duration:23s;animation-delay:-5s;">🚀</span>
+    <span style="left:26%;font-size:1.9rem;animation-duration:20s;animation-delay:-11s;">📄</span>
+    <span style="left:38%;font-size:1.6rem;animation-duration:26s;animation-delay:-3s;">🎯</span>
+    <span style="left:50%;font-size:1.8rem;animation-duration:21s;animation-delay:-8s;">✨</span>
+    <span style="left:62%;font-size:1.6rem;animation-duration:24s;animation-delay:-14s;">🎓</span>
+    <span style="left:74%;font-size:1.9rem;animation-duration:19s;animation-delay:-6s;">💻</span>
+    <span style="left:86%;font-size:1.6rem;animation-duration:25s;animation-delay:-2s;">🏆</span>
+    <span style="left:94%;font-size:1.5rem;animation-duration:22s;animation-delay:-10s;">📈</span>
+</div>
 <nav class="navbar navbar-expand-lg navbar-jm sticky-top">
     <div class="container py-1">
         <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="/">
