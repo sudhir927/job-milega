@@ -190,7 +190,12 @@
                     </div>
                 <?php else: ?>
                     <h1 class="h4 fw-bold mb-1">Verify your Email</h1>
-                    <p class="text-secondary small mb-4">Enter the 6-digit OTP sent to <strong><?= esc($pendingEmail) ?></strong> (<?= esc($pendingRole === 'employer' ? 'Employer' : 'Job Seeker') ?>)</p>
+                    <p class="text-secondary small mb-3">Enter the 6-digit OTP sent to <strong><?= esc($pendingEmail) ?></strong> (<?= esc($pendingRole === 'employer' ? 'Employer' : 'Job Seeker') ?>)</p>
+                    <?php if (config(\Config\JobSathi::class)->otpDriver === 'dev' && trim((string) env('RESEND_API_KEY', '')) === ''): ?>
+                        <div class="alert alert-info py-2 small rounded-3">
+                            <i class="bi bi-info-circle me-1"></i><strong>Dev Mode:</strong> Real email API not configured yet — use OTP <strong>123456</strong> to login.
+                        </div>
+                    <?php endif; ?>
 
                     <form method="post" action="/login/verify-otp">
                         <?= csrf_field() ?>

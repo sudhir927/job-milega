@@ -75,7 +75,8 @@ class OtpService
             'verified'   => 0,
         ]);
 
-        if ($this->config->otpDriver !== 'dev') {
+        $hasResend = is_string(env('RESEND_API_KEY')) && trim((string) env('RESEND_API_KEY')) !== '';
+        if ($this->config->otpDriver !== 'dev' || $hasResend) {
             $this->dispatchEmail($email, $otp, $expiresIn);
         }
 
@@ -133,7 +134,8 @@ class OtpService
 
     private function generateOtpCode(): string
     {
-        if ($this->config->otpDriver === 'dev') {
+        $hasResend = is_string(env('RESEND_API_KEY')) && trim((string) env('RESEND_API_KEY')) !== '';
+        if ($this->config->otpDriver === 'dev' && ! $hasResend) {
             return $this->config->otpDevCode !== '' ? $this->config->otpDevCode : '123456';
         }
 
