@@ -158,6 +158,55 @@
         }
         main, nav, footer { position: relative; z-index: 1; }
         @media print { .floating-emojis, .jm-chatbot-wrap { display: none !important; } }
+        html, body { overflow-x: hidden; max-width: 100%; }
+        @media (max-width: 991.98px) {
+            .mega-menu {
+                min-width: 100% !important;
+                width: 100% !important;
+                border-radius: 0.75rem;
+                box-shadow: none;
+                padding: 0.85rem;
+            }
+            .mega-menu .border-start {
+                border-left: 0 !important;
+                border-top: 1px solid var(--jm-border);
+                padding-top: 0.65rem;
+                margin-top: 0.5rem;
+            }
+            .navbar-jm .d-flex.align-items-center.gap-2 {
+                margin-top: 0.75rem;
+                padding-top: 0.75rem;
+                border-top: 1px solid var(--jm-border);
+                flex-wrap: wrap;
+            }
+        }
+        @media (max-width: 767.98px) {
+            .portal-search {
+                border-radius: 1rem !important;
+                padding: 0.75rem !important;
+            }
+            .portal-search .border-start-md {
+                border-left: 0 !important;
+                border-top: 1px solid var(--jm-border);
+                padding-top: 0.35rem;
+            }
+            .display-5 { font-size: 1.9rem !important; line-height: 1.2 !important; }
+            .lead { font-size: 0.98rem !important; }
+            .portal-card { padding: 1rem !important; }
+            .chip-pill { padding: 0.38rem 0.8rem; font-size: 0.82rem; }
+            .container { padding-left: 14px; padding-right: 14px; }
+        }
+        @media (max-width: 575.98px) {
+            .jm-chatbot-wrap { right: 14px; bottom: 14px; }
+            .jm-chat-fab { width: 52px; height: 52px; font-size: 1.35rem; }
+            .jm-chat-box {
+                width: calc(100vw - 28px);
+                height: 70vh;
+                max-height: 440px;
+            }
+            .resume-sheet { padding: 18px 16px !important; }
+            .resume-header { flex-direction: column; align-items: flex-start !important; }
+        }
         .jm-chatbot-wrap {
             position: fixed;
             right: 22px;
