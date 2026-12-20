@@ -38,5 +38,7 @@ class SeekerProfileModel extends Model
         'notice_period',
         'industry',
         'department',
+        'experience_history_json',
+        'education_history_json',
     ];
 }

@@ -160,6 +160,10 @@
     $about      = (string) ($profile['about'] ?? '');
     $salary     = (string) ($profile['expected_salary'] ?? '');
     $photoPath  = (string) ($empRow->photo ?? '');
+    $savedExpHistory = json_decode((string) ($empRow->experience_history_json ?? '[]'), true);
+    if (! is_array($savedExpHistory)) { $savedExpHistory = []; }
+    $savedEduHistory = json_decode((string) ($empRow->education_history_json ?? '[]'), true);
+    if (! is_array($savedEduHistory)) { $savedEduHistory = []; }
 ?>
 <div class="rb-shell">
     <!-- Left Dark Navy Sidebar -->
@@ -210,6 +214,8 @@
             <input type="hidden" name="name" id="rbFullName" value="<?= esc($fullName) ?>">
             <input type="hidden" name="expected_salary" value="<?= esc($salary) ?>">
             <input type="hidden" name="gender" value="<?= esc((string) ($profile['gender'] ?? '')) ?>">
+            <input type="hidden" name="experience_history_json" id="expHistoryJson" value="<?= esc(json_encode($savedExpHistory)) ?>">
+            <input type="hidden" name="education_history_json" id="eduHistoryJson" value="<?= esc(json_encode($savedEduHistory)) ?>">
 
             <!-- STEP 1: HEADING (Exact ResumeBuilder.com layout) -->
             <div class="rb-step no-print" data-step="1">
@@ -318,6 +324,18 @@
                         <textarea id="rbBullets" rows="4" class="form-control" placeholder="Click AI Generate Bullets or type your key achievements..."></textarea>
                     </div>
                 </div>
+
+                <!-- Previous Companies (+ Add More) -->
+                <div class="mt-4 pt-3 border-top">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div class="fw-bold small" style="color:#0D2D5E;"><i class="bi bi-building me-1"></i>Previous Companies / Other Roles</div>
+                        <button type="button" id="addMoreExpBtn" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">
+                            <i class="bi bi-plus-circle me-1"></i>Add More Company
+                        </button>
+                    </div>
+                    <div id="extraExpList" class="d-grid gap-3"></div>
+                </div>
+
                 <div class="d-flex justify-content-between mt-4">
                     <button type="button" class="btn btn-outline-secondary rounded-pill px-4 js-prev">&larr; Back</button>
                     <button type="button" class="btn btn-primary rounded-pill px-5 py-2 fw-semibold js-next">Next: Education &rarr;</button>
@@ -338,6 +356,18 @@
                         <input type="text" id="rbLangs" class="form-control" value="<?= esc($langsStr) ?>" placeholder="English, Hindi">
                     </div>
                 </div>
+
+                <!-- All Education Entries (+ Add More: 10th to Post Graduate) -->
+                <div class="mt-4 pt-3 border-top">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div class="fw-bold small" style="color:#0D2D5E;"><i class="bi bi-mortarboard me-1"></i>All Education (High School to Degree)</div>
+                        <button type="button" id="addMoreEduBtn" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">
+                            <i class="bi bi-plus-circle me-1"></i>Add More Education
+                        </button>
+                    </div>
+                    <div id="extraEduList" class="d-grid gap-3"></div>
+                </div>
+
                 <div class="d-flex justify-content-between mt-5">
                     <button type="button" class="btn btn-outline-secondary rounded-pill px-4 js-prev">&larr; Back</button>
                     <button type="button" class="btn btn-primary rounded-pill px-5 py-2 fw-semibold js-next">Next: Skills &rarr;</button>
@@ -410,10 +440,12 @@
                         <div class="small fw-bold pv-role-co"></div>
                         <div class="small text-secondary pv-exp-meta"></div>
                         <ul class="small text-secondary ps-3 mt-1 mb-0 pv-bullets"></ul>
+                        <div class="pv-extra-exp mt-2 d-grid gap-2"></div>
                     </div>
                     <div class="mb-3">
                         <div class="rb-mini-sec" style="font-size:.78rem;">Education</div>
                         <div class="small fw-semibold pv-edu"><?= esc($education) ?></div>
+                        <div class="pv-extra-edu mt-1 d-grid gap-1"></div>
                     </div>
                     <div class="mb-2">
                         <div class="rb-mini-sec" style="font-size:.78rem;">Skills</div>
@@ -445,8 +477,10 @@
             <div class="fw-bold pv-role-co"></div>
             <div class="text-secondary pv-exp-meta"></div>
             <ul class="ps-3 mb-0 pv-bullets"></ul>
+            <div class="pv-extra-exp mt-1"></div>
             <div class="rb-mini-sec">Education</div>
             <div class="text-secondary pv-edu"><?= esc($education ?: 'Add education in Step 3') ?></div>
+            <div class="pv-extra-edu mt-1"></div>
         </div>
         <div class="text-center mt-3">
             <a href="/seeker/resume-builder" class="btn btn-outline-primary btn-sm rounded-pill w-100 fw-semibold">Switch Templates (10)</a>
@@ -461,6 +495,61 @@
         let step = 1;
         let csrfName = '<?= csrf_token() ?>';
         let csrfHash = '<?= csrf_hash() ?>';
+
+        const extraExpList = document.getElementById('extraExpList');
+        const extraEduList = document.getElementById('extraEduList');
+        const escHtml = (s) => String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
+        const addExpCard = (item = {}) => {
+            const card = document.createElement('div');
+            card.className = 'border rounded-3 p-3 bg-light extra-exp-card';
+            card.innerHTML = `
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="small fw-bold text-primary">Previous Company / Role</span>
+                    <button type="button" class="btn btn-sm btn-outline-danger rounded-pill py-0 px-2 js-remove-card">Remove</button>
+                </div>
+                <div class="row g-2">
+                    <div class="col-md-6"><input type="text" class="form-control form-control-sm js-exp-title" placeholder="Job Title" value="${escHtml(item.title)}"></div>
+                    <div class="col-md-6"><input type="text" class="form-control form-control-sm js-exp-company" placeholder="Company Name" value="${escHtml(item.company)}"></div>
+                    <div class="col-6"><input type="month" class="form-control form-control-sm js-exp-from" value="${escHtml(item.from)}"></div>
+                    <div class="col-6"><input type="month" class="form-control form-control-sm js-exp-to" value="${escHtml(item.to)}"></div>
+                    <div class="col-12"><textarea rows="2" class="form-control form-control-sm js-exp-role" placeholder="Role / Responsibilities">${escHtml(item.role)}</textarea></div>
+                </div>`;
+            card.querySelector('.js-remove-card').addEventListener('click', () => { card.remove(); sync(); });
+            card.querySelectorAll('input, textarea').forEach(inp => inp.addEventListener('input', sync));
+            extraExpList.appendChild(card);
+        };
+
+        const addEduCard = (item = {}) => {
+            const lvl = item.level || '10th / High School';
+            const opts = ['10th / High School', '12th / Intermediate', 'Diploma / ITI', 'Graduate / Bachelor\'s', 'Post Graduate / Master\'s', 'Certification / Other'];
+            const card = document.createElement('div');
+            card.className = 'border rounded-3 p-3 bg-light extra-edu-card';
+            card.innerHTML = `
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="small fw-bold text-primary">Education Entry</span>
+                    <button type="button" class="btn btn-sm btn-outline-danger rounded-pill py-0 px-2 js-remove-card">Remove</button>
+                </div>
+                <div class="row g-2">
+                    <div class="col-md-6">
+                        <select class="form-select form-select-sm js-edu-level">
+                            ${opts.map(o => `<option value="${escHtml(o)}" ${o === lvl ? 'selected' : ''}>${escHtml(o)}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="col-md-6"><input type="text" class="form-control form-control-sm js-edu-school" placeholder="School / College / University" value="${escHtml(item.school)}"></div>
+                    <div class="col-6"><input type="text" class="form-control form-control-sm js-edu-year" placeholder="Passing Year (e.g. 2020)" value="${escHtml(item.year)}"></div>
+                    <div class="col-6"><input type="text" class="form-control form-control-sm js-edu-score" placeholder="% / CGPA (e.g. 82%)" value="${escHtml(item.score)}"></div>
+                </div>`;
+            card.querySelector('.js-remove-card').addEventListener('click', () => { card.remove(); sync(); });
+            card.querySelectorAll('input, select').forEach(inp => {
+                inp.addEventListener('input', sync);
+                inp.addEventListener('change', sync);
+            });
+            extraEduList.appendChild(card);
+        };
+
+        document.getElementById('addMoreExpBtn')?.addEventListener('click', () => addExpCard());
+        document.getElementById('addMoreEduBtn')?.addEventListener('click', () => addEduCard());
 
         const setAll = (sel, val) => document.querySelectorAll(sel).forEach(el => { el.textContent = val; });
 
@@ -506,6 +595,39 @@
                 });
             });
 
+            // Serialize & render extra Experience entries
+            const expItems = Array.from(document.querySelectorAll('.extra-exp-card')).map(c => ({
+                title: c.querySelector('.js-exp-title').value.trim(),
+                company: c.querySelector('.js-exp-company').value.trim(),
+                from: c.querySelector('.js-exp-from').value.trim(),
+                to: c.querySelector('.js-exp-to').value.trim(),
+                role: c.querySelector('.js-exp-role').value.trim(),
+            })).filter(x => x.title || x.company || x.role);
+            document.getElementById('expHistoryJson').value = JSON.stringify(expItems);
+            document.querySelectorAll('.pv-extra-exp').forEach(box => {
+                box.innerHTML = expItems.map(x => `
+                    <div class="pt-1 border-top">
+                        <div class="fw-bold small">${escHtml(x.title)}${x.company ? ' — ' + escHtml(x.company) : ''}</div>
+                        <div class="text-muted" style="font-size:.75rem;">${escHtml([x.from, x.to].filter(Boolean).join(' – '))}</div>
+                        ${x.role ? `<div class="text-secondary small">${escHtml(x.role)}</div>` : ''}
+                    </div>`).join('');
+            });
+
+            // Serialize & render extra Education entries
+            const eduItems = Array.from(document.querySelectorAll('.extra-edu-card')).map(c => ({
+                level: c.querySelector('.js-edu-level').value.trim(),
+                school: c.querySelector('.js-edu-school').value.trim(),
+                year: c.querySelector('.js-edu-year').value.trim(),
+                score: c.querySelector('.js-edu-score').value.trim(),
+            })).filter(x => x.level || x.school || x.year || x.score);
+            document.getElementById('eduHistoryJson').value = JSON.stringify(eduItems);
+            document.querySelectorAll('.pv-extra-edu').forEach(box => {
+                box.innerHTML = eduItems.map(x => `
+                    <div class="small text-secondary">
+                        <strong class="text-dark">${escHtml(x.level)}</strong>${x.school ? ' — ' + escHtml(x.school) : ''}${x.year ? ' (' + escHtml(x.year) + ')' : ''}${x.score ? ' • ' + escHtml(x.score) : ''}
+                    </div>`).join('');
+            });
+
             // Completeness %
             let pct = 0;
             if (full) pct += 15;
@@ -528,7 +650,8 @@
                 item.classList.toggle('active', idx === step);
                 item.classList.toggle('done', idx < step);
             });
-            sync();
+            // Load saved extra experience & education on open
+        sync();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         };
 
@@ -548,7 +671,8 @@
                 if (!arr.includes(btn.dataset.sk)) {
                     arr.push(btn.dataset.sk);
                     el.value = arr.join(', ');
-                    sync();
+                    // Load saved extra experience & education on open
+        sync();
                 }
             });
         });
@@ -584,7 +708,8 @@
                         msg.textContent = '✨ Generated by ' + (data.source || 'AI') + '!';
                         msg.classList.remove('d-none');
                     }
-                    sync();
+                    // Load saved extra experience & education on open
+        sync();
                 }
             } finally {
                 btn.disabled = false;
@@ -595,6 +720,10 @@
         document.getElementById('rbAiBtn')?.addEventListener('click', function () { callAi(this); });
         document.getElementById('rbAiSummaryBtn')?.addEventListener('click', function () { callAi(this); });
 
+        const initialExp = <?= json_encode($savedExpHistory) ?>;
+        const initialEdu = <?= json_encode($savedEduHistory) ?>;
+        if (Array.isArray(initialExp)) initialExp.forEach(item => addExpCard(item));
+        if (Array.isArray(initialEdu)) initialEdu.forEach(item => addEduCard(item));
         sync();
     })();
 </script>

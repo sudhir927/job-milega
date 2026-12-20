@@ -53,7 +53,7 @@ class SeekerController extends WebBaseController
             (new SeekerProfileService())->updateProfile($seekerId, $payload);
 
             $empUpdates = [];
-            foreach (['is_employed', 'current_company', 'current_title', 'employment_from', 'salary_currency', 'notice_period', 'industry', 'department'] as $field) {
+            foreach (['is_employed', 'current_company', 'current_title', 'employment_from', 'salary_currency', 'notice_period', 'industry', 'department', 'experience_history_json', 'education_history_json'] as $field) {
                 $val = $this->request->getPost($field);
                 if ($val !== null) {
                     $empUpdates[$field] = trim((string) $val);
