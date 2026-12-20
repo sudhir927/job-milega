@@ -91,7 +91,10 @@
             <div class="portal-card bg-white p-4">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <div class="fw-bold">Update Profile</div>
-                    <a href="/seeker/profile-wizard" class="btn btn-sm btn-outline-primary rounded-pill">Step-by-Step Wizard</a>
+                    <div class="d-flex gap-2">
+                        <a href="/seeker/resume-builder" class="btn btn-sm btn-accent rounded-pill px-3 fw-semibold"><i class="bi bi-stars me-1"></i>AI Resume Builder</a>
+                        <a href="/seeker/profile-wizard" class="btn btn-sm btn-outline-primary rounded-pill">Step-by-Step Wizard</a>
+                    </div>
                 </div>
                 <div class="card-body p-0">
                     <form method="post" action="/seeker/profile">
