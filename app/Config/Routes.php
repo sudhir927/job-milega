@@ -42,6 +42,7 @@ $routes->group('', ['namespace' => 'App\Controllers\Web'], static function (Rout
         $routes->get('dashboard', 'SeekerController::dashboard');
         $routes->get('profile-wizard', 'SeekerController::profileWizard');
         $routes->get('resume-builder', 'SeekerController::resumeBuilder');
+        $routes->get('resume-wizard', 'SeekerController::resumeWizard');
         $routes->post('resume-builder/ai-generate', 'SeekerController::aiGenerateResume');
         $routes->post('profile', 'SeekerController::updateProfile');
         $routes->post('resume', 'SeekerController::uploadResume');

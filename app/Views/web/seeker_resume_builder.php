@@ -296,6 +296,9 @@
             <p class="small text-secondary mb-0">10 ATS templates, color themes, keyword matcher, AI content generator &amp; clean PDF export.</p>
         </div>
         <div class="d-flex flex-wrap align-items-center gap-2">
+            <a href="/seeker/resume-wizard" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">
+                <i class="bi bi-signpost-split me-1"></i>Step-by-Step Mode
+            </a>
             <select id="tplSwitch" class="form-select form-select-sm rounded-pill px-3" style="width:auto;" title="Choose template">
                 <option value="tpl-modern">1. Modern Blue</option>
                 <option value="tpl-sidebar">2. Executive Sidebar</option>

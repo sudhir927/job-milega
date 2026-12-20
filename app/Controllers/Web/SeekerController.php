@@ -191,6 +191,21 @@ class SeekerController extends WebBaseController
         ]);
     }
 
+    public function resumeWizard(): string
+    {
+        $profile = (new SeekerProfileService())->getProfile((int) $this->webUserId());
+        $empRow  = model(\App\Models\SeekerProfileModel::class)
+            ->where('user_id', (int) $this->webUserId())
+            ->first();
+
+        return view('web/seeker_resume_wizard', [
+            'metaTitle' => 'Guided AI Resume Builder - Job Milega',
+            'profile'   => $profile,
+            'empRow'    => $empRow,
+            'cities'    => $this->activeCities(),
+        ]);
+    }
+
     public function resumeBuilder(): string
     {
         $profile = (new SeekerProfileService())->getProfile((int) $this->webUserId());
