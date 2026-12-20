@@ -143,7 +143,94 @@
             100% { transform: translateY(-115vh) rotate(360deg); opacity: 0; }
         }
         main, nav, footer { position: relative; z-index: 1; }
-        @media print { .floating-emojis { display: none !important; } }
+        @media print { .floating-emojis, .jm-chatbot-wrap { display: none !important; } }
+        .jm-chatbot-wrap {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 1050;
+        }
+        .jm-chat-fab {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #275DF5 0%, #1A47C4 100%);
+            color: #fff;
+            border: none;
+            box-shadow: 0 10px 28px rgba(39, 93, 245, 0.42);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform .18s ease, box-shadow .18s ease;
+        }
+        .jm-chat-fab:hover {
+            transform: scale(1.07);
+            box-shadow: 0 14px 34px rgba(39, 93, 245, 0.5);
+        }
+        .jm-chat-box {
+            width: 345px;
+            max-width: calc(100vw - 32px);
+            height: 460px;
+            background: #fff;
+            border: 1px solid #E2E8F0;
+            border-radius: 18px;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            margin-bottom: 12px;
+            animation: jmChatPop .2s ease;
+        }
+        @keyframes jmChatPop {
+            from { opacity: 0; transform: translateY(12px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .jm-chat-head {
+            background: linear-gradient(135deg, #0D2D5E 0%, #275DF5 100%);
+            color: #fff;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .jm-chat-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 14px;
+            background: #F8FAFC;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .jm-msg {
+            max-width: 85%;
+            padding: 9px 13px;
+            border-radius: 14px;
+            font-size: 0.84rem;
+            line-height: 1.45;
+        }
+        .jm-msg-bot {
+            background: #fff;
+            border: 1px solid #E2E8F0;
+            color: #1E293B;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+        .jm-msg-user {
+            background: #275DF5;
+            color: #fff;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+        .jm-chat-foot {
+            border-top: 1px solid #E2E8F0;
+            padding: 10px;
+            background: #fff;
+            display: flex;
+            gap: 6px;
+        }
         .portal-hero {
             background: linear-gradient(180deg, #F0F4FF 0%, #F8F9FA 100%);
             border-bottom: 1px solid var(--jm-border);
@@ -347,6 +434,113 @@
     </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Job Milega Automatic AI Chatbot Widget -->
+<div class="jm-chatbot-wrap no-print" id="jmChatbot">
+    <div class="jm-chat-box d-none" id="jmChatBox">
+        <div class="jm-chat-head">
+            <div class="d-flex align-items-center gap-2">
+                <span class="rounded-circle bg-white text-primary d-inline-flex align-items-center justify-content-center" style="width:32px;height:32px;">
+                    <i class="bi bi-robot"></i>
+                </span>
+                <div>
+                    <div class="fw-bold small lh-1">Job Milega AI</div>
+                    <div style="font-size:.7rem;opacity:.85;"><span class="d-inline-block rounded-circle bg-success me-1" style="width:7px;height:7px;"></span>Online Assistant</div>
+                </div>
+            </div>
+            <button type="button" class="btn-close btn-close-white btn-sm" id="jmChatClose" aria-label="Close"></button>
+        </div>
+        <div class="jm-chat-body" id="jmChatBody">
+            <div class="jm-msg jm-msg-bot">
+                Hi! 👋 I'm <strong>Job Milega AI</strong>. Ask me about jobs, companies, AI resume building, Pro plans, or interviews!
+                <div class="d-flex flex-wrap gap-1 mt-2">
+                    <button type="button" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2 js-chat-q" data-q="Find IT jobs">Find Jobs</button>
+                    <button type="button" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2 js-chat-q" data-q="How to build my resume?">AI Resume</button>
+                    <button type="button" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2 js-chat-q" data-q="Show Pro plans">Pro Plans</button>
+                    <button type="button" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2 js-chat-q" data-q="Interview prep">Interviews</button>
+                    <button type="button" class="btn btn-outline-primary btn-sm rounded-pill py-0 px-2 js-chat-q" data-q="Post a job as employer">Hire Talent</button>
+                </div>
+            </div>
+        </div>
+        <form class="jm-chat-foot" id="jmChatForm">
+            <input type="text" class="form-control form-control-sm rounded-pill px-3" id="jmChatInput" placeholder="Ask anything..." autocomplete="off">
+            <button type="submit" class="btn btn-primary btn-sm rounded-circle flex-shrink-0" style="width:34px;height:34px;">
+                <i class="bi bi-send-fill"></i>
+            </button>
+        </form>
+    </div>
+    <button type="button" class="jm-chat-fab ms-auto" id="jmChatFab" title="Chat with Job Milega AI">
+        <i class="bi bi-chat-dots-fill"></i>
+    </button>
+</div>
+<script>
+    (function () {
+        const fab = document.getElementById('jmChatFab');
+        const box = document.getElementById('jmChatBox');
+        const closeBtn = document.getElementById('jmChatClose');
+        const form = document.getElementById('jmChatForm');
+        const input = document.getElementById('jmChatInput');
+        const body = document.getElementById('jmChatBody');
+        let csrfName = '<?= csrf_token() ?>';
+        let csrfHash = '<?= csrf_hash() ?>';
+
+        if (!fab || !box || !form) return;
+
+        const toggle = (open) => {
+            box.classList.toggle('d-none', !open);
+            if (open) setTimeout(() => input.focus(), 100);
+        };
+        fab.addEventListener('click', () => toggle(box.classList.contains('d-none')));
+        closeBtn.addEventListener('click', () => toggle(false));
+
+        const appendMsg = (text, who, links = []) => {
+            const div = document.createElement('div');
+            div.className = 'jm-msg ' + (who === 'user' ? 'jm-msg-user' : 'jm-msg-bot');
+            div.textContent = text;
+            if (who === 'bot' && Array.isArray(links) && links.length) {
+                const wrap = document.createElement('div');
+                wrap.className = 'd-flex flex-wrap gap-1 mt-2';
+                links.forEach(l => {
+                    const a = document.createElement('a');
+                    a.href = l.url;
+                    a.className = 'btn btn-outline-primary btn-sm rounded-pill py-0 px-2';
+                    a.style.fontSize = '.75rem';
+                    a.textContent = l.label;
+                    wrap.appendChild(a);
+                });
+                div.appendChild(wrap);
+            }
+            body.appendChild(div);
+            body.scrollTop = body.scrollHeight;
+            return div;
+        };
+
+        const sendMessage = async (msg) => {
+            if (!msg.trim()) return;
+            appendMsg(msg, 'user');
+            input.value = '';
+            const typing = appendMsg('Typing...', 'bot');
+            try {
+                const params = new URLSearchParams({ message: msg, [csrfName]: csrfHash });
+                const res = await fetch('/chatbot/ask', { method: 'POST', body: params });
+                const data = await res.json();
+                if (data.csrf_hash) csrfHash = data.csrf_hash;
+                typing.remove();
+                appendMsg(data.reply || 'Sorry, I could not understand that.', 'bot', data.links || []);
+            } catch (e) {
+                typing.remove();
+                appendMsg('Network error. Please try again.', 'bot');
+            }
+        };
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            sendMessage(input.value);
+        });
+        document.querySelectorAll('.js-chat-q').forEach(btn => {
+            btn.addEventListener('click', () => sendMessage(btn.dataset.q));
+        });
+    })();
+</script>
 <script>
     (function () {
         const targets = document.querySelectorAll('.job-card, .portal-card');

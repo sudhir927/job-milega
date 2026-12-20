@@ -19,6 +19,7 @@ $routes->group('', ['namespace' => 'App\Controllers\Web'], static function (Rout
     $routes->get('pricing', 'PageController::pricing');
     $routes->get('interviews', 'PageController::interviews');
     $routes->get('pro', 'PageController::pro');
+    $routes->post('chatbot/ask', 'PageController::chatbotAsk');
     $routes->get('about', 'PageController::about');
     $routes->get('contact', 'PageController::contact');
     $routes->get('privacy', 'PageController::privacy');
