@@ -145,28 +145,36 @@ class OtpService
     private function dispatchEmail(string $toEmail, string $otp, int $expiresIn): void
     {
         $minutes   = max(1, (int) ceil($expiresIn / 60));
-        $resendKey = env('RESEND_API_KEY');
-        if (is_string($resendKey) && $resendKey !== '') {
-            try {
-                $client = Services::curlrequest(['timeout' => 10]);
-                $res    = $client->post('https://api.resend.com/emails', [
-                    'headers' => [
-                        'Authorization' => 'Bearer ' . $resendKey,
-                        'Content-Type'  => 'application/json',
-                    ],
-                    'json' => [
-                        'from'    => 'Job Milega <onboarding@resend.dev>',
-                        'to'      => [$toEmail],
-                        'subject' => 'Job Milega Login OTP',
-                        'text'    => "Your Job Milega verification code is {$otp}. It is valid for {$minutes} minutes.",
-                    ],
-                ]);
-                if ($res->getStatusCode() >= 200 && $res->getStatusCode() < 300) {
-                    return;
-                }
-            } catch (\Throwable $e) {
-                log_message('error', 'Resend OTP failed: {msg}', ['msg' => $e->getMessage()]);
+        $resendKey = trim((string) env('RESEND_API_KEY', ''));
+        if ($resendKey !== '') {
+            $ch = curl_init('https://api.resend.com/emails');
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_POST, true);
+            curl_setopt($ch, CURLOPT_TIMEOUT, 12);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, is_dir('/var/www/html'));
+            curl_setopt($ch, CURLOPT_HTTPHEADER, [
+                'Authorization: Bearer ' . $resendKey,
+                'Content-Type: application/json',
+            ]);
+            curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([
+                'from'    => 'Job Milega <onboarding@resend.dev>',
+                'to'      => [$toEmail],
+                'subject' => 'Job Milega Login OTP',
+                'html'    => "<div style=\"font-family:sans-serif;padding:20px;\"><h2 style=\"color:#3B5BFF;\">Job Milega</h2><p>Your verification OTP code is:</p><div style=\"font-size:28px;font-weight:bold;letter-spacing:6px;margin:16px 0;color:#0F172A;\">{$otp}</div><p>Valid for <strong>{$minutes} minutes</strong>. Do not share this code with anyone.</p></div>",
+            ]));
+            $body = curl_exec($ch);
+            $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            $err  = curl_error($ch);
+            curl_close($ch);
+
+            if ($code >= 200 && $code < 300) {
+                return;
             }
+            log_message('error', 'Resend OTP failed (HTTP {code}): {err} {body}', [
+                'code' => $code,
+                'err'  => $err,
+                'body' => (string) $body,
+            ]);
             throw new AuthException('Unable to send OTP email right now. Please try again.', 500);
         }
 
