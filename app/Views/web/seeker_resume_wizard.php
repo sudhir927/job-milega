@@ -4,114 +4,192 @@
 <style>
     .rb-shell {
         display: grid;
-        grid-template-columns: 230px 1fr 290px;
+        grid-template-columns: 256px 1fr 310px;
         min-height: calc(100vh - 68px);
-        background: #F8FAFC;
+        background: linear-gradient(180deg, #F1F5F9 0%, #F8FAFC 100%);
     }
     .rb-sidebar {
-        background: #0D2D5E;
+        background: linear-gradient(180deg, #0A1836 0%, #0D2D5E 55%, #154080 100%);
         color: #CBD5E1;
-        padding: 24px 18px;
+        padding: 28px 20px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
+        box-shadow: 4px 0 24px rgba(10, 24, 54, 0.14);
     }
     .rb-step-item {
         display: flex;
         align-items: center;
-        gap: 10px;
-        padding: 8px 6px;
-        color: #CBD5E1;
+        gap: 12px;
+        padding: 10px 12px;
+        color: rgba(226, 232, 240, 0.8);
         font-size: 0.9rem;
         font-weight: 500;
         cursor: pointer;
-        border-radius: 8px;
-        transition: all .15s ease;
+        border-radius: 12px;
+        border: 1px solid transparent;
+        transition: all .2s cubic-bezier(.22,1,.36,1);
     }
-    .rb-step-item:hover { color: #fff; background: rgba(255,255,255,0.08); }
-    .rb-step-item.active { color: #fff; font-weight: 700; }
+    .rb-step-item:hover {
+        color: #fff;
+        background: rgba(255,255,255,0.08);
+        transform: translateX(2px);
+    }
+    .rb-step-item.active {
+        color: #fff;
+        font-weight: 700;
+        background: rgba(255,255,255,0.14);
+        border-color: rgba(255,255,255,0.22);
+        box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+    }
     .rb-step-num {
-        width: 24px;
-        height: 24px;
+        width: 26px;
+        height: 26px;
         border-radius: 50%;
-        border: 1.5px solid #94A3B8;
+        border: 1.5px solid rgba(255,255,255,0.35);
         display: inline-flex;
         align-items: center;
         justify-content: center;
         font-size: 0.78rem;
         font-weight: 700;
         flex-shrink: 0;
+        transition: all .2s ease;
     }
     .rb-step-item.active .rb-step-num {
         background: #fff;
         color: #0D2D5E;
         border-color: #fff;
+        box-shadow: 0 0 0 4px rgba(255,255,255,0.18);
     }
     .rb-step-item.done .rb-step-num {
         background: #10B981;
         border-color: #10B981;
         color: #fff;
     }
+    .rb-comp-card {
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.14);
+        border-radius: 12px;
+        padding: 12px 14px;
+    }
     .rb-main {
+        background: transparent;
+        padding: 32px 38px;
+    }
+    .rb-step {
         background: #fff;
-        padding: 32px 42px;
+        border: 1px solid #E2E8F0;
+        border-radius: 18px;
+        padding: 32px 36px;
+        box-shadow: 0 12px 36px rgba(15, 23, 42, 0.06);
+        animation: rbStepIn .28s cubic-bezier(.22,1,.36,1);
+    }
+    @keyframes rbStepIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .rb-main .form-control,
+    .rb-main .form-select {
+        border: 1.5px solid #E2E8F0;
+        border-radius: 10px;
+        padding: 0.58rem 0.9rem;
+        font-size: 0.92rem;
+        transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .rb-main .form-control:focus,
+    .rb-main .form-select:focus {
+        border-color: #275DF5;
+        box-shadow: 0 0 0 4px rgba(39, 93, 245, 0.12);
+    }
+    .rb-main .form-label {
+        color: #334155;
+        letter-spacing: 0.01em;
+    }
+    .extra-exp-card, .extra-edu-card {
+        background: #F8FAFC !important;
+        border: 1.5px solid #E2E8F0 !important;
+        border-radius: 14px !important;
+        transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .extra-exp-card:hover, .extra-edu-card:hover {
+        border-color: #BFDBFE !important;
+        box-shadow: 0 6px 16px rgba(39, 93, 245, 0.06);
     }
     .rb-preview-col {
-        background: #F8FAFC;
-        border-left: 1px solid #E2E8F0;
-        padding: 24px 18px;
+        background: transparent;
+        padding: 28px 22px 28px 4px;
+    }
+    .rb-preview-sticky {
+        position: sticky;
+        top: 84px;
     }
     .rb-mini-paper {
         background: #fff;
         border: 1px solid #CBD5E1;
-        border-radius: 6px;
-        box-shadow: 0 8px 24px rgba(13,45,94,0.08);
-        padding: 14px;
-        font-size: 0.62rem;
-        line-height: 1.4;
+        border-radius: 12px;
+        box-shadow: 0 18px 42px rgba(13,45,94,0.12);
+        padding: 16px;
+        font-size: 0.63rem;
+        line-height: 1.45;
         color: #1E293B;
-        min-height: 330px;
+        min-height: 360px;
+        transition: transform .2s ease;
+    }
+    .rb-mini-paper:hover {
+        transform: translateY(-2px);
     }
     .rb-mini-header {
-        background: #0D2D5E;
+        background: linear-gradient(135deg, #0D2D5E 0%, #275DF5 100%);
         color: #fff;
-        margin: -14px -14px 10px -14px;
-        padding: 12px 14px;
-        border-radius: 5px 5px 0 0;
+        margin: -16px -16px 12px -16px;
+        padding: 14px 16px;
+        border-radius: 11px 11px 0 0;
     }
     .rb-mini-sec {
         font-size: 0.58rem;
         font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: #0D2D5E;
-        border-bottom: 1px solid #E2E8F0;
-        padding-bottom: 2px;
-        margin-bottom: 4px;
-        margin-top: 8px;
+        letter-spacing: 0.08em;
+        color: #275DF5;
+        border-bottom: 1.5px solid #E2E8F0;
+        padding-bottom: 3px;
+        margin-bottom: 5px;
+        margin-top: 9px;
     }
     .rb-photo-box {
-        width: 112px;
-        height: 128px;
-        border-radius: 6px;
-        background: #E2E8F0;
+        width: 118px;
+        height: 134px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #EEF2FF 0%, #E2E8F0 100%);
+        border: 2px dashed #CBD5E1;
         overflow: hidden;
         display: flex;
         align-items: center;
         justify-content: center;
         color: #64748B;
+        transition: border-color .15s ease;
     }
+    .rb-photo-box:hover { border-color: #275DF5; }
     .rb-photo-box img { width: 100%; height: 100%; object-fit: cover; }
     .rb-final-paper {
         background: #fff;
-        border: 1px solid #CBD5E1;
-        border-radius: 10px;
-        padding: 32px 36px;
-        box-shadow: 0 12px 30px rgba(13,45,94,0.08);
+        border: 1px solid #E2E8F0;
+        border-radius: 14px;
+        padding: 36px 40px;
+        box-shadow: 0 18px 48px rgba(13,45,94,0.1);
+    }
+    .rb-stat-pill {
+        background: linear-gradient(135deg, #ECFDF5 0%, #F0FDF4 100%);
+        border: 1px solid #A7F3D0;
+        color: #065F46;
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-size: 0.78rem;
+        font-weight: 700;
     }
     .tpl-mini-opt {
         border: 2px solid #E2E8F0;
-        border-radius: 8px;
+        border-radius: 10px;
         padding: 8px;
         text-align: center;
         font-size: 0.72rem;
@@ -121,18 +199,20 @@
     }
     .tpl-mini-opt.selected { border-color: #275DF5; background: #EEF2FF; color: #275DF5; }
     @media (max-width: 1100px) {
-        .rb-shell { grid-template-columns: 200px 1fr; }
+        .rb-shell { grid-template-columns: 215px 1fr; }
         .rb-preview-col { display: none; }
     }
     @media (max-width: 767.98px) {
         .rb-shell { grid-template-columns: 1fr; }
-        .rb-sidebar { padding: 14px; }
-        .rb-main { padding: 20px; }
+        .rb-sidebar { padding: 16px; }
+        .rb-main { padding: 16px; }
+        .rb-step { padding: 22px 18px; }
     }
     @media print {
         nav, footer, .rb-sidebar, .rb-preview-col, .no-print, .alert { display: none !important; }
         .rb-shell { display: block !important; background: #fff !important; }
         .rb-main { padding: 0 !important; }
+        .rb-step { border: none !important; box-shadow: none !important; padding: 0 !important; animation: none !important; }
         .rb-final-paper { border: none !important; box-shadow: none !important; padding: 0 !important; }
     }
 </style>
