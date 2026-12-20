@@ -195,6 +195,12 @@ $routes->group('api/v1', ['namespace' => 'App\Controllers\Api\V1', 'filter' => '
     $routes->get('seeker/photo/(:segment)', 'SeekerController::servePhoto/$1');
     $routes->get('company/logo/(:segment)', 'EmployerController::serveLogo/$1');
 
+    // Public Content, Interviews, Pro, AI Chatbot & Info Pages
+    $routes->get('interviews', 'ContentController::interviews');
+    $routes->get('pro', 'ContentController::pro');
+    $routes->post('chatbot/ask', 'ContentController::chatbotAsk');
+    $routes->get('pages/(:segment)', 'ContentController::page/$1');
+
     // Job Actions (Apply, Save, Report)
     $routes->post('jobs/(:num)/apply', 'JobController::apply/$1', ['filter' => ['jwt', 'role:job_seeker']]);
     $routes->post('jobs/(:num)/save', 'JobController::save/$1', ['filter' => ['jwt', 'role:job_seeker']]);
@@ -206,12 +212,11 @@ $routes->group('api/v1', ['namespace' => 'App\Controllers\Api\V1', 'filter' => '
         $routes->get('profile', 'SeekerController::profile');
         $routes->put('profile', 'SeekerController::updateProfile');
         $routes->post('photo', 'SeekerController::uploadPhoto');
-        $routes->post('pro/activate', 'SeekerController::activatePro');
         $routes->get('photo', 'SeekerController::downloadPhoto');
         $routes->post('resume', 'SeekerController::uploadResume');
-        $routes->post('photo', 'SeekerController::uploadPhoto');
-        $routes->post('pro/activate', 'SeekerController::activatePro');
         $routes->get('resume', 'SeekerController::downloadResume');
+        $routes->post('resume-builder/ai-generate', 'SeekerController::aiGenerateResume');
+        $routes->post('pro/activate', 'SeekerController::activatePro');
         $routes->get('saved-jobs', 'SeekerController::savedJobs');
         $routes->get('applications', 'SeekerController::applications');
     });
@@ -229,6 +234,7 @@ $routes->group('api/v1', ['namespace' => 'App\Controllers\Api\V1', 'filter' => '
         $routes->post('unlock-contact', 'EmployerController::unlockContact');
         $routes->get('dashboard', 'EmployerController::dashboard');
         $routes->get('candidates/search', 'EmployerController::searchCandidates');
+        $routes->get('candidates/(:num)/resume', 'EmployerController::downloadCandidateResume/$1');
     });
 
     // CORS preflight catch-all for API v1

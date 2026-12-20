@@ -278,6 +278,70 @@ class EmployerController extends ApiController
     }
 
     /**
+     * GET /api/v1/employer/candidates/{id}/resume
+     */
+    public function downloadCandidateResume(int $seekerId): ResponseInterface
+    {
+        $employerId = (int) $this->authUser()->id;
+        $db         = db_connect();
+
+        // Allow only if employer unlocked this candidate OR candidate applied to one of employer's jobs
+        $unlocked = $db->table('contact_unlocks')
+            ->where('employer_id', $employerId)
+            ->where('seeker_id', $seekerId)
+            ->countAllResults();
+
+        $applied = $db->table('job_applications ja')
+            ->join('jobs j', 'j.id = ja.job_id', 'inner')
+            ->where('j.employer_id', $employerId)
+            ->where('ja.seeker_id', $seekerId)
+            ->countAllResults();
+
+        if ($unlocked === 0 && $applied === 0) {
+            return $this->error('Unlock candidate contact first to view their resume.', 403);
+        }
+
+        $profile = model(\App\Models\SeekerProfileModel::class)
+            ->where('user_id', $seekerId)
+            ->first();
+
+        $resumePath = (string) ($profile->resume_path ?? '');
+        if ($resumePath === '') {
+            return $this->error('Candidate has not uploaded a resume.', 404);
+        }
+
+        $fullPath = rtrim(WRITEPATH, '/\\') . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR . ltrim($resumePath, '/\\');
+        if (! is_file($fullPath)) {
+            return $this->error('Resume file not found on server.', 404);
+        }
+
+        $mime = mime_content_type($fullPath) ?: 'application/octet-stream';
+
+        return $this->response
+            ->setHeader('Content-Type', $mime)
+            ->setHeader('Content-Disposition', 'inline; filename="' . basename($fullPath) . '"')
+            ->setBody((string) file_get_contents($fullPath));
+    }
+
+    /**
+     * GET /api/v1/company/logo/{filename}
+     */
+    public function serveLogo(string $filename): ResponseInterface
+    {
+        $fullPath = rtrim(WRITEPATH, '/\\') . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR . 'companies' . DIRECTORY_SEPARATOR . 'logos' . DIRECTORY_SEPARATOR . basename($filename);
+        if (! is_file($fullPath)) {
+            return $this->error('Logo not found.', 404);
+        }
+
+        $mime = mime_content_type($fullPath) ?: 'image/png';
+
+        return $this->response
+            ->setHeader('Content-Type', $mime)
+            ->setHeader('Content-Disposition', 'inline; filename="' . basename($fullPath) . '"')
+            ->setBody((string) file_get_contents($fullPath));
+    }
+
+    /**
      * @return array{0: int, 1: int}
      */
     private function paginationParams(): array

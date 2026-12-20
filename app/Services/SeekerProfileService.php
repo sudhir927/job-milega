@@ -16,6 +16,23 @@ use CodeIgniter\HTTP\Files\UploadedFile;
  */
 class SeekerProfileService
 {
+    private const EXTENDED_STRING_FIELDS = [
+        'is_employed',
+        'current_company',
+        'current_title',
+        'employment_from',
+        'salary_currency',
+        'notice_period',
+        'industry',
+        'department',
+    ];
+
+    private const EXTENDED_JSON_FIELDS = [
+        'experience_history_json',
+        'education_history_json',
+        'certificates_json',
+    ];
+
     private UserModel $userModel;
     private SeekerProfileModel $profileModel;
     private CityModel $cityModel;
@@ -100,12 +117,28 @@ class SeekerProfileService
             $dbUpdates['city_id']      = $cityId;
         }
 
-        foreach (['gender', 'dob', 'education', 'about'] as $strField) {
+        foreach (array_merge(['gender', 'dob', 'education', 'about'], self::EXTENDED_STRING_FIELDS) as $strField) {
             if (array_key_exists($strField, $input)) {
                 $val                        = trim((string) $input[$strField]);
                 $normalized                 = $val !== '' ? $val : null;
                 $profileUpdates[$strField]  = $normalized;
                 $dbUpdates[$strField]       = $normalized;
+            }
+        }
+
+        foreach (self::EXTENDED_JSON_FIELDS as $jsonField) {
+            if (array_key_exists($jsonField, $input)) {
+                $raw = $input[$jsonField];
+                if (is_array($raw)) {
+                    $encoded = json_encode($raw, JSON_UNESCAPED_UNICODE);
+                } elseif (is_string($raw) && trim($raw) !== '') {
+                    $decoded = json_decode($raw, true);
+                    $encoded = is_array($decoded) ? json_encode($decoded, JSON_UNESCAPED_UNICODE) : null;
+                } else {
+                    $encoded = null;
+                }
+                $profileUpdates[$jsonField] = $encoded;
+                $dbUpdates[$jsonField]      = $encoded;
             }
         }
 
@@ -297,7 +330,7 @@ class SeekerProfileService
             }
         }
 
-        return [
+        $data = [
             'user_id'                  => (int) $user->id,
             'name'                     => $user->name,
             'email'                    => $user->email,
@@ -318,5 +351,23 @@ class SeekerProfileService
             'resume_url'               => ! empty($profile->resume_path) ? '/api/v1/seeker/resume' : null,
             'profile_complete_percent' => (int) ($profile->profile_complete_percent ?? 0),
         ];
+
+        $rawAttrs = $profile->toRawArray();
+        foreach (self::EXTENDED_STRING_FIELDS as $field) {
+            $data[$field] = $rawAttrs[$field] ?? null;
+        }
+        foreach (self::EXTENDED_JSON_FIELDS as $field) {
+            $rawVal = $rawAttrs[$field] ?? null;
+            if (is_string($rawVal) && trim($rawVal) !== '') {
+                $decoded = json_decode($rawVal, true);
+                $data[$field] = is_array($decoded) ? $decoded : [];
+            } elseif (is_array($rawVal)) {
+                $data[$field] = $rawVal;
+            } else {
+                $data[$field] = [];
+            }
+        }
+
+        return $data;
     }
 }
