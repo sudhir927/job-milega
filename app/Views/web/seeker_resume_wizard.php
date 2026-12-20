@@ -2,99 +2,155 @@
 
 <?= $this->section('head') ?>
 <style>
-    :root { --rw-accent: #275DF5; --rw-soft: #EEF2FF; }
-    .step-pill {
+    .rb-shell {
+        display: grid;
+        grid-template-columns: 230px 1fr 290px;
+        min-height: calc(100vh - 68px);
+        background: #F8FAFC;
+    }
+    .rb-sidebar {
+        background: #0D2D5E;
+        color: #CBD5E1;
+        padding: 24px 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .rb-step-item {
         display: flex;
         align-items: center;
-        gap: 6px;
-        padding: 6px 14px;
-        border-radius: 999px;
-        border: 1px solid #E2E8F0;
-        background: #fff;
-        color: #64748B;
-        font-size: 0.82rem;
-        font-weight: 600;
+        gap: 10px;
+        padding: 8px 6px;
+        color: #CBD5E1;
+        font-size: 0.9rem;
+        font-weight: 500;
         cursor: pointer;
+        border-radius: 8px;
         transition: all .15s ease;
     }
-    .step-pill.active { background: #275DF5; border-color: #275DF5; color: #fff; }
-    .step-pill.done { background: #ECFDF5; border-color: #A7F3D0; color: #059669; }
-    .choice-card {
-        border: 2px solid #E2E8F0;
-        border-radius: 14px;
-        background: #fff;
-        padding: 20px;
-        text-align: center;
-        cursor: pointer;
-        transition: all .18s ease;
-    }
-    .choice-card:hover { border-color: #93C5FD; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(39,93,245,0.08); }
-    .choice-card.selected { border-color: #275DF5; background: #EEF2FF; }
-    .tpl-preview-card {
-        border: 2px solid #E2E8F0;
-        border-radius: 12px;
-        padding: 12px;
-        background: #fff;
-        cursor: pointer;
-        transition: all .15s ease;
-    }
-    .tpl-preview-card:hover { border-color: #93C5FD; }
-    .tpl-preview-card.selected { border-color: #275DF5; background: #EEF2FF; }
-    .tpl-mini {
-        height: 76px;
-        border-radius: 6px;
-        border: 1px solid #E2E8F0;
-        background: #fff;
-        overflow: hidden;
-        margin-bottom: 8px;
-        position: relative;
-    }
-    .rw-paper {
-        background: #fff;
-        border: 1px solid #E2E8F0;
-        border-radius: 12px;
-        padding: 34px 38px;
-        box-shadow: 0 12px 32px rgba(18,18,36,0.08);
-    }
-    .rw-sec-title {
+    .rb-step-item:hover { color: #fff; background: rgba(255,255,255,0.08); }
+    .rb-step-item.active { color: #fff; font-weight: 700; }
+    .rb-step-num {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 1.5px solid #94A3B8;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         font-size: 0.78rem;
         font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--rw-accent);
-        border-bottom: 1.5px solid #E2E8F0;
-        padding-bottom: 4px;
-        margin-bottom: 8px;
+        flex-shrink: 0;
     }
-    .rw-skill {
-        display: inline-block;
-        background: var(--rw-soft);
-        color: var(--rw-accent);
-        border-radius: 999px;
-        padding: 2px 10px;
-        font-size: 0.76rem;
+    .rb-step-item.active .rb-step-num {
+        background: #fff;
+        color: #0D2D5E;
+        border-color: #fff;
+    }
+    .rb-step-item.done .rb-step-num {
+        background: #10B981;
+        border-color: #10B981;
+        color: #fff;
+    }
+    .rb-main {
+        background: #fff;
+        padding: 32px 42px;
+    }
+    .rb-preview-col {
+        background: #F8FAFC;
+        border-left: 1px solid #E2E8F0;
+        padding: 24px 18px;
+    }
+    .rb-mini-paper {
+        background: #fff;
+        border: 1px solid #CBD5E1;
+        border-radius: 6px;
+        box-shadow: 0 8px 24px rgba(13,45,94,0.08);
+        padding: 14px;
+        font-size: 0.62rem;
+        line-height: 1.4;
+        color: #1E293B;
+        min-height: 330px;
+    }
+    .rb-mini-header {
+        background: #0D2D5E;
+        color: #fff;
+        margin: -14px -14px 10px -14px;
+        padding: 12px 14px;
+        border-radius: 5px 5px 0 0;
+    }
+    .rb-mini-sec {
+        font-size: 0.58rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #0D2D5E;
+        border-bottom: 1px solid #E2E8F0;
+        padding-bottom: 2px;
+        margin-bottom: 4px;
+        margin-top: 8px;
+    }
+    .rb-photo-box {
+        width: 112px;
+        height: 128px;
+        border-radius: 6px;
+        background: #E2E8F0;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #64748B;
+    }
+    .rb-photo-box img { width: 100%; height: 100%; object-fit: cover; }
+    .rb-final-paper {
+        background: #fff;
+        border: 1px solid #CBD5E1;
+        border-radius: 10px;
+        padding: 32px 36px;
+        box-shadow: 0 12px 30px rgba(13,45,94,0.08);
+    }
+    .tpl-mini-opt {
+        border: 2px solid #E2E8F0;
+        border-radius: 8px;
+        padding: 8px;
+        text-align: center;
+        font-size: 0.72rem;
         font-weight: 600;
-        margin: 0 5px 5px 0;
+        cursor: pointer;
+        background: #fff;
+    }
+    .tpl-mini-opt.selected { border-color: #275DF5; background: #EEF2FF; color: #275DF5; }
+    @media (max-width: 1100px) {
+        .rb-shell { grid-template-columns: 200px 1fr; }
+        .rb-preview-col { display: none; }
+    }
+    @media (max-width: 767.98px) {
+        .rb-shell { grid-template-columns: 1fr; }
+        .rb-sidebar { padding: 14px; }
+        .rb-main { padding: 20px; }
     }
     @media print {
-        nav, footer, .no-print, .alert { display: none !important; }
-        body { background: #fff !important; }
-        .container { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
-        .rw-paper { border: none !important; box-shadow: none !important; padding: 0 !important; }
+        nav, footer, .rb-sidebar, .rb-preview-col, .no-print, .alert { display: none !important; }
+        .rb-shell { display: block !important; background: #fff !important; }
+        .rb-main { padding: 0 !important; }
+        .rb-final-paper { border: none !important; box-shadow: none !important; padding: 0 !important; }
     }
 </style>
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
 <?php
-    $name       = (string) ($profile['name'] ?? '');
+    $fullName   = trim((string) ($profile['name'] ?? ''));
+    $nameParts  = preg_split('/\s+/', $fullName, 2);
+    $firstName  = $nameParts[0] ?? '';
+    $surName    = $nameParts[1] ?? '';
     $email      = (string) ($profile['email'] ?? '');
     $phone      = (string) ($profile['phone'] ?? '');
     $cityName   = (string) ($profile['city_name'] ?? '');
     $title      = (string) ($empRow->current_title ?? '');
     $company    = (string) ($empRow->current_company ?? '');
     $empFrom    = (string) ($empRow->employment_from ?? '');
-    $expYears   = (float) ($profile['experience_years'] ?? 0);
+    $expYears   = (string) ($profile['experience_years'] ?? '0');
     $notice     = (string) ($empRow->notice_period ?? '');
     $industry   = (string) ($empRow->industry ?? '');
     $department = (string) ($empRow->department ?? '');
@@ -105,257 +161,297 @@
     $salary     = (string) ($profile['expected_salary'] ?? '');
     $photoPath  = (string) ($empRow->photo ?? '');
 ?>
-<div class="container py-4">
-    <!-- Top Bar -->
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 no-print">
+<div class="rb-shell">
+    <!-- Left Dark Navy Sidebar -->
+    <aside class="rb-sidebar no-print">
         <div>
-            <a href="/seeker/dashboard" class="small text-decoration-none">&larr; Back to Dashboard</a>
-            <h1 class="h4 fw-bold mt-1 mb-0">Step-by-Step AI Resume Builder</h1>
-        </div>
-        <a href="/seeker/resume-builder" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">
-            <i class="bi bi-layout-sidebar-inset me-1"></i>Open Full Live Studio
-        </a>
-    </div>
-
-    <!-- Step Progress Bar -->
-    <div class="d-flex flex-wrap gap-2 mb-4 no-print" id="rwStepBar">
-        <button type="button" class="step-pill active" data-go="1">1. Experience Level</button>
-        <button type="button" class="step-pill" data-go="2">2. Template</button>
-        <button type="button" class="step-pill" data-go="3">3. Personal Info</button>
-        <button type="button" class="step-pill" data-go="4">4. Work &amp; AI</button>
-        <button type="button" class="step-pill" data-go="5">5. Edu &amp; Skills</button>
-        <button type="button" class="step-pill" data-go="6">6. Preview &amp; PDF</button>
-    </div>
-
-    <div class="progress mb-4 no-print" style="height:6px;">
-        <div id="rwProgress" class="progress-bar bg-primary" style="width:16%"></div>
-    </div>
-
-    <form method="post" action="/seeker/profile" id="rwForm">
-        <?= csrf_field() ?>
-
-        <!-- STEP 1: Experience Level (ResumeBuilder.com style) -->
-        <div class="rw-step portal-card bg-white p-4 p-md-5 no-print" data-step="1">
-            <div class="text-center mb-4">
-                <h2 class="h3 fw-bold mb-2">How much work experience do you have?</h2>
-                <p class="text-secondary mb-0">We'll tailor your resume structure, headline, and AI suggestions accordingly.</p>
+            <div class="d-flex align-items-center gap-2 mb-4 pb-2 border-bottom border-secondary border-opacity-25">
+                <span class="rounded-3 d-inline-flex align-items-center justify-content-center text-white" style="width:28px;height:28px;background:var(--jm-accent);">
+                    <i class="bi bi-file-earmark-person-fill small"></i>
+                </span>
+                <span class="fw-bold text-white">Resume Builder</span>
             </div>
-            <div class="row g-3 justify-content-center mb-4" style="max-width:860px;margin:0 auto;">
-                <?php
-                    $levels = [
-                        ['val' => '0', 'label' => 'No Experience', 'sub' => 'Student / Fresher', 'icon' => 'bi-mortarboard'],
-                        ['val' => '2', 'label' => '1 – 3 Years', 'sub' => 'Early Career', 'icon' => 'bi-rocket-takeoff'],
-                        ['val' => '4', 'label' => '3 – 5 Years', 'sub' => 'Mid-Level', 'icon' => 'bi-briefcase'],
-                        ['val' => '7', 'label' => '5 – 10 Years', 'sub' => 'Senior Professional', 'icon' => 'bi-award'],
-                        ['val' => '12', 'label' => '10+ Years', 'sub' => 'Lead / Executive', 'icon' => 'bi-trophy'],
-                    ];
-                ?>
-                <?php foreach ($levels as $lv): ?>
-                    <div class="col-6 col-md-4">
-                        <div class="choice-card <?= ($expYears == (float)$lv['val'] || ($lv['val'] === '0' && $expYears <= 0)) ? 'selected' : '' ?>" data-exp="<?= esc($lv['val']) ?>">
-                            <i class="bi <?= esc($lv['icon']) ?> fs-2 text-primary mb-2 d-block"></i>
-                            <div class="fw-bold"><?= esc($lv['label']) ?></div>
-                            <div class="small text-secondary"><?= esc($lv['sub']) ?></div>
-                        </div>
-                    </div>
-                <?php endforeach; ?>
-            </div>
-            <input type="hidden" name="experience_years" id="rwExp" value="<?= esc((string) $expYears) ?>">
-            <div class="text-center">
-                <button type="button" class="btn btn-primary rounded-pill px-5 py-2 fw-semibold js-rw-next">Continue &rarr;</button>
+
+            <div class="d-grid gap-2" id="rbStepNav">
+                <div class="rb-step-item active" data-go="1"><span class="rb-step-num">1</span><span>Heading</span></div>
+                <div class="rb-step-item" data-go="2"><span class="rb-step-num">2</span><span>Work history</span></div>
+                <div class="rb-step-item" data-go="3"><span class="rb-step-num">3</span><span>Education</span></div>
+                <div class="rb-step-item" data-go="4"><span class="rb-step-num">4</span><span>Skills</span></div>
+                <div class="rb-step-item" data-go="5"><span class="rb-step-num">5</span><span>Summary</span></div>
+                <div class="rb-step-item" data-go="6"><span class="rb-step-num">6</span><span>Finalize</span></div>
             </div>
         </div>
 
-        <!-- STEP 2: Choose Template (10 options) -->
-        <div class="rw-step portal-card bg-white p-4 p-md-5 d-none no-print" data-step="2">
-            <div class="text-center mb-4">
-                <h2 class="h3 fw-bold mb-2">Choose your resume template</h2>
-                <p class="text-secondary mb-0">Pick from 10 ATS-friendly designs. You can switch templates anytime.</p>
+        <div class="mt-4 pt-3 border-top border-secondary border-opacity-25">
+            <div class="small text-white fw-semibold mb-1">Resume Completeness:</div>
+            <div class="d-flex align-items-center gap-2 mb-3">
+                <div class="progress flex-grow-1" style="height:6px;background:rgba(255,255,255,0.2);">
+                    <div id="rbCompBar" class="progress-bar bg-success" style="width:0%"></div>
+                </div>
+                <span id="rbCompPct" class="small text-white fw-bold">0%</span>
             </div>
-            <div class="row g-3 mb-4">
-                <?php
-                    $tpls = [
-                        ['id' => 'tpl-modern', 'name' => 'Modern Blue', 'bg' => 'border-bottom:4px solid #275DF5;'],
-                        ['id' => 'tpl-sidebar', 'name' => 'Executive Sidebar', 'bg' => 'background:linear-gradient(90deg,#121224 34%,#fff 34%);'],
-                        ['id' => 'tpl-accent', 'name' => 'Header Banner', 'bg' => 'background:linear-gradient(180deg,#EEF2FF 36%,#fff 36%);border-top:4px solid #275DF5;'],
-                        ['id' => 'tpl-classic', 'name' => 'Classic Minimal', 'bg' => 'border-bottom:2px solid #1E293B;'],
-                        ['id' => 'tpl-bold', 'name' => 'Bold Color Header', 'bg' => 'background:linear-gradient(180deg,#275DF5 36%,#fff 36%);'],
-                        ['id' => 'tpl-timeline', 'name' => 'Career Timeline', 'bg' => 'border-left:4px solid #275DF5;'],
-                        ['id' => 'tpl-card', 'name' => 'Card Blocks', 'bg' => 'background:#F8FAFC;border:2px dashed #CBD5E1;'],
-                        ['id' => 'tpl-serif', 'name' => 'Academic Serif', 'bg' => 'border-bottom:3px double #1E293B;'],
-                        ['id' => 'tpl-sidebar-light', 'name' => 'Soft Sidebar', 'bg' => 'background:linear-gradient(90deg,#EEF2FF 34%,#fff 34%);'],
-                        ['id' => 'tpl-split-dark', 'name' => 'Dark Executive', 'bg' => 'background:linear-gradient(180deg,#121224 36%,#fff 36%);'],
-                    ];
-                ?>
-                <?php foreach ($tpls as $idx => $t): ?>
-                    <div class="col-6 col-md-4 col-lg-2">
-                        <div class="tpl-preview-card <?= $idx === 0 ? 'selected' : '' ?>" data-tpl="<?= esc($t['id']) ?>">
-                            <div class="tpl-mini" style="<?= esc($t['bg']) ?>"></div>
-                            <div class="small fw-semibold text-center"><?= ($idx + 1) . '. ' . esc($t['name']) ?></div>
-                        </div>
-                    </div>
-                <?php endforeach; ?>
-            </div>
-            <div class="d-flex justify-content-between">
-                <button type="button" class="btn btn-outline-secondary rounded-pill px-4 js-rw-prev">&larr; Back</button>
-                <button type="button" class="btn btn-primary rounded-pill px-5 fw-semibold js-rw-next">Continue &rarr;</button>
+            <div class="d-grid gap-1 small">
+                <a href="/terms" class="text-info text-decoration-none">Terms &amp; Conditions</a>
+                <a href="/privacy" class="text-info text-decoration-none">Privacy Policy</a>
+                <a href="/contact" class="text-info text-decoration-none">Contact Us</a>
             </div>
         </div>
+    </aside>
 
-        <!-- STEP 3: Personal Info & Contact -->
-        <div class="rw-step portal-card bg-white p-4 p-md-5 d-none no-print" data-step="3">
-            <h2 class="h4 fw-bold mb-1">Let's start with your contact details</h2>
-            <p class="small text-secondary mb-4">Recruiters will use this information to reach you for interviews.</p>
-            <div class="row g-3 mb-4">
-                <div class="col-md-6">
-                    <label class="form-label small fw-semibold">Full Name*</label>
-                    <input type="text" name="name" id="rwName" class="form-control" value="<?= esc($name) ?>" required>
-                </div>
-                <div class="col-md-6">
-                    <label class="form-label small fw-semibold">Phone Number*</label>
-                    <input type="text" name="phone" id="rwPhone" class="form-control" value="<?= esc($phone) ?>" placeholder="9876543210">
-                </div>
-                <div class="col-md-6">
-                    <label class="form-label small fw-semibold">City</label>
-                    <select name="city_id" id="rwCity" class="form-select">
-                        <option value="">Select City</option>
-                        <?php foreach ($cities as $c): ?>
-                            <option value="<?= (int) $c['id'] ?>" data-name="<?= esc($c['name']) ?>" <?= (int) ($profile['city_id'] ?? 0) === (int) $c['id'] ? 'selected' : '' ?>><?= esc($c['name']) ?></option>
-                        <?php endforeach; ?>
-                    </select>
-                </div>
-                <div class="col-md-6">
-                    <label class="form-label small fw-semibold">Target Job Title / Headline</label>
-                    <input type="text" name="current_title" id="rwTitle" class="form-control" value="<?= esc($title) ?>" placeholder="e.g. Software Engineer">
-                </div>
-            </div>
-            <div class="d-flex justify-content-between">
-                <button type="button" class="btn btn-outline-secondary rounded-pill px-4 js-rw-prev">&larr; Back</button>
-                <button type="button" class="btn btn-primary rounded-pill px-5 fw-semibold js-rw-next">Continue &rarr;</button>
-            </div>
+    <!-- Middle Main Form Area -->
+    <main class="rb-main">
+        <div class="no-print mb-3 d-flex justify-content-between align-items-center">
+            <a href="/seeker/dashboard" class="small text-decoration-none fw-semibold">&larr; Go Back</a>
+            <a href="/seeker/resume-builder" class="small text-decoration-none"><i class="bi bi-stars me-1"></i>Full Studio</a>
         </div>
 
-        <!-- STEP 4: Work Experience & AI Generate -->
-        <div class="rw-step portal-card bg-white p-4 p-md-5 d-none no-print" data-step="4">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                <div>
-                    <h2 class="h4 fw-bold mb-1">Work Experience &amp; AI Summary</h2>
-                    <p class="small text-secondary mb-0">Fill basics or click AI Generate to write professional summary &amp; achievements automatically.</p>
-                </div>
-                <button type="button" id="rwAiBtn" class="btn btn-accent rounded-pill px-4 fw-semibold">
-                    <i class="bi bi-stars me-1"></i>AI Auto-Fill Summary &amp; Bullets
-                </button>
-            </div>
-            <div id="rwAiMsg" class="small text-success fw-semibold mb-3 d-none"></div>
-            <div class="row g-3 mb-3">
-                <div class="col-md-4">
-                    <label class="form-label small fw-semibold">Company Name</label>
-                    <input type="text" name="current_company" id="rwCompany" class="form-control" value="<?= esc($company) ?>" placeholder="e.g. TCS">
-                </div>
-                <div class="col-md-4">
-                    <label class="form-label small fw-semibold">Start Month</label>
-                    <input type="month" name="employment_from" id="rwFrom" class="form-control" value="<?= esc($empFrom) ?>">
-                </div>
-                <div class="col-md-4">
-                    <label class="form-label small fw-semibold">Notice Period</label>
-                    <input type="text" name="notice_period" id="rwNotice" class="form-control" value="<?= esc($notice) ?>" placeholder="e.g. 1 Month">
-                </div>
-                <div class="col-md-6">
-                    <label class="form-label small fw-semibold">Industry</label>
-                    <input type="text" name="industry" id="rwIndustry" class="form-control" value="<?= esc($industry) ?>" placeholder="e.g. IT Services">
-                </div>
-                <div class="col-md-6">
-                    <label class="form-label small fw-semibold">Department</label>
-                    <input type="text" name="department" id="rwDept" class="form-control" value="<?= esc($department) ?>" placeholder="e.g. Engineering">
-                </div>
-                <div class="col-12">
-                    <label class="form-label small fw-semibold">Professional Summary</label>
-                    <textarea name="about" id="rwAbout" rows="3" class="form-control" placeholder="Click AI Auto-Fill or write your summary..."><?= esc($about) ?></textarea>
-                </div>
-                <div class="col-12">
-                    <label class="form-label small fw-semibold">Key Achievements (1 bullet per line)</label>
-                    <textarea id="rwBullets" rows="4" class="form-control" placeholder="Click AI Auto-Fill to generate bullet points..."></textarea>
-                </div>
-            </div>
-            <div class="d-flex justify-content-between">
-                <button type="button" class="btn btn-outline-secondary rounded-pill px-4 js-rw-prev">&larr; Back</button>
-                <button type="button" class="btn btn-primary rounded-pill px-5 fw-semibold js-rw-next">Continue &rarr;</button>
-            </div>
-        </div>
-
-        <!-- STEP 5: Education & Skills -->
-        <div class="rw-step portal-card bg-white p-4 p-md-5 d-none no-print" data-step="5">
-            <h2 class="h4 fw-bold mb-1">Education &amp; Key Skills</h2>
-            <p class="small text-secondary mb-4">Add your highest qualification and relevant skills for ATS matching.</p>
-            <div class="row g-3 mb-4">
-                <div class="col-md-6">
-                    <label class="form-label small fw-semibold">Highest Education</label>
-                    <input type="text" name="education" id="rwEdu" class="form-control" value="<?= esc($education) ?>" placeholder="e.g. B.Tech Computer Science">
-                </div>
-                <div class="col-md-6">
-                    <label class="form-label small fw-semibold">Languages</label>
-                    <input type="text" id="rwLangs" class="form-control" value="<?= esc($langsStr) ?>" placeholder="English, Hindi">
-                </div>
-                <div class="col-12">
-                    <label class="form-label small fw-semibold">Skills (comma separated)</label>
-                    <input type="text" name="skills" id="rwSkills" class="form-control" value="<?= esc($skillsStr) ?>" placeholder="PHP, MySQL, React, Sales, Excel">
-                </div>
-            </div>
+        <form method="post" action="/seeker/profile" id="rbWizardForm">
+            <?= csrf_field() ?>
+            <input type="hidden" name="name" id="rbFullName" value="<?= esc($fullName) ?>">
             <input type="hidden" name="expected_salary" value="<?= esc($salary) ?>">
             <input type="hidden" name="gender" value="<?= esc((string) ($profile['gender'] ?? '')) ?>">
-            <div class="d-flex justify-content-between">
-                <button type="button" class="btn btn-outline-secondary rounded-pill px-4 js-rw-prev">&larr; Back</button>
-                <button type="button" class="btn btn-primary rounded-pill px-5 fw-semibold js-rw-next">Preview Resume &rarr;</button>
-            </div>
-        </div>
 
-        <!-- STEP 6: Final Preview & Download PDF -->
-        <div class="rw-step d-none" data-step="6">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 no-print">
-                <button type="button" class="btn btn-outline-secondary rounded-pill px-4 js-rw-prev">&larr; Back to Edit</button>
-                <div class="d-flex flex-wrap gap-2">
-                    <button type="submit" class="btn btn-outline-primary rounded-pill px-4 fw-semibold">
-                        <i class="bi bi-check2-circle me-1"></i>Save to Profile
-                    </button>
-                    <button type="button" onclick="window.print()" class="btn btn-primary rounded-pill px-4 fw-semibold">
-                        <i class="bi bi-file-earmark-pdf me-1"></i>Download / Print PDF
-                    </button>
-                </div>
-            </div>
+            <!-- STEP 1: HEADING (Exact ResumeBuilder.com layout) -->
+            <div class="rb-step no-print" data-step="1">
+                <h1 class="h3 fw-bold mb-1" style="color:#0D2D5E;">What's the best way for employers to contact you?</h1>
+                <p class="text-secondary small mb-4">We suggest including an email and phone number.</p>
+                <div class="small fw-semibold mb-3"><span class="text-danger">*</span> indicates a required field</div>
 
-            <div class="rw-paper mx-auto" style="max-width:820px;">
-                <div class="border-bottom border-primary border-3 pb-3 mb-4 d-flex justify-content-between align-items-center gap-3">
-                    <div>
-                        <h2 class="h3 fw-bold mb-1" id="pName"><?= esc($name ?: 'Your Name') ?></h2>
-                        <div class="fw-semibold text-primary small mb-1" id="pTitle"><?= esc($title ?: 'Job Title') ?></div>
-                        <div class="small text-secondary" id="pContact"><?= esc(implode(' • ', array_filter([$email, $phone, $cityName]))) ?></div>
+                <div class="row g-4 align-items-start">
+                    <div class="col-auto text-center">
+                        <div class="rb-photo-box mb-2" id="rbPhotoPreview">
+                            <?php if ($photoPath !== ''): ?>
+                                <img src="/<?= esc(ltrim($photoPath, '/')) ?>" alt="Profile">
+                            <?php else: ?>
+                                <i class="bi bi-person-fill" style="font-size:4rem;"></i>
+                            <?php endif; ?>
+                        </div>
+                        <a href="/seeker/dashboard" class="small fw-semibold text-decoration-underline">Upload Photo</a>
                     </div>
-                    <?php if ($photoPath !== ''): ?>
-                        <img src="/<?= esc(ltrim($photoPath, '/')) ?>" alt="" class="rounded-circle border" style="width:74px;height:74px;object-fit:cover;">
-                    <?php endif; ?>
+                    <div class="col">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">First Name</label>
+                                <input type="text" id="rbFirst" class="form-control" value="<?= esc($firstName) ?>" placeholder="Saanvi">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Surname</label>
+                                <input type="text" id="rbLast" class="form-control" value="<?= esc($surName) ?>" placeholder="Patel">
+                            </div>
+                            <div class="col-md-5">
+                                <label class="form-label small fw-bold">City</label>
+                                <select name="city_id" id="rbCity" class="form-select">
+                                    <option value="">Select City</option>
+                                    <?php foreach ($cities as $c): ?>
+                                        <option value="<?= (int) $c['id'] ?>" data-name="<?= esc($c['name']) ?>" <?= (int) ($profile['city_id'] ?? 0) === (int) $c['id'] ? 'selected' : '' ?>><?= esc($c['name']) ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-bold">Country</label>
+                                <input type="text" id="rbCountry" class="form-control" value="India">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small fw-bold">Pin Code</label>
+                                <input type="text" id="rbPin" class="form-control" placeholder="110034" maxlength="6">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Phone</label>
+                                <input type="text" name="phone" id="rbPhone" class="form-control" value="<?= esc($phone) ?>" placeholder="+91 98765 43210">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Email <span class="text-danger">*</span></label>
+                                <input type="email" id="rbEmail" class="form-control" value="<?= esc($email) ?>" placeholder="you@sample.in" readonly>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="mb-4">
-                    <div class="rw-sec-title">Professional Summary</div>
-                    <p class="small text-secondary mb-0" id="pAbout"><?= esc($about) ?></p>
+
+                <div class="d-flex justify-content-end mt-5">
+                    <button type="button" class="btn btn-primary rounded-pill px-5 py-2 fw-semibold js-next">Next: Work history &rarr;</button>
                 </div>
-                <div class="mb-4">
-                    <div class="rw-sec-title">Work Experience</div>
-                    <div class="fw-bold small" id="pRoleCo"></div>
-                    <div class="small text-secondary mb-1" id="pMeta"></div>
-                    <ul class="small text-secondary ps-3 mb-0" id="pBullets"></ul>
-                </div>
-                <div class="mb-4">
-                    <div class="rw-sec-title">Education</div>
-                    <div class="small fw-semibold" id="pEdu"><?= esc($education) ?></div>
-                </div>
-                <div class="mb-3">
-                    <div class="rw-sec-title">Key Skills</div>
-                    <div id="pSkills"></div>
-                </div>
-                <div class="small text-secondary" id="pLangs"></div>
             </div>
+
+            <!-- STEP 2: WORK HISTORY -->
+            <div class="rb-step d-none no-print" data-step="2">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <div>
+                        <h2 class="h3 fw-bold mb-1" style="color:#0D2D5E;">Tell us about your work history</h2>
+                        <p class="small text-secondary mb-0">Start with your most recent job title and company.</p>
+                    </div>
+                    <button type="button" id="rbAiBtn" class="btn btn-accent btn-sm rounded-pill px-3 fw-semibold">
+                        <i class="bi bi-stars me-1"></i>AI Generate Bullets
+                    </button>
+                </div>
+                <div id="rbAiMsg" class="small text-success fw-semibold mb-3 d-none"></div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label small fw-bold">Job Title</label>
+                        <input type="text" name="current_title" id="rbTitle" class="form-control" value="<?= esc($title) ?>" placeholder="e.g. Software Engineer">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small fw-bold">Company Name</label>
+                        <input type="text" name="current_company" id="rbCompany" class="form-control" value="<?= esc($company) ?>" placeholder="e.g. TCS">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small fw-bold">Start Date</label>
+                        <input type="month" name="employment_from" id="rbFrom" class="form-control" value="<?= esc($empFrom) ?>">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small fw-bold">Experience (Years)</label>
+                        <input type="number" step="0.5" min="0" name="experience_years" id="rbExp" class="form-control" value="<?= esc($expYears) ?>">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small fw-bold">Notice Period</label>
+                        <input type="text" name="notice_period" id="rbNotice" class="form-control" value="<?= esc($notice) ?>" placeholder="1 Month">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small fw-bold">Industry</label>
+                        <input type="text" name="industry" id="rbIndustry" class="form-control" value="<?= esc($industry) ?>" placeholder="IT Services">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small fw-bold">Department</label>
+                        <input type="text" name="department" id="rbDept" class="form-control" value="<?= esc($department) ?>" placeholder="Engineering">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label small fw-bold">Key Responsibilities / Achievements (1 per line)</label>
+                        <textarea id="rbBullets" rows="4" class="form-control" placeholder="Click AI Generate Bullets or type your key achievements..."></textarea>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-between mt-4">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-4 js-prev">&larr; Back</button>
+                    <button type="button" class="btn btn-primary rounded-pill px-5 py-2 fw-semibold js-next">Next: Education &rarr;</button>
+                </div>
+            </div>
+
+            <!-- STEP 3: EDUCATION -->
+            <div class="rb-step d-none no-print" data-step="3">
+                <h2 class="h3 fw-bold mb-1" style="color:#0D2D5E;">Tell us about your education</h2>
+                <p class="small text-secondary mb-4">Include your highest degree, diploma, or school qualification.</p>
+                <div class="row g-3">
+                    <div class="col-md-12">
+                        <label class="form-label small fw-bold">Highest Education / Degree</label>
+                        <input type="text" name="education" id="rbEdu" class="form-control" value="<?= esc($education) ?>" placeholder="e.g. B.Tech in Computer Science">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small fw-bold">Languages Known</label>
+                        <input type="text" id="rbLangs" class="form-control" value="<?= esc($langsStr) ?>" placeholder="English, Hindi">
+                    </div>
+                </div>
+                <div class="d-flex justify-content-between mt-5">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-4 js-prev">&larr; Back</button>
+                    <button type="button" class="btn btn-primary rounded-pill px-5 py-2 fw-semibold js-next">Next: Skills &rarr;</button>
+                </div>
+            </div>
+
+            <!-- STEP 4: SKILLS -->
+            <div class="rb-step d-none no-print" data-step="4">
+                <h2 class="h3 fw-bold mb-1" style="color:#0D2D5E;">What skills would you like to highlight?</h2>
+                <p class="small text-secondary mb-4">Add comma-separated skills or click suggestions below.</p>
+                <input type="text" name="skills" id="rbSkills" class="form-control mb-3" value="<?= esc($skillsStr) ?>" placeholder="PHP, MySQL, React, Sales, Excel">
+                <div class="small text-muted mb-2">Suggestions:</div>
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    <?php foreach (['PHP', 'MySQL', 'React', 'Python', 'Java', 'Sales', 'Excel', 'Marketing', 'CRM', 'Communication', 'Leadership', 'Telecalling'] as $sk): ?>
+                        <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill js-add-sk" data-sk="<?= esc($sk) ?>"><?= esc($sk) ?> +</button>
+                    <?php endforeach; ?>
+                </div>
+                <div class="d-flex justify-content-between mt-5">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-4 js-prev">&larr; Back</button>
+                    <button type="button" class="btn btn-primary rounded-pill px-5 py-2 fw-semibold js-next">Next: Summary &rarr;</button>
+                </div>
+            </div>
+
+            <!-- STEP 5: SUMMARY -->
+            <div class="rb-step d-none no-print" data-step="5">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <div>
+                        <h2 class="h3 fw-bold mb-1" style="color:#0D2D5E;">Briefly tell us about your background</h2>
+                        <p class="small text-secondary mb-0">Write 2–3 sentences or let AI write an ATS-friendly summary for you.</p>
+                    </div>
+                    <button type="button" id="rbAiSummaryBtn" class="btn btn-accent btn-sm rounded-pill px-3 fw-semibold">
+                        <i class="bi bi-stars me-1"></i>AI Write Summary
+                    </button>
+                </div>
+                <textarea name="about" id="rbAbout" rows="5" class="form-control mb-4" placeholder="Motivated professional with strong skills in..."><?= esc($about) ?></textarea>
+                <div class="d-flex justify-content-between mt-4">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-4 js-prev">&larr; Back</button>
+                    <button type="button" class="btn btn-primary rounded-pill px-5 py-2 fw-semibold js-next">Next: Finalize &rarr;</button>
+                </div>
+            </div>
+
+            <!-- STEP 6: FINALIZE -->
+            <div class="rb-step d-none" data-step="6">
+                <div class="no-print mb-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <h2 class="h4 fw-bold mb-0" style="color:#0D2D5E;">Your resume is ready!</h2>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3 js-prev">&larr; Edit</button>
+                        <button type="submit" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold"><i class="bi bi-check2-circle me-1"></i>Save to Profile</button>
+                        <button type="button" onclick="window.print()" class="btn btn-primary btn-sm rounded-pill px-4 fw-semibold"><i class="bi bi-file-earmark-pdf me-1"></i>Download PDF</button>
+                    </div>
+                </div>
+
+                <div class="rb-final-paper">
+                    <div class="border-bottom border-3 border-primary pb-3 mb-4 d-flex justify-content-between align-items-center gap-3">
+                        <div>
+                            <h2 class="h3 fw-bold mb-1 pv-full-name"><?= esc($fullName ?: 'Your Name') ?></h2>
+                            <div class="small fw-semibold text-primary pv-title"><?= esc($title) ?></div>
+                            <div class="small text-secondary pv-contact-line"></div>
+                        </div>
+                        <?php if ($photoPath !== ''): ?>
+                            <img src="/<?= esc(ltrim($photoPath, '/')) ?>" alt="" class="rounded-circle border" style="width:72px;height:72px;object-fit:cover;">
+                        <?php endif; ?>
+                    </div>
+                    <div class="mb-3">
+                        <div class="rb-mini-sec" style="font-size:.78rem;">Summary</div>
+                        <p class="small text-secondary mb-0 pv-about"><?= esc($about) ?></p>
+                    </div>
+                    <div class="mb-3">
+                        <div class="rb-mini-sec" style="font-size:.78rem;">Work History</div>
+                        <div class="small fw-bold pv-role-co"></div>
+                        <div class="small text-secondary pv-exp-meta"></div>
+                        <ul class="small text-secondary ps-3 mt-1 mb-0 pv-bullets"></ul>
+                    </div>
+                    <div class="mb-3">
+                        <div class="rb-mini-sec" style="font-size:.78rem;">Education</div>
+                        <div class="small fw-semibold pv-edu"><?= esc($education) ?></div>
+                    </div>
+                    <div class="mb-2">
+                        <div class="rb-mini-sec" style="font-size:.78rem;">Skills</div>
+                        <div class="small text-secondary pv-skills"><?= esc($skillsStr) ?></div>
+                    </div>
+                    <div class="small text-secondary pv-langs"></div>
+                </div>
+            </div>
+        </form>
+    </main>
+
+    <!-- Right Live Mini Preview Column -->
+    <aside class="rb-preview-col no-print">
+        <div class="text-center small fw-bold mb-2">Our Resume Builder delivers results</div>
+        <div class="bg-white border rounded-pill px-3 py-1 text-center small fw-semibold mb-3">
+            <span class="text-success">&uarr; 30%</span> Higher chance of getting a job
         </div>
-    </form>
+        <div class="rb-mini-paper">
+            <div class="rb-mini-header">
+                <div class="fw-bold fs-6 pv-full-name"><?= esc($fullName ?: 'Your Name') ?></div>
+                <div class="opacity-75 pv-title"><?= esc($title ?: 'Job Title') ?></div>
+                <div class="opacity-75 pv-contact-line" style="font-size:.56rem;"></div>
+            </div>
+            <div class="rb-mini-sec">Summary</div>
+            <div class="text-secondary pv-about"><?= esc($about ?: 'Your professional summary will appear here...') ?></div>
+            <div class="rb-mini-sec">Skills</div>
+            <div class="text-secondary pv-skills"><?= esc($skillsStr ?: 'Add skills in Step 4') ?></div>
+            <div class="rb-mini-sec">Work History</div>
+            <div class="fw-bold pv-role-co"></div>
+            <div class="text-secondary pv-exp-meta"></div>
+            <ul class="ps-3 mb-0 pv-bullets"></ul>
+            <div class="rb-mini-sec">Education</div>
+            <div class="text-secondary pv-edu"><?= esc($education ?: 'Add education in Step 3') ?></div>
+        </div>
+        <div class="text-center mt-3">
+            <a href="/seeker/resume-builder" class="btn btn-outline-primary btn-sm rounded-pill w-100 fw-semibold">Switch Templates (10)</a>
+        </div>
+    </aside>
 </div>
 <?= $this->endSection() ?>
 
@@ -366,121 +462,140 @@
         let csrfName = '<?= csrf_token() ?>';
         let csrfHash = '<?= csrf_hash() ?>';
 
-        const renderPreview = () => {
-            const name = document.getElementById('rwName').value.trim();
-            const phone = document.getElementById('rwPhone').value.trim();
-            const citySel = document.getElementById('rwCity');
+        const setAll = (sel, val) => document.querySelectorAll(sel).forEach(el => { el.textContent = val; });
+
+        const sync = () => {
+            const first = document.getElementById('rbFirst').value.trim();
+            const last = document.getElementById('rbLast').value.trim();
+            const full = (first + ' ' + last).trim();
+            document.getElementById('rbFullName').value = full;
+
+            const citySel = document.getElementById('rbCity');
             const city = citySel?.options[citySel.selectedIndex]?.dataset?.name || '';
-            const title = document.getElementById('rwTitle').value.trim();
-            const co = document.getElementById('rwCompany').value.trim();
-            const from = document.getElementById('rwFrom').value.trim();
-            const notice = document.getElementById('rwNotice').value.trim();
-            const exp = document.getElementById('rwExp').value.trim();
-            const ind = document.getElementById('rwIndustry').value.trim();
-            const dept = document.getElementById('rwDept').value.trim();
-            const about = document.getElementById('rwAbout').value.trim();
-            const bullets = document.getElementById('rwBullets').value.trim();
-            const edu = document.getElementById('rwEdu').value.trim();
-            const skills = document.getElementById('rwSkills').value.trim();
-            const langs = document.getElementById('rwLangs').value.trim();
+            const country = document.getElementById('rbCountry').value.trim();
+            const pin = document.getElementById('rbPin').value.trim();
+            const phone = document.getElementById('rbPhone').value.trim();
+            const email = document.getElementById('rbEmail').value.trim();
+            const title = document.getElementById('rbTitle').value.trim();
+            const co = document.getElementById('rbCompany').value.trim();
+            const from = document.getElementById('rbFrom').value.trim();
+            const exp = document.getElementById('rbExp').value.trim();
+            const notice = document.getElementById('rbNotice').value.trim();
+            const edu = document.getElementById('rbEdu').value.trim();
+            const skills = document.getElementById('rbSkills').value.trim();
+            const langs = document.getElementById('rbLangs').value.trim();
+            const about = document.getElementById('rbAbout').value.trim();
+            const bullets = document.getElementById('rbBullets').value.trim();
 
-            document.getElementById('pName').textContent = name || 'Your Name';
-            document.getElementById('pTitle').textContent = title || 'Job Title';
-            document.getElementById('pContact').textContent = ['<?= esc($email) ?>', phone, city].filter(Boolean).join(' • ');
-            document.getElementById('pAbout').textContent = about || 'Add a summary in Step 4.';
-            document.getElementById('pRoleCo').textContent = (title + (co ? ' at ' + co : '')).trim();
-            document.getElementById('pMeta').textContent = [ind, dept, from ? from + ' – Present' : '', exp ? exp + ' Yrs' : '', notice ? 'Notice: ' + notice : ''].filter(Boolean).join(' • ');
-            document.getElementById('pEdu').textContent = edu || 'Add your education in Step 5.';
-            document.getElementById('pLangs').textContent = langs ? 'Languages: ' + langs : '';
+            setAll('.pv-full-name', full || 'Your Name');
+            setAll('.pv-title', title || 'Job Title');
+            setAll('.pv-contact-line', [[city, country, pin].filter(Boolean).join(', '), phone, email].filter(Boolean).join(' • '));
+            setAll('.pv-about', about || 'Your professional summary will appear here...');
+            setAll('.pv-role-co', (title + (co ? ' — ' + co : '')).trim());
+            setAll('.pv-exp-meta', [from ? from + ' – Present' : '', exp ? exp + ' yrs' : '', notice ? 'Notice: ' + notice : ''].filter(Boolean).join(' • '));
+            setAll('.pv-edu', edu || 'Add education in Step 3');
+            setAll('.pv-skills', skills || 'Add skills in Step 4');
+            setAll('.pv-langs', langs ? 'Languages: ' + langs : '');
 
-            const bEl = document.getElementById('pBullets');
-            bEl.innerHTML = '';
-            bullets.split('\n').map(x => x.replace(/^[•\-*]\s*/, '').trim()).filter(Boolean).forEach(line => {
-                const li = document.createElement('li');
-                li.textContent = line;
-                bEl.appendChild(li);
+            document.querySelectorAll('.pv-bullets').forEach(ul => {
+                ul.innerHTML = '';
+                bullets.split('\n').map(l => l.replace(/^[•\-*]\s*/, '').trim()).filter(Boolean).forEach(line => {
+                    const li = document.createElement('li');
+                    li.textContent = line;
+                    ul.appendChild(li);
+                });
             });
 
-            const sEl = document.getElementById('pSkills');
-            sEl.innerHTML = '';
-            skills.split(',').map(x => x.trim()).filter(Boolean).forEach(sk => {
-                const sp = document.createElement('span');
-                sp.className = 'rw-skill';
-                sp.textContent = sk;
-                sEl.appendChild(sp);
-            });
+            // Completeness %
+            let pct = 0;
+            if (full) pct += 15;
+            if (phone) pct += 15;
+            if (email) pct += 10;
+            if (city) pct += 10;
+            if (title || co) pct += 15;
+            if (edu) pct += 10;
+            if (skills) pct += 15;
+            if (about) pct += 10;
+            document.getElementById('rbCompBar').style.width = pct + '%';
+            document.getElementById('rbCompPct').textContent = pct + '%';
         };
 
         const goTo = (n) => {
             step = Math.max(1, Math.min(6, n));
-            document.querySelectorAll('.rw-step').forEach(el => el.classList.toggle('d-none', Number(el.dataset.step) !== step));
-            document.querySelectorAll('.step-pill').forEach(p => {
-                const idx = Number(p.dataset.go);
-                p.classList.toggle('active', idx === step);
-                p.classList.toggle('done', idx < step);
+            document.querySelectorAll('.rb-step').forEach(el => el.classList.toggle('d-none', Number(el.dataset.step) !== step));
+            document.querySelectorAll('.rb-step-item').forEach(item => {
+                const idx = Number(item.dataset.go);
+                item.classList.toggle('active', idx === step);
+                item.classList.toggle('done', idx < step);
             });
-            document.getElementById('rwProgress').style.width = Math.round((step / 6) * 100) + '%';
-            if (step === 6) renderPreview();
+            sync();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         };
 
-        document.querySelectorAll('.step-pill').forEach(p => p.addEventListener('click', () => goTo(Number(p.dataset.go))));
-        document.querySelectorAll('.js-rw-next').forEach(b => b.addEventListener('click', () => goTo(step + 1)));
-        document.querySelectorAll('.js-rw-prev').forEach(b => b.addEventListener('click', () => goTo(step - 1)));
+        document.querySelectorAll('.rb-step-item').forEach(el => el.addEventListener('click', () => goTo(Number(el.dataset.go))));
+        document.querySelectorAll('.js-next').forEach(b => b.addEventListener('click', () => goTo(step + 1)));
+        document.querySelectorAll('.js-prev').forEach(b => b.addEventListener('click', () => goTo(step - 1)));
 
-        // Experience cards
-        document.querySelectorAll('.choice-card').forEach(card => {
-            card.addEventListener('click', () => {
-                document.querySelectorAll('.choice-card').forEach(c => c.classList.remove('selected'));
-                card.classList.add('selected');
-                document.getElementById('rwExp').value = card.dataset.exp;
+        document.querySelectorAll('#rbWizardForm input, #rbWizardForm select, #rbWizardForm textarea').forEach(el => {
+            el.addEventListener('input', sync);
+            el.addEventListener('change', sync);
+        });
+
+        document.querySelectorAll('.js-add-sk').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const el = document.getElementById('rbSkills');
+                const arr = el.value.split(',').map(s => s.trim()).filter(Boolean);
+                if (!arr.includes(btn.dataset.sk)) {
+                    arr.push(btn.dataset.sk);
+                    el.value = arr.join(', ');
+                    sync();
+                }
             });
         });
 
-        // Template cards
-        document.querySelectorAll('.tpl-preview-card').forEach(card => {
-            card.addEventListener('click', () => {
-                document.querySelectorAll('.tpl-preview-card').forEach(c => c.classList.remove('selected'));
-                card.classList.add('selected');
-            });
-        });
-
-        // AI Auto-Fill inside Step 4
-        document.getElementById('rwAiBtn')?.addEventListener('click', async function () {
-            const btn = this;
-            const msg = document.getElementById('rwAiMsg');
+        const callAi = async (btn) => {
+            const orig = btn.innerHTML;
             btn.disabled = true;
-            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Generating...';
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>AI Working...';
             try {
-                const citySel = document.getElementById('rwCity');
+                const citySel = document.getElementById('rbCity');
                 const body = new URLSearchParams({
-                    name: document.getElementById('rwName').value,
-                    current_title: document.getElementById('rwTitle').value,
-                    current_company: document.getElementById('rwCompany').value,
-                    industry: document.getElementById('rwIndustry').value,
-                    department: document.getElementById('rwDept').value,
-                    education: document.getElementById('rwEdu').value,
-                    experience_years: document.getElementById('rwExp').value,
-                    notice_period: document.getElementById('rwNotice').value,
+                    name: document.getElementById('rbFullName').value,
+                    current_title: document.getElementById('rbTitle').value,
+                    current_company: document.getElementById('rbCompany').value,
+                    industry: document.getElementById('rbIndustry').value,
+                    department: document.getElementById('rbDept').value,
+                    education: document.getElementById('rbEdu').value,
+                    experience_years: document.getElementById('rbExp').value,
+                    notice_period: document.getElementById('rbNotice').value,
                     city_name: citySel?.options[citySel.selectedIndex]?.dataset?.name || '',
-                    skills: document.getElementById('rwSkills').value,
+                    skills: document.getElementById('rbSkills').value,
                     [csrfName]: csrfHash,
                 });
                 const res = await fetch('/seeker/resume-builder/ai-generate', { method: 'POST', body });
                 const data = await res.json();
                 if (data.csrf_hash) csrfHash = data.csrf_hash;
                 if (data.status) {
-                    if (data.summary) document.getElementById('rwAbout').value = data.summary;
-                    if (Array.isArray(data.bullets)) document.getElementById('rwBullets').value = data.bullets.join('\n');
-                    if (Array.isArray(data.skills)) document.getElementById('rwSkills').value = data.skills.join(', ');
-                    msg.textContent = '✨ Auto-filled with ' + (data.source || 'AI') + '!';
-                    msg.classList.remove('d-none');
+                    if (data.summary) document.getElementById('rbAbout').value = data.summary;
+                    if (Array.isArray(data.bullets)) document.getElementById('rbBullets').value = data.bullets.join('\n');
+                    if (Array.isArray(data.skills)) document.getElementById('rbSkills').value = data.skills.join(', ');
+                    const msg = document.getElementById('rbAiMsg');
+                    if (msg) {
+                        msg.textContent = '✨ Generated by ' + (data.source || 'AI') + '!';
+                        msg.classList.remove('d-none');
+                    }
+                    sync();
                 }
             } finally {
                 btn.disabled = false;
-                btn.innerHTML = '<i class="bi bi-stars me-1"></i>AI Auto-Fill Summary & Bullets';
+                btn.innerHTML = orig;
             }
-        });
+        };
+
+        document.getElementById('rbAiBtn')?.addEventListener('click', function () { callAi(this); });
+        document.getElementById('rbAiSummaryBtn')?.addEventListener('click', function () { callAi(this); });
+
+        sync();
     })();
 </script>
 <?= $this->endSection() ?>
