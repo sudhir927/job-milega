@@ -7,8 +7,8 @@
             <span class="badge rounded-pill px-3 py-2 mb-3 fw-semibold" style="background-color:var(--jm-soft-blue);color:var(--jm-primary);">
                 <i class="bi bi-stars me-1"></i>India's Career Partner — Job Milega
             </span>
-            <h1 class="display-5 fw-bold mb-2" style="letter-spacing:-0.5px;">Find your dream job now</h1>
-            <p class="lead text-secondary mb-4">Explore roles across industries, discover top companies, and upload your resume to get hired faster.</p>
+            <h1 class="display-5 fw-bold mb-2" style="letter-spacing:-0.035em;">Find your <span class="jm-gradient-text">dream job</span> now</h1>
+            <p class="lead text-secondary mb-4" style="font-size:1.1rem;">Explore roles across industries, discover top companies, and build an AI resume to get hired faster.</p>
 
             <form method="get" action="/jobs" class="portal-search p-2 rounded-pill text-dark">
                 <div class="row g-2 align-items-center">

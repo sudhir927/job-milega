@@ -13,26 +13,38 @@
     <meta property="og:type" content="website">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
     <?= $this->renderSection('head') ?>
     <style>
         :root {
-            --jm-primary: #275DF5;
-            --jm-primary-dark: #1A47C4;
-            --jm-accent: #FF7555;
-            --jm-accent-dark: #E85D3D;
-            --jm-bg: #F8F9FA;
+            --jm-primary: #3B5BFF;
+            --jm-primary-dark: #2744D6;
+            --jm-indigo: #7C3AED;
+            --jm-accent: #FF6B4A;
+            --jm-accent-dark: #E85434;
+            --jm-bg: #F6F8FC;
             --jm-surface: #FFFFFF;
             --jm-soft-blue: #EEF2FF;
-            --jm-border: #E7E9F0;
-            --jm-text: #121224;
-            --jm-muted: #52576B;
+            --jm-border: #E5E9F2;
+            --jm-text: #0F172A;
+            --jm-muted: #475569;
         }
         html { scroll-behavior: smooth; }
         body {
             background-color: var(--jm-bg);
             color: var(--jm-text);
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4, .navbar-brand, .display-5 {
+            font-family: 'Sora', 'Inter', sans-serif;
+            letter-spacing: -0.025em;
+        }
+        .jm-gradient-text {
+            background: linear-gradient(135deg, #3B5BFF 0%, #7C3AED 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
         .btn-primary {
             background-color: var(--jm-primary);
@@ -63,7 +75,9 @@
         .text-primary { color: var(--jm-primary) !important; }
         .bg-soft-blue { background-color: var(--jm-soft-blue); }
         .navbar-jm {
-            background: var(--jm-surface);
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--jm-border);
         }
         .navbar-jm .nav-link {
@@ -232,13 +246,17 @@
             gap: 6px;
         }
         .portal-hero {
-            background: linear-gradient(180deg, #F0F4FF 0%, #F8F9FA 100%);
+            background:
+                radial-gradient(circle at 15% 20%, rgba(59, 91, 255, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 85% 15%, rgba(124, 58, 237, 0.10) 0%, transparent 42%),
+                radial-gradient(circle at 50% 100%, rgba(255, 107, 74, 0.08) 0%, transparent 50%),
+                #FAFBFF;
             border-bottom: 1px solid var(--jm-border);
         }
         .portal-search {
-            background: #fff;
-            border: 1px solid var(--jm-border);
-            box-shadow: 0 12px 32px rgba(18, 18, 36, 0.08);
+            background: rgba(255, 255, 255, 0.96);
+            border: 1.5px solid #DCE3F5;
+            box-shadow: 0 20px 44px rgba(59, 91, 255, 0.10);
         }
         .portal-card {
             background: var(--jm-surface);
