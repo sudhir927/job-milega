@@ -115,6 +115,136 @@
         align-items: center;
         gap: 6px;
     }
+    .resume-sheet.tpl-bold {
+        padding: 0;
+        overflow: hidden;
+    }
+    .resume-sheet.tpl-bold .resume-header {
+        background: var(--rb-accent);
+        color: #fff;
+        padding: 28px 40px 22px 40px;
+        margin-bottom: 22px;
+    }
+    .resume-sheet.tpl-bold .resume-header .text-secondary,
+    .resume-sheet.tpl-bold .resume-header .resume-accent-text {
+        color: rgba(255,255,255,0.92) !important;
+    }
+    .resume-sheet.tpl-bold #standardLayout > div:not(.resume-header) {
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+    .resume-sheet.tpl-bold #standardLayout > div:last-child {
+        padding-bottom: 30px;
+    }
+    .resume-sheet.tpl-timeline #standardLayout > div:not(.resume-header) {
+        border-left: 2px solid var(--rb-accent);
+        padding-left: 18px;
+        margin-left: 6px;
+        position: relative;
+    }
+    .resume-sheet.tpl-timeline .resume-section-title::before {
+        content: "";
+        position: absolute;
+        left: -6px;
+        top: 3px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--rb-accent);
+    }
+    .resume-sheet.tpl-timeline .resume-header {
+        border-bottom: 2px solid #E2E8F0;
+        padding-bottom: 14px;
+        margin-bottom: 20px;
+    }
+    .resume-sheet.tpl-card {
+        background: #F8FAFC;
+        padding: 28px;
+    }
+    .resume-sheet.tpl-card .resume-header {
+        background: #fff;
+        border: 1px solid #E2E8F0;
+        border-left: 5px solid var(--rb-accent);
+        border-radius: 10px;
+        padding: 20px 24px;
+        margin-bottom: 14px;
+    }
+    .resume-sheet.tpl-card #standardLayout > div:not(.resume-header) {
+        background: #fff;
+        border: 1px solid #E2E8F0;
+        border-radius: 10px;
+        padding: 16px 20px;
+        margin-bottom: 12px !important;
+    }
+    .resume-sheet.tpl-serif {
+        font-family: Georgia, "Times New Roman", serif;
+    }
+    .resume-sheet.tpl-serif .resume-header {
+        border-bottom: 2px double #1E293B;
+        padding-bottom: 14px;
+        margin-bottom: 18px;
+        text-align: center;
+    }
+    .resume-sheet.tpl-serif .resume-header .resume-contact-row {
+        justify-content: center;
+    }
+    .resume-sheet.tpl-serif .resume-section-title {
+        color: #1E293B;
+        letter-spacing: 0.12em;
+        border-bottom: 1px solid #94A3B8;
+    }
+    .resume-sheet.tpl-sidebar-light {
+        padding: 0;
+        overflow: hidden;
+    }
+    .resume-sheet.tpl-sidebar-light .resume-sidebar-left {
+        background: var(--rb-accent-soft);
+        color: #1E293B;
+        border-right: 1px solid #DCE3F5;
+    }
+    .resume-sheet.tpl-sidebar-light .resume-sidebar-left .resume-section-title {
+        color: var(--rb-accent);
+        border-bottom-color: #CBD5E1;
+    }
+    .resume-sheet.tpl-sidebar-light .resume-sidebar-left .resume-skill-chip {
+        background: #fff;
+        color: var(--rb-accent);
+        border: 1px solid #DCE3F5;
+    }
+    .resume-sheet.tpl-split-dark {
+        padding: 0;
+        overflow: hidden;
+    }
+    .resume-sheet.tpl-split-dark .resume-header {
+        background: #121224;
+        color: #fff;
+        padding: 28px 40px 22px 40px;
+        margin-bottom: 22px;
+        border-bottom: 4px solid var(--rb-accent);
+    }
+    .resume-sheet.tpl-split-dark .resume-header .text-secondary {
+        color: #CBD5E1 !important;
+    }
+    .resume-sheet.tpl-split-dark #standardLayout > div:not(.resume-header) {
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+    .resume-sheet.tpl-split-dark #standardLayout > div:last-child {
+        padding-bottom: 30px;
+    }
+    .tpl-chip {
+        font-size: 0.76rem;
+        padding: 4px 12px;
+        border-radius: 999px;
+        border: 1px solid #E2E8F0;
+        background: #fff;
+        color: #334155;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all .15s ease;
+    }
+    .tpl-chip:hover { border-color: var(--rb-accent); color: var(--rb-accent); }
+    .tpl-chip.active { background: var(--rb-accent); border-color: var(--rb-accent); color: #fff; }
     @media (max-width: 767.98px) {
         .resume-sidebar-grid { grid-template-columns: 1fr; }
     }
@@ -127,6 +257,10 @@
         .resume-sheet.tpl-modern, .resume-sheet.tpl-classic { padding: 10px 0 !important; }
         .resume-sidebar-left { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         .resume-sheet.tpl-accent .resume-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .resume-sheet.tpl-bold .resume-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .resume-sheet.tpl-split-dark .resume-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .resume-sheet.tpl-sidebar-light .resume-sidebar-left { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .resume-sheet.tpl-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         .resume-skill-chip { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
 </style>
@@ -159,14 +293,20 @@
         <div>
             <a href="/seeker/dashboard" class="small text-decoration-none">&larr; Back to Dashboard</a>
             <h1 class="h4 fw-bold mt-1 mb-0">AI Resume Builder <span class="badge rounded-pill ms-1" style="background:var(--jm-accent);font-size:.7rem;">Pro Studio</span></h1>
-            <p class="small text-secondary mb-0">4 ATS templates, color themes, keyword matcher, AI content generator &amp; clean PDF export.</p>
+            <p class="small text-secondary mb-0">10 ATS templates, color themes, keyword matcher, AI content generator &amp; clean PDF export.</p>
         </div>
         <div class="d-flex flex-wrap align-items-center gap-2">
             <select id="tplSwitch" class="form-select form-select-sm rounded-pill px-3" style="width:auto;" title="Choose template">
-                <option value="tpl-modern">Modern Blue</option>
-                <option value="tpl-sidebar">Executive Sidebar</option>
-                <option value="tpl-accent">Header Banner</option>
-                <option value="tpl-classic">Classic Minimal</option>
+                <option value="tpl-modern">1. Modern Blue</option>
+                <option value="tpl-sidebar">2. Executive Sidebar</option>
+                <option value="tpl-accent">3. Header Banner</option>
+                <option value="tpl-classic">4. Classic Minimal</option>
+                <option value="tpl-bold">5. Bold Color Header</option>
+                <option value="tpl-timeline">6. Career Timeline</option>
+                <option value="tpl-card">7. Card Blocks</option>
+                <option value="tpl-serif">8. Academic Serif</option>
+                <option value="tpl-sidebar-light">9. Soft Sidebar</option>
+                <option value="tpl-split-dark">10. Dark Executive</option>
             </select>
             <select id="densitySwitch" class="form-select form-select-sm rounded-pill px-3" style="width:auto;" title="Text spacing">
                 <option value="0.92">Compact</option>
@@ -187,6 +327,21 @@
                 <i class="bi bi-file-earmark-pdf me-1"></i>Download PDF
             </button>
         </div>
+    </div>
+
+    <!-- Quick 10 Template Selector Bar -->
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-3 no-print">
+        <span class="small fw-semibold text-secondary me-1"><i class="bi bi-layout-text-window-reverse me-1 text-primary"></i>Templates (10):</span>
+        <button type="button" class="tpl-chip active" data-tpl="tpl-modern">1. Modern</button>
+        <button type="button" class="tpl-chip" data-tpl="tpl-sidebar">2. Exec Sidebar</button>
+        <button type="button" class="tpl-chip" data-tpl="tpl-accent">3. Banner</button>
+        <button type="button" class="tpl-chip" data-tpl="tpl-classic">4. Classic</button>
+        <button type="button" class="tpl-chip" data-tpl="tpl-bold">5. Bold</button>
+        <button type="button" class="tpl-chip" data-tpl="tpl-timeline">6. Timeline</button>
+        <button type="button" class="tpl-chip" data-tpl="tpl-card">7. Cards</button>
+        <button type="button" class="tpl-chip" data-tpl="tpl-serif">8. Serif</button>
+        <button type="button" class="tpl-chip" data-tpl="tpl-sidebar-light">9. Soft Sidebar</button>
+        <button type="button" class="tpl-chip" data-tpl="tpl-split-dark">10. Dark Header</button>
     </div>
 
     <!-- AI Auto-Fill Banner & ATS Score Checklist -->
@@ -518,13 +673,23 @@
         const setAllText = (sel, text) => document.querySelectorAll(sel).forEach(el => { el.textContent = text; });
         const toggleAll = (sel, hide) => document.querySelectorAll(sel).forEach(el => el.classList.toggle('d-none', hide));
 
-        // Template switch
-        document.getElementById('tplSwitch')?.addEventListener('change', function () {
-            sheet.classList.remove('tpl-modern', 'tpl-classic', 'tpl-accent', 'tpl-sidebar');
-            sheet.classList.add(this.value);
-            const isSidebar = this.value === 'tpl-sidebar';
+        // Template switch (supports all 10 templates)
+        const allTpls = ['tpl-modern', 'tpl-classic', 'tpl-accent', 'tpl-sidebar', 'tpl-bold', 'tpl-timeline', 'tpl-card', 'tpl-serif', 'tpl-sidebar-light', 'tpl-split-dark'];
+        const applyTemplate = (tpl) => {
+            sheet.classList.remove(...allTpls);
+            sheet.classList.add(tpl);
+            const isSidebar = tpl === 'tpl-sidebar' || tpl === 'tpl-sidebar-light';
             stdLayout.classList.toggle('d-none', isSidebar);
             sideLayout.classList.toggle('d-none', !isSidebar);
+            const sel = document.getElementById('tplSwitch');
+            if (sel) sel.value = tpl;
+            document.querySelectorAll('.tpl-chip').forEach(ch => ch.classList.toggle('active', ch.dataset.tpl === tpl));
+        };
+        document.getElementById('tplSwitch')?.addEventListener('change', function () {
+            applyTemplate(this.value);
+        });
+        document.querySelectorAll('.tpl-chip').forEach(ch => {
+            ch.addEventListener('click', () => applyTemplate(ch.dataset.tpl));
         });
 
         // Density switch
