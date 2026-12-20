@@ -40,5 +40,6 @@ class SeekerProfileModel extends Model
         'department',
         'experience_history_json',
         'education_history_json',
+        'certificates_json',
     ];
 }

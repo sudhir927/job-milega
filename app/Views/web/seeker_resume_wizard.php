@@ -244,6 +244,8 @@
     if (! is_array($savedExpHistory)) { $savedExpHistory = []; }
     $savedEduHistory = json_decode((string) ($empRow->education_history_json ?? '[]'), true);
     if (! is_array($savedEduHistory)) { $savedEduHistory = []; }
+    $savedCerts = json_decode((string) ($empRow->certificates_json ?? '[]'), true);
+    if (! is_array($savedCerts)) { $savedCerts = []; }
 ?>
 <div class="rb-shell">
     <!-- Left Dark Navy Sidebar -->
@@ -298,6 +300,7 @@
             <input type="hidden" name="gender" value="<?= esc((string) ($profile['gender'] ?? '')) ?>">
             <input type="hidden" name="experience_history_json" id="expHistoryJson" value="<?= esc(json_encode($savedExpHistory)) ?>">
             <input type="hidden" name="education_history_json" id="eduHistoryJson" value="<?= esc(json_encode($savedEduHistory)) ?>">
+            <input type="hidden" name="certificates_json" id="certsJson" value="<?= esc(json_encode($savedCerts)) ?>">
 
             <!-- STEP 1: HEADING (Exact ResumeBuilder.com layout) -->
             <div class="rb-step no-print" data-step="1">
@@ -450,6 +453,17 @@
                     <div id="extraEduList" class="d-grid gap-3"></div>
                 </div>
 
+                <!-- Certificates (+ Add More) -->
+                <div class="mt-4 pt-3 border-top">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div class="fw-bold small" style="color:#0D2D5E;"><i class="bi bi-patch-check me-1"></i>Certificates &amp; Courses</div>
+                        <button type="button" id="addMoreCertBtn" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">
+                            <i class="bi bi-plus-circle me-1"></i>Add More Certificate
+                        </button>
+                    </div>
+                    <div id="extraCertList" class="d-grid gap-3"></div>
+                </div>
+
                 <div class="d-flex justify-content-between mt-5">
                     <button type="button" class="btn btn-outline-secondary rounded-pill px-4 js-prev">&larr; Back</button>
                     <button type="button" class="btn btn-primary rounded-pill px-5 py-2 fw-semibold js-next">Next: Skills &rarr;</button>
@@ -529,6 +543,10 @@
                         <div class="small fw-semibold pv-edu"><?= esc($education) ?></div>
                         <div class="pv-extra-edu mt-1 d-grid gap-1"></div>
                     </div>
+                    <div class="mb-3 d-none pv-certs-wrap">
+                        <div class="rb-mini-sec" style="font-size:.78rem;">Certificates</div>
+                        <div class="pv-certs d-grid gap-1"></div>
+                    </div>
                     <div class="mb-2">
                         <div class="rb-mini-sec" style="font-size:.78rem;">Skills</div>
                         <div class="small text-secondary pv-skills"><?= esc($skillsStr) ?></div>
@@ -564,6 +582,10 @@
             <div class="rb-mini-sec">Education</div>
             <div class="text-secondary pv-edu"><?= esc($education ?: 'Add education in Step 3') ?></div>
             <div class="pv-extra-edu mt-1"></div>
+            <div class="d-none pv-certs-wrap">
+                <div class="rb-mini-sec">Certificates</div>
+                <div class="pv-certs"></div>
+            </div>
         </div>
         <div class="text-center mt-3">
             <a href="/seeker/resume-builder" class="btn btn-outline-primary btn-sm rounded-pill w-100 fw-semibold">Switch Templates (10)</a>
@@ -582,6 +604,7 @@
 
         const extraExpList = document.getElementById('extraExpList');
         const extraEduList = document.getElementById('extraEduList');
+        const extraCertList = document.getElementById('extraCertList');
         const escHtml = (s) => String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 
         const addExpCard = (item = {}) => {
@@ -632,8 +655,28 @@
             extraEduList.appendChild(card);
         };
 
+        const addCertCard = (item = {}) => {
+            const card = document.createElement('div');
+            card.className = 'border rounded-3 p-3 bg-light extra-cert-card';
+            card.innerHTML = `
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="small fw-bold text-primary"><i class="bi bi-patch-check me-1"></i>Certificate</span>
+                    <button type="button" class="btn btn-sm btn-outline-danger rounded-pill py-0 px-2 js-remove-card">Remove</button>
+                </div>
+                <div class="row g-2">
+                    <div class="col-md-6"><input type="text" class="form-control form-control-sm js-cert-name" placeholder="Certificate Name (e.g. AWS Cloud)" value="${escHtml(item.name)}"></div>
+                    <div class="col-md-6"><input type="text" class="form-control form-control-sm js-cert-issuer" placeholder="Issuer (e.g. Coursera, Google)" value="${escHtml(item.issuer)}"></div>
+                    <div class="col-6"><input type="text" class="form-control form-control-sm js-cert-year" placeholder="Year (e.g. 2024)" value="${escHtml(item.year)}"></div>
+                    <div class="col-6"><input type="text" class="form-control form-control-sm js-cert-url" placeholder="Credential ID / Link (optional)" value="${escHtml(item.url)}"></div>
+                </div>`;
+            card.querySelector('.js-remove-card').addEventListener('click', () => { card.remove(); sync(); });
+            card.querySelectorAll('input').forEach(inp => inp.addEventListener('input', sync));
+            extraCertList.appendChild(card);
+        };
+
         document.getElementById('addMoreExpBtn')?.addEventListener('click', () => addExpCard());
         document.getElementById('addMoreEduBtn')?.addEventListener('click', () => addEduCard());
+        document.getElementById('addMoreCertBtn')?.addEventListener('click', () => addCertCard());
 
         const setAll = (sel, val) => document.querySelectorAll(sel).forEach(el => { el.textContent = val; });
 
@@ -709,6 +752,22 @@
                 box.innerHTML = eduItems.map(x => `
                     <div class="small text-secondary">
                         <strong class="text-dark">${escHtml(x.level)}</strong>${x.school ? ' — ' + escHtml(x.school) : ''}${x.year ? ' (' + escHtml(x.year) + ')' : ''}${x.score ? ' • ' + escHtml(x.score) : ''}
+                    </div>`).join('');
+            });
+
+            // Serialize & render Certificates
+            const certItems = Array.from(document.querySelectorAll('.extra-cert-card')).map(c => ({
+                name: c.querySelector('.js-cert-name').value.trim(),
+                issuer: c.querySelector('.js-cert-issuer').value.trim(),
+                year: c.querySelector('.js-cert-year').value.trim(),
+                url: c.querySelector('.js-cert-url').value.trim(),
+            })).filter(x => x.name || x.issuer || x.year || x.url);
+            document.getElementById('certsJson').value = JSON.stringify(certItems);
+            document.querySelectorAll('.pv-certs-wrap').forEach(w => w.classList.toggle('d-none', certItems.length === 0));
+            document.querySelectorAll('.pv-certs').forEach(box => {
+                box.innerHTML = certItems.map(x => `
+                    <div class="small text-secondary">
+                        <strong class="text-dark">${escHtml(x.name)}</strong>${x.issuer ? ' — ' + escHtml(x.issuer) : ''}${x.year ? ' (' + escHtml(x.year) + ')' : ''}${x.url ? ' • <span class="text-primary">' + escHtml(x.url) + '</span>' : ''}
                     </div>`).join('');
             });
 
@@ -806,8 +865,10 @@
 
         const initialExp = <?= json_encode($savedExpHistory) ?>;
         const initialEdu = <?= json_encode($savedEduHistory) ?>;
+        const initialCerts = <?= json_encode($savedCerts) ?>;
         if (Array.isArray(initialExp)) initialExp.forEach(item => addExpCard(item));
         if (Array.isArray(initialEdu)) initialEdu.forEach(item => addEduCard(item));
+        if (Array.isArray(initialCerts)) initialCerts.forEach(item => addCertCard(item));
         sync();
     })();
 </script>
